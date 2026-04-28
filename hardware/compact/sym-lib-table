@@ -3,4 +3,8 @@
   (lib (name "bd_compact")(type "KiCad")(uri "${KIPRJMOD}/bd_compact.kicad_sym")(options "")(descr ""))
   (lib (name "rp2350")(type "KiCad")(uri "${KIPRJMOD}/../libs/RP2350_KiCad/rp2350a-qfn60.kicad_sym")(options "")(descr ""))
   (lib (name "iqe022n")(type "KiCad")(uri "${KIPRJMOD}/../libs/FETS/IQE022N06LM5CGSC.kicad_sym")(options "")(descr ""))
+  (lib (name "usb4110")(type "KiCad")(uri "${KIPRJMOD}/../libs/USB4110_GF_A/USB4110GFA.kicad_sym")(options "")(descr ""))
+  (lib (name "abm8")(type "KiCad")(uri "${KIPRJMOD}/../libs/ABM8_272_T3/ABM8-272-T3_ABR.kicad_sym")(options "")(descr ""))
+  (lib (name "tpsm5601r")(type "KiCad")(uri "${KIPRJMOD}/../libs/TPSM5601R/RDA0015A.kicad_sym")(options "")(descr ""))
+  (lib (name "2026-04-26_03-00-13")(type "KiCad")(uri "${KIPRJMOD}/../libs/MA600/2026-04-26_03-00-13.kicad_sym")(options "")(descr ""))
 )
