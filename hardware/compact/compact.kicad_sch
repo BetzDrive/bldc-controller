@@ -1815,6 +1815,131 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "power:VBUS"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "VBUS"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"VBUS\""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "VBUS_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "VBUS_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:VDD"
 			(power)
 			(pin_numbers
@@ -3405,6 +3530,12 @@
 		(uuid "1ab50368-93e8-4973-b228-f32002884da4")
 	)
 	(junction
+		(at 215.9 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1b6edda5-bc98-4c78-a394-893331d42a63")
+	)
+	(junction
 		(at 134.62 25.4)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3481,6 +3612,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "771280f6-3cbb-4165-a91f-a38a0f1aa6da")
+	)
+	(junction
+		(at 215.9 97.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7e58cb37-6466-4e7b-89ca-5a376044c076")
 	)
 	(junction
 		(at 125.73 25.4)
@@ -3720,6 +3857,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 90.17) (xy 215.9 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1336d5c5-2a19-45bd-94fd-93aee7f744c0")
+	)
+	(wire
+		(pts
 			(xy 158.75 68.58) (xy 177.8 68.58)
 		)
 		(stroke
@@ -3737,6 +3884,16 @@
 			(type default)
 		)
 		(uuid "145ef592-4f62-4265-a0df-3207344a4f82")
+	)
+	(wire
+		(pts
+			(xy 209.55 92.71) (xy 215.9 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17a7a22b-01c9-4f03-8ed3-9fc5535de222")
 	)
 	(wire
 		(pts
@@ -4620,6 +4777,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 92.71) (xy 222.25 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "98c5ccf6-147c-400b-83e4-8367156bc7fa")
+	)
+	(wire
+		(pts
 			(xy 116.84 34.29) (xy 116.84 38.1)
 		)
 		(stroke
@@ -5100,6 +5267,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 97.79) (xy 222.25 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d22669d5-a630-4fb4-a118-dca088b4e54c")
+	)
+	(wire
+		(pts
 			(xy 157.48 58.42) (xy 157.48 59.69)
 		)
 		(stroke
@@ -5107,6 +5284,16 @@
 			(type default)
 		)
 		(uuid "d238abca-edf8-42e8-b5ba-793a1c93df8d")
+	)
+	(wire
+		(pts
+			(xy 215.9 97.79) (xy 215.9 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d287972e-7298-4079-8356-0325cbab28d4")
 	)
 	(wire
 		(pts
@@ -5407,6 +5594,16 @@
 			(type default)
 		)
 		(uuid "fb946565-04c6-425e-8074-c5b0246a3631")
+	)
+	(wire
+		(pts
+			(xy 209.55 97.79) (xy 215.9 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc0e5a40-0873-4dd0-84a8-30f59fb54c8e")
 	)
 	(wire
 		(pts
@@ -6162,7 +6359,7 @@
 			"EREREZHP+H/9maoWFYt23QAAAABJRU5ErkJggg=="
 		)
 	)
-	(label "PWM_PHASE_A"
+	(label "PWM_PHASE_C"
 		(at 173.99 111.76 180)
 		(effects
 			(font
@@ -6192,7 +6389,7 @@
 		)
 		(uuid "05f1cc1e-f787-4d9d-b9f5-5f9c40a4881a")
 	)
-	(label "PWM_PHASE_C"
+	(label "PWM_PHASE_A"
 		(at 173.99 116.84 180)
 		(effects
 			(font
@@ -6921,6 +7118,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 215.9 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0fea3d93-b7c6-4ba9-96d8-d8b4216699e9")
+		(property "Reference" "#PWR053"
+			(at 215.9 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 215.9 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 215.9 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "622276eb-6f88-4162-a0e5-563cb2f7f79d")
+		)
+		(instances
+			(project ""
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
+					(reference "#PWR053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 156.21 31.75 0)
 		(unit 1)
@@ -7413,6 +7676,102 @@
 			(project "compact"
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
 					(reference "C18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 222.25 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "35db5e5c-9873-40d0-b920-9bb549efb750")
+		(property "Reference" "C31"
+			(at 222.758 92.964 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 222.758 97.536 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 222.25 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 222.25 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 222.25 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+			(at 222.25 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM32EC72A106KE05L"
+			(at 222.25 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 222.25 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "f87e429b-0d4c-4f2b-bb2f-206ed56d52ec")
+		)
+		(pin "1"
+			(uuid "03cd1aa7-c928-456b-a777-f1bb2598e4f4")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
+					(reference "C31")
 					(unit 1)
 				)
 			)
@@ -7927,6 +8286,72 @@
 			(project "compact"
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
 					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 215.9 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "59f77da6-f594-4a69-94c7-1913f2a2e3f5")
+		(property "Reference" "#PWR052"
+			(at 215.9 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 215.9 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 215.9 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2c9695f7-725b-4a6b-a063-5891b0cd1112")
+		)
+		(instances
+			(project ""
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -8845,6 +9270,102 @@
 			(project "compact"
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
 					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 209.55 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a544953b-bd91-4d70-a2bd-6d57e59eb27f")
+		(property "Reference" "C32"
+			(at 210.058 92.964 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 210.058 97.536 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 209.55 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 209.55 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 209.55 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+			(at 209.55 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM32EC72A106KE05L"
+			(at 209.55 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 209.55 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "23fb9267-cc79-4ef7-b981-edf49c9b126b")
+		)
+		(pin "1"
+			(uuid "f2cfdf55-d1a0-4f2c-87e3-34971795a284")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
+					(reference "C32")
 					(unit 1)
 				)
 			)
@@ -10075,6 +10596,102 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
+		(at 215.9 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e707254f-86c1-45ed-8e0f-12ac2731ef85")
+		(property "Reference" "C30"
+			(at 216.408 92.964 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 216.408 97.536 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+			(at 215.9 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 215.9 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 215.9 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+			(at 215.9 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM32EC72A106KE05L"
+			(at 215.9 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 215.9 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "7ef9c502-01f2-4b88-8a63-562d54962cde")
+		)
+		(pin "1"
+			(uuid "73b550ca-5e4d-449c-84d4-454836fbb9b8")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
+					(reference "C30")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
 		(at 125.73 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10990,7 +11607,7 @@
 			)
 		)
 		(pin "GateALow" input
-			(at 241.3 120.65 180)
+			(at 241.3 143.51 180)
 			(uuid "e8680e73-2dc0-4052-a707-edf117c421ec")
 			(effects
 				(font
@@ -11010,7 +11627,7 @@
 			)
 		)
 		(pin "GateAHigh" input
-			(at 241.3 115.57 180)
+			(at 241.3 138.43 180)
 			(uuid "33105095-3aec-48d5-b27f-b03c4cc24096")
 			(effects
 				(font
@@ -11020,7 +11637,7 @@
 			)
 		)
 		(pin "PhaseA" input
-			(at 241.3 118.11 180)
+			(at 241.3 140.97 180)
 			(uuid "4daa781f-05fe-4cef-96f7-decb3c070315")
 			(effects
 				(font
@@ -11030,7 +11647,7 @@
 			)
 		)
 		(pin "GateCLow" input
-			(at 241.3 143.51 180)
+			(at 241.3 120.65 180)
 			(uuid "271bd9df-88c8-479a-9395-078c9be8e519")
 			(effects
 				(font
@@ -11050,7 +11667,7 @@
 			)
 		)
 		(pin "GateCHigh" input
-			(at 241.3 138.43 180)
+			(at 241.3 115.57 180)
 			(uuid "ce70d124-e410-4874-ad16-16fa15108206")
 			(effects
 				(font
@@ -11060,7 +11677,7 @@
 			)
 		)
 		(pin "PhaseC" input
-			(at 241.3 140.97 180)
+			(at 241.3 118.11 180)
 			(uuid "5032f7bc-f727-4fd5-8eb3-5e9b3864fe10")
 			(effects
 				(font

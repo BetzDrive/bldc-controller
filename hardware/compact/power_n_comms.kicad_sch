@@ -2358,12 +2358,6 @@
 		(color 0 0 0 0)
 		(uuid "ce3d1abc-5734-42fc-9dee-122c19ae76d9")
 	)
-	(junction
-		(at 128.27 72.39)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d73a77b0-7875-4edb-9895-a438b7eda3ec")
-	)
 	(no_connect
 		(at 149.86 77.47)
 		(uuid "1bc9a1ce-5831-43b9-bd32-2d689a718a1b")
@@ -2397,16 +2391,6 @@
 			(type default)
 		)
 		(uuid "08510bfe-a60c-4b23-9ace-8f0e64444666")
-	)
-	(wire
-		(pts
-			(xy 123.19 59.69) (xy 133.35 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14d6f5d9-fc37-4d17-bdef-b4fa9aefa264")
 	)
 	(wire
 		(pts
@@ -2467,16 +2451,6 @@
 			(type default)
 		)
 		(uuid "23741d16-129a-4d4d-8281-6b42c408617c")
-	)
-	(wire
-		(pts
-			(xy 123.19 59.69) (xy 123.19 63.5)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26945800-a22b-4bb1-a256-3f885b8a2646")
 	)
 	(wire
 		(pts
@@ -2717,16 +2691,6 @@
 			(type default)
 		)
 		(uuid "5b65719a-cef4-45d2-987b-fab0f5f5c5a0")
-	)
-	(wire
-		(pts
-			(xy 123.19 72.39) (xy 128.27 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d294fa2-07e5-401b-b646-c770e97fb1c1")
 	)
 	(wire
 		(pts
@@ -3310,16 +3274,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 68.58) (xy 123.19 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9e9f59d-94f8-4e55-8bbe-11ff7128122f")
-	)
-	(wire
-		(pts
 			(xy 96.52 85.09) (xy 96.52 87.63)
 		)
 		(stroke
@@ -3340,16 +3294,6 @@
 	)
 	(wire
 		(pts
-			(xy 128.27 72.39) (xy 128.27 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f098e22d-e0a5-49c8-84dd-ff97909e23ec")
-	)
-	(wire
-		(pts
 			(xy 190.5 87.63) (xy 190.5 85.09)
 		)
 		(stroke
@@ -3357,16 +3301,6 @@
 			(type default)
 		)
 		(uuid "f12ac412-0cc6-45e4-81ec-ea3c18a337bc")
-	)
-	(wire
-		(pts
-			(xy 128.27 72.39) (xy 133.35 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f43193b6-a266-400d-8041-d4bc044870ea")
 	)
 	(wire
 		(pts
@@ -4650,7 +4584,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 128.27 74.93 0)
+		(at 133.35 72.39 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4659,7 +4593,7 @@
 		(fields_autoplaced yes)
 		(uuid "2215a4a0-ba82-4df3-8abb-dca8cea18510")
 		(property "Reference" "#PWR036"
-			(at 128.27 81.28 0)
+			(at 133.35 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4668,7 +4602,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 128.27 80.01 0)
+			(at 133.35 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4676,7 +4610,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 128.27 74.93 0)
+			(at 133.35 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4685,7 +4619,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 128.27 74.93 0)
+			(at 133.35 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4694,7 +4628,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 128.27 74.93 0)
+			(at 133.35 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5374,8 +5308,8 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "7751f6d1-f123-44b0-9437-d63ca85eb86f")
-		(property "Reference" "C25"
+		(uuid "8d55fb93-fd55-4621-9654-3f7ca0457a3b")
+		(property "Reference" "C24"
 			(at 132.842 64.008 0)
 			(effects
 				(font
@@ -5384,7 +5318,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF"
+		(property "Value" "10uF"
 			(at 132.588 68.072 0)
 			(effects
 				(font
@@ -5420,7 +5354,7 @@
 				(hide yes)
 			)
 		)
-		(property "Digikey" "490-9972-6-ND"
+		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
 			(at 133.35 66.04 0)
 			(effects
 				(font
@@ -5429,7 +5363,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM32ER71K475KE14L"
+		(property "MPN" "GRM32EC72A106KE05L"
 			(at 133.35 66.04 0)
 			(effects
 				(font
@@ -5440,103 +5374,6 @@
 		)
 		(property "JLCPCB" ""
 			(at 133.35 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "2"
-			(uuid "2aae4a0c-737d-450a-88b7-d2fbc16fd238")
-		)
-		(pin "1"
-			(uuid "fc0dd5f3-5c02-489f-b9b9-219e3aed8e5c")
-		)
-		(instances
-			(project "compact"
-				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
-					(reference "C25")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Small")
-		(at 123.19 66.04 0)
-		(mirror y)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "8d55fb93-fd55-4621-9654-3f7ca0457a3b")
-		(property "Reference" "C24"
-			(at 122.682 64.008 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "4.7uF"
-			(at 122.428 68.072 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 123.19 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 123.19 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Unpolarized capacitor, small symbol"
-			(at 123.19 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Digikey" "490-9972-6-ND"
-			(at 123.19 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "GRM32ER71K475KE14L"
-			(at 123.19 66.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "JLCPCB" ""
-			(at 123.19 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5576,7 +5413,7 @@
 				)
 			)
 		)
-		(property "Value" "4.32Ω"
+		(property "Value" "4.32kΩ"
 			(at 200.66 82.55 0)
 			(effects
 				(font
