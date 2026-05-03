@@ -5764,6 +5764,24 @@
 				(hide yes)
 			)
 		)
+		(property "Digikey" "296-TPS7A2033PDQNRDKR-ND"
+			(at 251.46 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TPS7A2033PDQNR"
+			(at 251.46 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "4"
 			(uuid "a4629a58-a834-486e-83bf-cf857fae029e")
 		)
@@ -7016,7 +7034,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "2.2uF"
 			(at 236.22 128.27 0)
 			(effects
 				(font
@@ -7052,7 +7070,7 @@
 				(hide yes)
 			)
 		)
-		(property "Digikey" "490-10024-6-ND"
+		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
 			(at 234.95 127 0)
 			(effects
 				(font
@@ -7061,7 +7079,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM155R70J105KA12D"
+		(property "MPN" "GRM155Z71A225KE44D"
 			(at 234.95 127 0)
 			(effects
 				(font
@@ -7179,7 +7197,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "2.2uF"
 			(at 262.128 98.552 0)
 			(effects
 				(font
@@ -7215,7 +7233,7 @@
 				(hide yes)
 			)
 		)
-		(property "Digikey" "490-10024-6-ND"
+		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
 			(at 262.89 96.52 0)
 			(effects
 				(font
@@ -7224,7 +7242,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM155R70J105KA12D"
+		(property "MPN" "GRM155Z71A225KE44D"
 			(at 262.89 96.52 0)
 			(effects
 				(font
@@ -7571,7 +7589,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "2.2uF"
 			(at 236.22 97.79 0)
 			(effects
 				(font
@@ -7607,7 +7625,7 @@
 				(hide yes)
 			)
 		)
-		(property "Digikey" "490-10024-6-ND"
+		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
 			(at 234.95 96.52 0)
 			(effects
 				(font
@@ -7616,7 +7634,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM155R70J105KA12D"
+		(property "MPN" "GRM155Z71A225KE44D"
 			(at 234.95 96.52 0)
 			(effects
 				(font
@@ -8064,7 +8082,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "2.2uF"
 			(at 262.128 129.032 0)
 			(effects
 				(font
@@ -8100,7 +8118,7 @@
 				(hide yes)
 			)
 		)
-		(property "Digikey" "490-10024-6-ND"
+		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
 			(at 262.89 127 0)
 			(effects
 				(font
@@ -8109,7 +8127,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM155R70J105KA12D"
+		(property "MPN" "GRM155Z71A225KE44D"
 			(at 262.89 127 0)
 			(effects
 				(font
@@ -8187,6 +8205,24 @@
 			)
 		)
 		(property "Description" "300 mA Low Dropout Voltage Regulator, Fixed Output, 1.6..6.0Vin, Low-Noise (7μV RMS), 6.5μA IQ LDO, X2SON-5"
+			(at 251.46 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Digikey" "296-TPS7A2033PDQNRDKR-ND"
+			(at 251.46 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "TPS7A2033PDQNR"
 			(at 251.46 96.52 0)
 			(effects
 				(font
