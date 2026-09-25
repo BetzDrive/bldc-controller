@@ -5,6 +5,132 @@
 	(uuid "cb321954-6a9b-4c81-9c43-3533bbcbc0d6")
 	(paper "A4")
 	(lib_symbols
+		(symbol "Device:NetTie_2"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(property "Reference" "NT"
+				(at 0 1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "NetTie_2"
+				(at 0 -1.27 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Net tie, 2 pins"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "net tie short"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "Net*Tie*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "NetTie_2_0_1"
+				(polyline
+					(pts
+						(xy -1.27 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "NetTie_2_1_1"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 0 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R_Small"
 			(pin_numbers
 				(hide yes)
@@ -786,6 +912,18 @@
 		)
 	)
 	(junction
+		(at 88.9 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "04a1979d-f05a-4941-b47e-7465073e19e5")
+	)
+	(junction
+		(at 152.4 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "154d3adb-5f14-4b78-9b57-06125d62ff4c")
+	)
+	(junction
 		(at 215.9 67.31)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -821,6 +959,12 @@
 		(color 0 0 0 0)
 		(uuid "7baf324a-e92c-4048-94d5-3c70c5d79f10")
 	)
+	(junction
+		(at 215.9 100.33)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b54a4f44-fef6-4da3-93d4-931409f3d4ff")
+	)
 	(wire
 		(pts
 			(xy 194.31 67.31) (xy 215.9 67.31)
@@ -830,6 +974,16 @@
 			(type default)
 		)
 		(uuid "013c8676-e8d0-4cb3-9dab-a8d5ff565ba3")
+	)
+	(wire
+		(pts
+			(xy 88.9 100.33) (xy 88.9 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05aef232-067a-4a28-b7e3-1c6e374385d8")
 	)
 	(wire
 		(pts
@@ -843,7 +997,7 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 96.52) (xy 88.9 102.87)
+			(xy 88.9 96.52) (xy 88.9 100.33)
 		)
 		(stroke
 			(width 0)
@@ -853,7 +1007,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 96.52) (xy 152.4 102.87)
+			(xy 152.4 96.52) (xy 152.4 100.33)
 		)
 		(stroke
 			(width 0)
@@ -913,6 +1067,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 100.33) (xy 142.24 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31fbaf84-c132-4d78-a443-95aba3ab2b98")
+	)
+	(wire
+		(pts
 			(xy 215.9 88.9) (xy 215.9 91.44)
 		)
 		(stroke
@@ -920,6 +1084,26 @@
 			(type default)
 		)
 		(uuid "35a3c576-ec2c-4ed4-b612-cbdf377448af")
+	)
+	(wire
+		(pts
+			(xy 67.31 100.33) (xy 78.74 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e4b7b1b-b0a4-4fe2-9d0c-b89b0f70843c")
+	)
+	(wire
+		(pts
+			(xy 152.4 100.33) (xy 152.4 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41aebabf-08a6-4be6-acd6-4f318b036781")
 	)
 	(wire
 		(pts
@@ -940,6 +1124,26 @@
 			(type default)
 		)
 		(uuid "4f14e6ac-93be-494d-9c92-7946c90769a3")
+	)
+	(wire
+		(pts
+			(xy 215.9 100.33) (xy 215.9 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5789ae98-7c5a-4ab7-8799-94489fa2984d")
+	)
+	(wire
+		(pts
+			(xy 147.32 100.33) (xy 152.4 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "598013f1-441a-48bf-af74-403d9b18c01b")
 	)
 	(wire
 		(pts
@@ -1033,6 +1237,16 @@
 	)
 	(wire
 		(pts
+			(xy 83.82 100.33) (xy 88.9 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcfcdf50-3d5f-4500-be48-e4203bee47a5")
+	)
+	(wire
+		(pts
 			(xy 152.4 88.9) (xy 152.4 91.44)
 		)
 		(stroke
@@ -1073,7 +1287,17 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 96.52) (xy 215.9 102.87)
+			(xy 210.82 100.33) (xy 215.9 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e21dcba4-0670-4a49-a68a-a467f3e5d6c0")
+	)
+	(wire
+		(pts
+			(xy 215.9 96.52) (xy 215.9 100.33)
 		)
 		(stroke
 			(width 0)
@@ -1103,6 +1327,16 @@
 	)
 	(wire
 		(pts
+			(xy 194.31 100.33) (xy 205.74 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efb32ee5-72e3-459f-967b-e7660a38e8e4")
+	)
+	(wire
+		(pts
 			(xy 130.81 67.31) (xy 152.4 67.31)
 		)
 		(stroke
@@ -1120,6 +1354,17 @@
 			(type default)
 		)
 		(uuid "ff522fca-da2e-4bce-8738-4771389f5909")
+	)
+	(hierarchical_label "SenseAReturn"
+		(shape input)
+		(at 67.31 100.33 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "227f28cc-303a-44a7-b5b3-710d32c3cfc5")
 	)
 	(hierarchical_label "GateALow"
 		(shape input)
@@ -1220,6 +1465,17 @@
 		)
 		(uuid "ad81be12-2a56-4795-b117-94f41045fa75")
 	)
+	(hierarchical_label "SenseBReturn"
+		(shape input)
+		(at 130.81 100.33 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b26ea1b9-a22c-4d75-9d0a-fc3941c85d19")
+	)
 	(hierarchical_label "PhaseA"
 		(shape input)
 		(at 67.31 67.31 180)
@@ -1230,6 +1486,17 @@
 			(justify right)
 		)
 		(uuid "c4e02ffc-bf9b-4a93-b09d-5b6eecbc46d8")
+	)
+	(hierarchical_label "SenseCReturn"
+		(shape input)
+		(at 194.31 100.33 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c772231b-272f-4102-a4ea-442955f4a620")
 	)
 	(hierarchical_label "PhaseB"
 		(shape input)
@@ -1454,6 +1721,73 @@
 			(project "compact"
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 208.28 100.33 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "666c706c-cf5f-46d8-9cf6-5eb86dcc0399")
+		(property "Reference" "NT3"
+			(at 208.28 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 208.28 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "custom:NetTie-2_SMD_Pad0.3mm"
+			(at 208.28 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 208.28 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Net tie, 2 pins"
+			(at 208.28 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f93241bf-968a-48ff-8e65-ce46c12a4aea")
+		)
+		(pin "2"
+			(uuid "b46683f1-c04e-4b5a-9d88-167d9252c1c8")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
+					(reference "NT3")
 					(unit 1)
 				)
 			)
@@ -1864,6 +2198,73 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 81.28 100.33 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c1a1db33-6555-46fb-85e3-f27645af7c4f")
+		(property "Reference" "NT5"
+			(at 81.28 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 81.28 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "custom:NetTie-2_SMD_Pad0.3mm"
+			(at 81.28 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 81.28 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Net tie, 2 pins"
+			(at 81.28 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d45b33d9-58f3-4f84-a365-6f597a414d17")
+		)
+		(pin "2"
+			(uuid "0417929e-e2a1-43e4-b9ff-e495fba6b2d6")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
+					(reference "NT5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 88.9 102.87 0)
 		(unit 1)
@@ -1924,6 +2325,73 @@
 			(project ""
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:NetTie_2")
+		(at 144.78 100.33 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c7f32513-3b48-4670-9fce-b0ae9e334831")
+		(property "Reference" "NT4"
+			(at 144.78 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "NetTie_2"
+			(at 144.78 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "custom:NetTie-2_SMD_Pad0.3mm"
+			(at 144.78 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 144.78 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Net tie, 2 pins"
+			(at 144.78 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c970ad19-e1cf-4330-b358-14f106a14fc1")
+		)
+		(pin "2"
+			(uuid "644ee528-f158-44af-b257-80a5cb383c5e")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
+					(reference "NT4")
 					(unit 1)
 				)
 			)

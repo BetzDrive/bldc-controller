@@ -145,107 +145,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "GND_1"
-			(power)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "#PWR"
-				(at 0 -6.35 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Value" "GND"
-				(at 0 -3.81 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "GND_1_0_1"
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "GND_1_1_1"
-				(pin power_in line
-					(at 0 0 270)
-					(length 0)
-					(name "~"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "bd_compact:DRV8328"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1170,128 +1069,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+3V3"
-			(power)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Value" "+3V3"
-				(at 0 3.556 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"+3V3\""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "power-flag"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "+3V3_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "+3V3_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(hide yes)
-					(name "+3V3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "power:GND"
 			(power)
 			(pin_names
@@ -1373,6 +1150,131 @@
 					(length 0)
 					(hide yes)
 					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:VDD"
+			(power)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Value" "VDD"
+				(at 0 3.556 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"VDD\""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "VDD_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "VDD_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name "~"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1548,10 +1450,10 @@
 		(uuid "4fbfc089-fe20-4e53-9d33-907bd076c1ac")
 	)
 	(junction
-		(at 90.17 39.37)
+		(at 95.25 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ba412e08-28d7-458b-9e67-5eb2f2dd77cf")
+		(uuid "9cfd29fa-59c9-47d6-884d-51d7300b445d")
 	)
 	(junction
 		(at 133.35 80.01)
@@ -1643,7 +1545,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 125.73) (xy 125.73 125.73)
+			(xy 114.3 133.35) (xy 125.73 133.35)
 		)
 		(stroke
 			(width 0)
@@ -1883,7 +1785,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 135.89) (xy 125.73 135.89)
+			(xy 114.3 128.27) (xy 125.73 128.27)
 		)
 		(stroke
 			(width 0)
@@ -1913,7 +1815,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 133.35) (xy 125.73 133.35)
+			(xy 114.3 125.73) (xy 125.73 125.73)
 		)
 		(stroke
 			(width 0)
@@ -1943,7 +1845,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 128.27) (xy 125.73 128.27)
+			(xy 114.3 135.89) (xy 125.73 135.89)
 		)
 		(stroke
 			(width 0)
@@ -1983,7 +1885,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 39.37) (xy 95.25 39.37)
+			(xy 86.36 39.37) (xy 95.25 39.37)
 		)
 		(stroke
 			(width 0)
@@ -2000,16 +1902,6 @@
 			(type default)
 		)
 		(uuid "ab76fc8e-910e-41fd-ac0e-17fdef097b5f")
-	)
-	(wire
-		(pts
-			(xy 86.36 39.37) (xy 90.17 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "acc29585-c15e-4636-845b-5aa6dadfdf18")
 	)
 	(wire
 		(pts
@@ -9696,7 +9588,7 @@
 		)
 	)
 	(image
-		(at 222.25 118.11)
+		(at 222.25 114.3)
 		(scale 0.976053)
 		(uuid "e7fc49c9-cf4a-4194-bda8-4cf434e4b167")
 		(data "iVBORw0KGgoAAAANSUhEUgAABMIAAAQECAYAAACYxrcJAAAABHNCSVQICAgIfAhkiAAAIABJREFU"
@@ -12186,7 +12078,7 @@
 	)
 	(hierarchical_label "SenseAGained"
 		(shape input)
-		(at 80.01 125.73 180)
+		(at 80.01 133.35 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12230,7 +12122,7 @@
 	)
 	(hierarchical_label "SenseBGained"
 		(shape input)
-		(at 80.01 133.35 180)
+		(at 80.01 125.73 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12272,6 +12164,28 @@
 		)
 		(uuid "5bcf74f5-2f5d-4a9e-b5aa-7c85df156d76")
 	)
+	(hierarchical_label "SenseBReturn"
+		(shape input)
+		(at 125.73 128.27 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "68bdc9aa-bc47-491d-b82c-ecf71b650e66")
+	)
+	(hierarchical_label "SenseAReturn"
+		(shape input)
+		(at 125.73 135.89 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6b636014-3c01-4e0e-9abc-e4898aa33d4c")
+	)
 	(hierarchical_label "PhaseBGateHigh"
 		(shape input)
 		(at 138.43 66.04 0)
@@ -12307,7 +12221,7 @@
 	)
 	(hierarchical_label "SenseA"
 		(shape input)
-		(at 125.73 125.73 0)
+		(at 125.73 133.35 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12351,7 +12265,7 @@
 	)
 	(hierarchical_label "SenseB"
 		(shape input)
-		(at 125.73 133.35 0)
+		(at 125.73 125.73 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -12370,6 +12284,83 @@
 			(justify left)
 		)
 		(uuid "f34113c1-2656-4383-ab9d-5509808b6f88")
+	)
+	(hierarchical_label "SenseCReturn"
+		(shape input)
+		(at 125.73 143.51 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fbc5bfda-98cc-4094-9c08-9e5e2116d8c2")
+	)
+	(symbol
+		(lib_id "power:VDD")
+		(at 95.25 39.37 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "11875fdf-f421-4b34-94c3-eb0ae2194a22")
+		(property "Reference" "#PWR02"
+			(at 95.25 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "VDD"
+			(at 95.25 34.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 95.25 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 95.25 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VDD\""
+			(at 95.25 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4289a0e6-e9bd-4327-9bb7-d6e44b45d8b7")
+		)
+		(instances
+			(project ""
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -12432,72 +12423,6 @@
 			(project "compact"
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
 					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_name "GND_1")
-		(lib_id "power:GND")
-		(at 125.73 143.51 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3fac4a04-a11f-4334-afce-93b64b357cdf")
-		(property "Reference" "#PWR018"
-			(at 125.73 149.86 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 129.286 146.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 125.73 143.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 125.73 143.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 125.73 143.51 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "beebdbf8-adc5-4eed-8315-4643399cc8ef")
-		)
-		(instances
-			(project "compact"
-				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
-					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -12594,138 +12519,6 @@
 			(project "compact"
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
 					(reference "C9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_name "GND_1")
-		(lib_id "power:GND")
-		(at 125.73 128.27 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5c09f80b-0897-49bf-acc3-8fff4e301864")
-		(property "Reference" "#PWR016"
-			(at 125.73 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 129.286 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 125.73 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 125.73 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 125.73 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "08aef04c-104f-4afa-977d-27a3caca06e1")
-		)
-		(instances
-			(project "compact"
-				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
-					(reference "#PWR016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 90.17 39.37 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5f1b7ebd-15db-4551-b040-ab74143c82f5")
-		(property "Reference" "#PWR02"
-			(at 90.17 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 90.17 34.29 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 90.17 39.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 90.17 39.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 90.17 39.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3aca5222-4022-4556-9173-124d1fc10cec")
-		)
-		(instances
-			(project "compact"
-				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
-					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -13392,72 +13185,6 @@
 			(project "compact"
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
 					(reference "C11")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_name "GND_1")
-		(lib_id "power:GND")
-		(at 125.73 135.89 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c8fadc85-d3fb-4fea-b942-5471da7cf20c")
-		(property "Reference" "#PWR017"
-			(at 125.73 142.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 129.286 138.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 125.73 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 125.73 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 125.73 135.89 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8742fad3-00bb-4897-8558-450f57900f89")
-		)
-		(instances
-			(project "compact"
-				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
-					(reference "#PWR017")
 					(unit 1)
 				)
 			)

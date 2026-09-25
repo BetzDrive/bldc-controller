@@ -846,7 +846,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:+3V3"
+		(symbol "power:+3V8"
 			(power)
 			(pin_numbers
 				(hide yes)
@@ -867,7 +867,7 @@
 					(hide yes)
 				)
 			)
-			(property "Value" "+3V3"
+			(property "Value" "+3V8"
 				(at 0 3.556 0)
 				(effects
 					(font
@@ -893,7 +893,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(property "Description" "Power symbol creates a global label with name \"+3V8\""
 				(at 0 0 0)
 				(effects
 					(font
@@ -911,7 +911,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "+3V3_0_1"
+			(symbol "+3V8_0_1"
 				(polyline
 					(pts
 						(xy -0.762 1.27) (xy 0 2.54)
@@ -949,7 +949,7 @@
 					)
 				)
 			)
-			(symbol "+3V3_1_1"
+			(symbol "+3V8_1_1"
 				(pin power_in line
 					(at 0 0 90)
 					(length 0)
@@ -2726,12 +2726,6 @@
 		(uuid "e3dcf4fb-deef-4184-940a-1f21a2ea8cf3")
 	)
 	(junction
-		(at 234.95 124.46)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "02ca2a96-2f54-41a5-8fcb-41cac0c3c050")
-	)
-	(junction
 		(at 40.64 185.42)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2840,6 +2834,12 @@
 		(uuid "789d21b7-fe59-43dd-a199-b2e6e7034c40")
 	)
 	(junction
+		(at 234.95 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7d0a4e7d-57f9-4d18-8d99-44c19bbf52da")
+	)
+	(junction
 		(at 146.05 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2850,6 +2850,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8debad5f-f5aa-4dd2-86d6-d64fbcfaff5c")
+	)
+	(junction
+		(at 234.95 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "91f4c6ba-90a1-4f7e-878f-7a985c5bdb1c")
 	)
 	(junction
 		(at 96.52 152.4)
@@ -2904,12 +2910,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c4e6ab41-4f74-4425-850e-a87e47f0a67c")
-	)
-	(junction
-		(at 234.95 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c8a74031-3bd7-43c8-b835-87f38d71e917")
 	)
 	(junction
 		(at 96.52 90.17)
@@ -5125,6 +5125,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V8")
+		(at 240.03 69.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "0df4a5ee-7f59-4720-b790-88772fbe52ab")
+		(property "Reference" "#PWR059"
+			(at 240.03 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V8"
+			(at 240.03 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 240.03 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V8\""
+			(at 240.03 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d0c1808a-6891-43af-a2c5-751ca51436dd")
+		)
+		(instances
+			(project ""
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
+					(reference "#PWR059")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_name "GND_3")
 		(lib_id "power:GND")
 		(at 96.52 100.33 0)
@@ -5939,72 +6005,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 240.03 69.85 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "3ed3653a-a352-4951-823e-66ac013c1a21")
-		(property "Reference" "#PWR032"
-			(at 240.03 73.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 240.03 64.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 240.03 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 240.03 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 240.03 69.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "86ca14ee-3c2d-4a9d-83a0-84ef6f212a54")
-		)
-		(instances
-			(project ""
-				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
-					(reference "#PWR032")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 234.95 129.54 0)
 		(unit 1)
@@ -6430,138 +6430,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 234.95 124.46 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7d1b0a06-ae46-4100-9e55-37a6b5cc25df")
-		(property "Reference" "#PWR055"
-			(at 234.95 128.27 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 234.95 119.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 234.95 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 234.95 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 234.95 124.46 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7efb1a6e-66fe-4bfc-960d-2e1f6d133c2b")
-		)
-		(instances
-			(project "compact"
-				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
-					(reference "#PWR055")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 234.95 93.98 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "80f494d3-8b91-46d7-b9d8-2598fbf374ac")
-		(property "Reference" "#PWR054"
-			(at 234.95 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 234.95 88.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 234.95 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 234.95 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 234.95 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "ee5d66d0-9db9-435b-a0a8-357558a0bf6b")
-		)
-		(instances
-			(project "compact"
-				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
-					(reference "#PWR054")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 251.46 106.68 0)
 		(unit 1)
@@ -6923,6 +6791,72 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V8")
+		(at 234.95 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9a5bb873-7fa2-461d-b05e-dcdd59aad111")
+		(property "Reference" "#PWR032"
+			(at 234.95 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V8"
+			(at 234.95 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 234.95 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 234.95 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V8\""
+			(at 234.95 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "21fb8092-76ae-480b-b014-a4fdbaa3d6d2")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
+					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Small")
 		(at 195.58 81.28 180)
 		(unit 1)
@@ -6939,7 +6873,7 @@
 				)
 			)
 		)
-		(property "Value" "4.32kΩ"
+		(property "Value" "3.57kΩ"
 			(at 200.66 82.55 0)
 			(effects
 				(font
@@ -6974,7 +6908,7 @@
 				(hide yes)
 			)
 		)
-		(property "Digikey" "YAG2705DKR-ND"
+		(property "Digikey" "P122957DKR-ND"
 			(at 195.58 81.28 0)
 			(effects
 				(font
@@ -6983,7 +6917,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0201FR-074K32L"
+		(property "MPN" "ERJ-1GNF3571C"
 			(at 195.58 81.28 0)
 			(effects
 				(font
@@ -7107,6 +7041,72 @@
 			(project "compact"
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
 					(reference "C39")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V8")
+		(at 234.95 124.46 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a4358694-a858-4018-92c1-8389aec002d3")
+		(property "Reference" "#PWR054"
+			(at 234.95 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V8"
+			(at 234.95 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 234.95 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 234.95 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V8\""
+			(at 234.95 124.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a7cf1241-437d-4779-8486-a416f4f1b0e1")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)

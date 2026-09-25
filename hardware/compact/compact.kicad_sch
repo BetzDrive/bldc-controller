@@ -3909,16 +3909,6 @@
 	)
 	(wire
 		(pts
-			(xy 196.85 152.4) (xy 180.34 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3630254f-f570-478d-b5ed-aa450ba54076")
-	)
-	(wire
-		(pts
 			(xy 82.55 139.7) (xy 96.52 139.7)
 		)
 		(stroke
@@ -3939,13 +3929,13 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 147.32) (xy 185.42 149.86)
+			(xy 229.87 157.48) (xy 241.3 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3cf20a3c-da7c-459f-82bb-661ea88a5efb")
+		(uuid "3c154b99-c91b-48bd-a2a6-7f2a6ddcc017")
 	)
 	(wire
 		(pts
@@ -3989,16 +3979,6 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 152.4) (xy 180.34 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "40963e5b-f75b-45bd-8eaf-d0cfa385e66f")
-	)
-	(wire
-		(pts
 			(xy 66.04 88.9) (xy 66.04 90.17)
 		)
 		(stroke
@@ -4016,16 +3996,6 @@
 			(type default)
 		)
 		(uuid "4419aa26-3f78-4606-a1d8-f2d24805da8d")
-	)
-	(wire
-		(pts
-			(xy 175.26 147.32) (xy 185.42 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "44a67164-19e1-4604-a2e8-1fd1bfa3decc")
 	)
 	(wire
 		(pts
@@ -4126,6 +4096,16 @@
 			(type default)
 		)
 		(uuid "4e28df00-7f34-4e77-beac-df6533c493d0")
+	)
+	(wire
+		(pts
+			(xy 158.75 152.4) (xy 196.85 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "502079cd-f809-444b-ab4d-619efd6e3a3b")
 	)
 	(wire
 		(pts
@@ -4959,6 +4939,16 @@
 	)
 	(wire
 		(pts
+			(xy 229.87 152.4) (xy 241.3 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c095b2e9-08bf-469d-90d8-1ac6c0baef8b")
+	)
+	(wire
+		(pts
 			(xy 128.27 59.69) (xy 130.81 59.69)
 		)
 		(stroke
@@ -4966,6 +4956,16 @@
 			(type default)
 		)
 		(uuid "c1ef774d-92bd-47b9-9137-a6b1ec533a4a")
+	)
+	(wire
+		(pts
+			(xy 158.75 149.86) (xy 196.85 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c22823a6-2e29-460d-bb6c-f370fb654f3b")
 	)
 	(wire
 		(pts
@@ -5009,7 +5009,7 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 154.94) (xy 241.3 154.94)
+			(xy 229.87 160.02) (xy 241.3 160.02)
 		)
 		(stroke
 			(width 0)
@@ -5129,16 +5129,6 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 152.4) (xy 175.26 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "db91dd80-0cff-489d-b16d-e5773fee4155")
-	)
-	(wire
-		(pts
 			(xy 50.8 53.34) (xy 62.23 53.34)
 		)
 		(stroke
@@ -5179,16 +5169,6 @@
 	)
 	(wire
 		(pts
-			(xy 158.75 152.4) (xy 175.26 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e08f07da-bd32-4393-90a4-1feb88527c14")
-	)
-	(wire
-		(pts
 			(xy 66.04 83.82) (xy 66.04 81.28)
 		)
 		(stroke
@@ -5219,13 +5199,13 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 149.86) (xy 196.85 149.86)
+			(xy 229.87 162.56) (xy 241.3 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e7912780-80fa-40b9-8267-ace153111c46")
+		(uuid "e84ae36a-54cf-40ce-8e2b-7dacda3206e5")
 	)
 	(wire
 		(pts
@@ -5239,7 +5219,7 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 152.4) (xy 241.3 152.4)
+			(xy 229.87 154.94) (xy 241.3 154.94)
 		)
 		(stroke
 			(width 0)
@@ -5266,16 +5246,6 @@
 			(type default)
 		)
 		(uuid "ebb801f2-44f9-4705-9c3f-93199e0c38f2")
-	)
-	(wire
-		(pts
-			(xy 180.34 149.86) (xy 158.75 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ebc82374-c016-402a-9667-4de999b4999f")
 	)
 	(wire
 		(pts
@@ -11646,7 +11616,7 @@
 	)
 	(sheet
 		(at 241.3 113.03)
-		(size 25.4 45.72)
+		(size 25.4 53.34)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -11670,7 +11640,7 @@
 			)
 		)
 		(property "Sheetfile" "frontend.kicad_sch"
-			(at 241.3 159.3346 0)
+			(at 241.3 166.9546 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11729,7 +11699,7 @@
 			)
 		)
 		(pin "SenseC" input
-			(at 241.3 154.94 180)
+			(at 241.3 160.02 180)
 			(uuid "36b94c6f-9df9-414b-b070-5f0c1972d6b2")
 			(effects
 				(font
@@ -11789,8 +11759,38 @@
 			)
 		)
 		(pin "SenseB" input
-			(at 241.3 152.4 180)
+			(at 241.3 154.94 180)
 			(uuid "177153be-8d11-4e62-94ca-33b8d9f1e5fe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SenseAReturn" input
+			(at 241.3 152.4 180)
+			(uuid "795f99e5-0be0-4cea-9089-e23a7e24b2e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SenseBReturn" input
+			(at 241.3 157.48 180)
+			(uuid "d5344f16-0d29-4891-9a43-f105872a7100")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SenseCReturn" input
+			(at 241.3 162.56 180)
+			(uuid "62f702ee-040c-452b-b084-6e6396c451d5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11860,7 +11860,7 @@
 	)
 	(sheet
 		(at 196.85 113.03)
-		(size 33.02 45.72)
+		(size 33.02 53.34)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -11884,7 +11884,7 @@
 			)
 		)
 		(property "Sheetfile" "predriver_n_gain.kicad_sch"
-			(at 196.85 159.3346 0)
+			(at 196.85 166.9546 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11923,7 +11923,7 @@
 			)
 		)
 		(pin "SenseC" input
-			(at 229.87 154.94 0)
+			(at 229.87 160.02 0)
 			(uuid "807aabde-b2b0-467f-8706-5a9a333e342e")
 			(effects
 				(font
@@ -11943,7 +11943,7 @@
 			)
 		)
 		(pin "SenseB" input
-			(at 229.87 152.4 0)
+			(at 229.87 154.94 0)
 			(uuid "5f4f7d83-ef74-4c53-967a-38ff816a34ae")
 			(effects
 				(font
@@ -12080,6 +12080,36 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "SenseAReturn" input
+			(at 229.87 152.4 0)
+			(uuid "b68c64d8-b945-4e81-8740-bf955fe742dd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SenseBReturn" input
+			(at 229.87 157.48 0)
+			(uuid "09a13a65-cc6f-4099-85b6-4146586d08e0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "SenseCReturn" input
+			(at 229.87 162.56 0)
+			(uuid "d693a880-170d-45ba-b928-d0e7df5e642f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
