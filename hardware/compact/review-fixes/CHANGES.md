@@ -113,3 +113,26 @@ Per review (and your pick): castellations for the motor leads instead of the sma
 ![](d5_pcb_bottom.png)
 ![](d5_pcb_in3.png)
 ![](d5_sch.png)
+
+## D6: real parts for the caps touched so far (DigiKey, smallest in-stock that meets the rating)
+
+VBUS assumed <= 48 V (the existing VBUS bulk caps are 100 V parts). Ratings from the DRV8328 external-component
+table: CBST 1 uF 25 V, CGVDD >= 10 uF 25 V, CCP 470 nF PVDD-rated, CPVDD 0.1 uF > 2x PVDD.
+
+| Ref | Need | Part (DigiKey) | Size | Stock (2026-09-25) |
+|---|---|---|---|---|
+| C9-C11 | 1 uF, 25 V, X5R/X7R | Samsung CL05A105KA5NQNC (1276-1445-1-ND) | 0402 (no 25 V 1 uF in 0201) | 2,320,000 |
+| C8 | 470 nF, PVDD-rated | Taiyo Yuden UMK105ABJ474KV-F (587-3497-1-ND), 50 V | 0402 | 286,266 |
+| C41 | >= 10 uF, 25 V+ | KYOCERA AVX KGM15CR51V106MT (478-KGM15CR51V106MTCT-ND), 35 V | 0603 | 7,743 (Murata/Samsung 0603 35 V all backordered) |
+| C42 | 0.1 uF, 100 V | Murata GRM155R62A104KE14D (490-10458-1-ND) | 0402 | 1,862,276 |
+
+- **Fixes to earlier deltas:** C42's MPN from D3 (GRM155R72A104KA01D) doesn't exist; C41's (GRM188R6YA106MA73D) is out
+  of stock until Feb 2027. C8 was a 4 V 0201 (AMK063C6474MP-F) and C9-C11 were 6.3 V 0201s; both under-rated.
+- **Existing BOM bug fixed:** C25/C30-C32 had the MEASA 4.7 uF DigiKey number against a 10 uF 100 V MPN; now
+  490-16266-1-ND. That Murata part is **out of stock** (1,000 due 2026-12-28), so worth a second source.
+- Layout: C8-C11 grown 0201 -> 0402 in place above U1 with no new vias. C11 turned vertical to fit between
+  the BSTC and GateAHigh vias (short F.Cu stub to its BSTC via); C8 moved 0.22 mm down (courtyards) and its CPL
+  stub re-run, keeping 0.2 mm+ from C42's VBUS pad.
+
+![](d6_pcb_top.png)
+![](d6_sch.png)

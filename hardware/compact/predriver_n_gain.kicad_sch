@@ -12649,7 +12649,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "1uF 25V"
 			(at 133.35 50.8 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12660,7 +12660,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "compact:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0402_1005Metric"
 			(at 127 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -12693,7 +12693,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "1276-1445-1-ND"
 			(at 127 52.07 90)
 			(hide yes)
 			(show_name no)
@@ -12704,7 +12704,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 127 52.07 90)
 			(hide yes)
 			(show_name no)
@@ -12955,7 +12955,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "1uF 25V"
 			(at 133.35 62.23 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12966,7 +12966,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "compact:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0402_1005Metric"
 			(at 127 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -12999,7 +12999,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "1276-1445-1-ND"
 			(at 127 63.5 90)
 			(hide yes)
 			(show_name no)
@@ -13010,7 +13010,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 127 63.5 90)
 			(hide yes)
 			(show_name no)
@@ -13303,7 +13303,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470nF"
+		(property "Value" "470nF 50V"
 			(at 107.696 36.322 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13314,7 +13314,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "compact:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0402_1005Metric"
 			(at 105.41 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -13347,7 +13347,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-6261-6-ND"
+		(property "Digikey" "587-3497-1-ND"
 			(at 105.41 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -13358,7 +13358,7 @@
 				)
 			)
 		)
-		(property "MPN" "AMK063C6474MP-F"
+		(property "MPN" "UMK105ABJ474KV-F"
 			(at 105.41 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -13417,7 +13417,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "1uF 25V"
 			(at 133.35 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13428,7 +13428,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "compact:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0402_1005Metric"
 			(at 127 74.93 0)
 			(hide yes)
 			(show_name no)
@@ -13461,7 +13461,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "1276-1445-1-ND"
 			(at 127 74.93 90)
 			(hide yes)
 			(show_name no)
@@ -13472,7 +13472,7 @@
 				)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 127 74.93 90)
 			(hide yes)
 			(show_name no)
@@ -13743,7 +13743,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "478-KGM15CR51V106MTCT-ND"
 			(at 92.71 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -13754,7 +13754,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R6YA106MA73D"
+		(property "MPN" "KGM15CR51V106MT"
 			(at 92.71 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -14099,7 +14099,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "490-10458-1-ND"
 			(at 91.44 40.64 0)
 			(hide yes)
 			(show_name no)
@@ -14110,7 +14110,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155R72A104KA01D"
+		(property "MPN" "GRM155R62A104KE14D"
 			(at 91.44 40.64 0)
 			(hide yes)
 			(show_name no)
