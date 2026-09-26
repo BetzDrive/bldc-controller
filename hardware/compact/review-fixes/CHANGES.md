@@ -228,3 +228,13 @@ is in the design data, not just a note.
 - **Order with via-in-pad filling (POFV / "epoxy filled & capped")** at JLCPCB. It's normally included on their
   6-layer+ boards, but confirm on the order page. Laser microvias are copper-filled as part of the HDI process.
 - No copper changed; DRC unchanged.
+
+## D13: fresh fab outputs
+
+`export/` regenerated with KiCad 10.0.6 from this revision (was the 2026-05-02 KiCad 9 set): Gerbers (`.gbr`
+names as before), drills (PTH incl. 6 castellation holes, NPTH, front-In1 and In4-back microvias; the old
+`front-in4` file is gone because that via span no longer exists), position files (DNP and board-only parts
+excluded), BOM with DigiKey/MPN columns, and `compact-export.zip`. 3D renders refreshed.
+
+Final state: DRC 0 errors / 0 warnings / 0 unconnected / 0 parity; no DRC rules changed; In2/In3 carry only the
+original VDD/VDDA traces.
