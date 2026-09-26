@@ -371,3 +371,26 @@ more: my router straightened paths into any-angle segments and used 0.15 mm ever
 ![](d18_buck_bot.png)
 ![](d18_inner1.png)
 ![](d18_inner4.png)
+
+## D19: R70 (Q3 gate resistor) out of the VBUS path
+
+You flagged that R70 and its GateBHigh loop were cutting through the top VBUS pour that feeds the high-side
+drains from the bulk caps. R68 and R72 sit right at their FETs' gate pads, but R70 couldn't: Q1's
+courtyard ends at y 97.62 and Q3's starts at 97.80, so there's no legal spot between them. The only legal
+top spot is just right of Q3's courtyard. Its GateBHigh trace looped out around it, and the pour inside
+the loop was a dead end.
+
+Checked and rejected:
+- Bottom under the gate: Q4's courtyard is identical, and the pour there is the low-side GND return.
+- Driver end at U1: nearest legal spot is 2.6 mm from the GHB pin.
+- Via-in-pad to In1: In1 and In4 both carry a vertical bus (DISCO_BUS, GateAHigh, PhaseA) in the way.
+
+Now: R70 is vertical at (140.9, 98.47), hugging Q3's courtyard. GateBHigh (y 98.15, level with the drive
+via) and Q3_G (y 98.58, into the gate pad) run as a parallel pair, 0.43 mm c-c, along the courtyard edge.
+That makes one thin horizontal band, parallel to the current flowing from the caps to the drains, with
+no loop. The VBUS neck between R70 and the bulk-cap pad goes from about 0.65 mm to 1.1 mm. The GateBHigh
+In1 U-turn at the via is gone too.
+
+![](d19_pcb_top.png)
+
+DRC 0 / 0 unconnected / 0 parity. Nothing on In2/In3.

@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-09-26T10:09:52 ###
+### Footprint positions - created on 2026-09-26T15:30:10 ###
 ### Printed by KiCad version 10.0.6-10.0.6~ubuntu22.04.1
 ## Unit = mm, Angle = deg.
 ## Side : top
@@ -58,7 +58,7 @@ R62       49k9              R_0603_1608Metric                                  1
 R64       150k_1%           R_0201_0603Metric                                  144.3500  -110.9000  180.0000  top
 R65       10k_1%            R_0201_0603Metric                                  144.1500  -111.9800  -90.0000  top
 R68       0R                R_0201_0603Metric                                  139.4200   -93.3100    0.0000  top
-R70       0R                R_0201_0603Metric                                  140.7600   -99.1000   90.0000  top
+R70       0R                R_0201_0603Metric                                  140.9000   -98.4700  -90.0000  top
 R72       0R                R_0201_0603Metric                                  139.0000  -106.4500    0.0000  top
 R74       15.8k_1%          R_0201_0603Metric                                  162.3000   -94.6000   90.0000  top
 U2        INA4290A5IRGVR    QFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm_ThermalVias   149.5100  -111.5100    0.0000  top
