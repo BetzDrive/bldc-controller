@@ -319,3 +319,26 @@ Fix (no traces moved, no rules changed):
 ![](d16_pcb_in4.png)
 
 DRC 0 / 0 unconnected / 0 parity. `export/` regenerated.
+
+## D17: nSLEEP moved off the bottom layer (keeps the bottom return path whole)
+
+You pointed out that D16's stitching vias reconnected the pour but didn't fix the real problem: the 15 mm
+nSLEEP trace from D4 (U1 pin 25 -> U3 GPIO20) ran along the bottom edge on B.Cu and split the bottom pour
+lengthwise, so return current had to detour around it.
+
+nSLEEP now runs on **In1**. On the bottom there's only a 0.9 mm stub at each end, from the pad to a through
+via. The through vias leave only small antipads in In2/In3; nothing is routed on them.
+
+- Bottom pour between U1 and U3 is continuous along the edge again. No orphan islands on B.Cu.
+- In1 already carries signal buses in this area. The new run hugs the board edge, with solid In2 GND
+  directly beneath it.
+- Tried first: In4. It moved the split onto In4 (a 25 mm2 island under U3), so I didn't use it.
+- NTC_ADC (D9) keeps its short bottom diagonal to R67/U3. It no longer walls off any pour, since copper
+  flows around both ends. In4 under R67 is full (PWM bus, nFAULT, sense vias), so there's no room for
+  a via right at R67.
+
+![](d17_pcb_bottom.png)
+![](d17_pcb_in1.png)
+![](d17_pcb_top.png)
+
+DRC 0 / 0 unconnected / 0 parity. `export/` regenerated.
