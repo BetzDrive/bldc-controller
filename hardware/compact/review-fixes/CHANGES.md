@@ -248,10 +248,47 @@ VBUS-referenced net was checked (no layout change; field/BOM update only):
 |---|---|---|---|
 | Q1-Q6 IQE022N06LM5CGSC | VBUS / phase | 60 V V_DS | OK (at limit; keep ringing in check, see gate resistors D11) |
 | U1 DRV8328 PVDD / BSTx | VBUS / VBUS+GVDD | 65 V / 80 V abs max | OK |
-| U4 TPSM5601R | VBUS | 4.2-60 V input | OK (at limit). **Out of stock until ~Jan 2027** |
+| U4 TPSM5601R | VBUS | 4.2-60 V input | OK (at limit). **Out of stock until ~Jan 2027** -> replaced in D15 (TPSM365R6, 65 V) |
 | C42 PVDD decoupling | VBUS | 100 V | OK |
 | C25, C30-C32 bulk | VBUS | 100 V | OK; part **changed** (Murata GRM32EC72A106KE05L out of stock) to **Cal-Chip GMC32X7S106K100NT** (100 V X7S 1210, GMC32X7S106K100NT-ND, 456 k stock) |
 | J1/J2 USB4110-GF-A | VBUS | 48 V DC | Intentionally out of spec (your call: fine at 60 V, keep <= 5 A) |
 | C8 charge pump (CPH-CPL) | <= V_GVDD (~12 V) | 50 V | OK. TI's table says "PVDD-rated", but the abs-max table limits CPH/CPL to V_GVDD, so it never sees VBUS; no 0402/0603 470 nF >= 60 V exists (smallest is 0805, thin stock) |
 | C9-C11 bootstrap | BSTx-SHx ~12 V | 25 V | OK (differential only) |
 | R68/R70/R72 high-side gate R | ~0 V across | 0201 | OK (floats with the switch node; only I x R across it) |
+
+## D15: buck U4 TPSM5601R -> TPSM365R6RDNR (in stock, 65 V, smaller)
+
+The TPSM5601R (VBUS -> 3.8 V for the MCU LDO rail) is out of stock until ~Jan 2027. Replaced with TI
+**TPSM365R6RDNR** (296-TPSM365R6RDNRCT-ND): 3-65 V in (70 V transient), 600 mA, 4.5 x 3.5 x 2.1 mm HotRod
+module (was 5.0 x 5.5 mm). 65 V covers the 60 V regen basis from D14.
+
+Footprint `compact:TI_RDN0011A_TPSM365` built from the datasheet (SNVSC83C p.51 land pattern, p.52 stencil):
+solder-mask-defined pads (copper = mask opening + 0.05 mm), notched VOUT/SW pads, under-mask GND strip on pin 10.
+Checked against the datasheet side by side:
+
+![](d15_footprint_vs_datasheet.png)
+![](d15_paste_vs_datasheet.png)
+![](d15_symbol_vs_datasheet.png)
+
+Schematic:
+- VIN, EN -> VBUS (EN always on, as before). C44 100 nF 100 V 0402 (GRM155R62A104KE14D) at VIN, next to C25.
+- FB (VFB = 1.0 V) keeps R11/R12 = 10 k / 3.57 k -> **3.80 V**, same as before.
+- RT = R74 **15.8 k 1 %** 0201 (RC0201FR-0715K8L) -> 1 MHz (RT = 18286 / f^1.021).
+- VCC -> C43 1 uF 25 V 0402 (CL05A105KA5NQNC), per datasheet.
+- PGOOD unused (R13 pull-up removed); BOOT and SW are no-connect (the module has its boot cap and inductor inside).
+- COUT: old C22/C23 were 47 uF **4 V** 0603 (GRM188C80G476ME01D, at 3.8 V almost no margin and small
+  effective capacitance). Now C22, C23, new C45 = **22 uF 25 V X5R 0805** (GRM21BR61E226ME44L), about 40 uF
+  effective at 3.8 V, which meets the datasheet's minimum COUT.
+
+![](d15_sch.png)
+
+Layout: U4 on top where the old module was; C22 under the VOUT pad (vias in the pad), C45 above it, C23 at FB1;
+C43/C44 under the VCC/VIN pins; three GND vias in the GND strip. Nothing routed on In2/In3, top GND pour
+kept, no DRC rules changed. The new vias in pads are marked filled + capped (as in D12).
+
+![](d15_pcb_top.png)
+![](d15_pcb_bottom.png)
+![](d15_pcb_in1.png)
+![](d15_pcb_in4.png)
+
+`export/` (Gerbers, drills, pos, BOM, zip) regenerated. DRC 0 / 0 unconnected / 0 parity; ERC 81, unchanged.

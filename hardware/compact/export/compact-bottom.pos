@@ -1,13 +1,18 @@
-### Footprint positions - created on 2026-09-26T00:14:01 ###
+### Footprint positions - created on 2026-09-26T10:09:53 ###
 ### Printed by KiCad version 10.0.6-10.0.6~ubuntu22.04.1
 ## Unit = mm, Angle = deg.
 ## Side : bottom
 # Ref     Val               Package                                        PosX       PosY       Rot  Side
 C17       100nF             C_0201_0603Metric                          161.8100  -104.0600  -45.0000  bottom
 C19       100nF             C_0201_0603Metric                          158.2610  -100.5645  135.0000  bottom
+C22       22uF_25V          C_0805_2012Metric                          157.5000   -94.9000  -90.0000  bottom
+C23       22uF_25V          C_0805_2012Metric                          162.5500   -98.0500    0.0000  bottom
 C37       2.2uF             C_0402_1005Metric                          160.3942  -100.7422  -90.0000  bottom
 C38       2.2uF             C_0402_1005Metric                          162.8100  -100.7400   90.0000  bottom
 C41       10uF_35V          C_0603_1608Metric                          139.9500  -108.6000   90.0000  bottom
+C43       1uF_25V           C_0402_1005Metric                          161.6400   -96.5900    0.0000  bottom
+C44       100nF_100V        C_0402_1005Metric                          159.8500   -93.9800  -90.0000  bottom
+C45       22uF_25V          C_0805_2012Metric                          157.9000   -91.4500   90.0000  bottom
 D4        SMF3.3            D_SOD-123F                                 142.3500   -89.9475   90.0000  bottom
 J2        USB4110GFA        GCT_USB4110GFA                             150.0000   -91.6600    0.0000  bottom
 NT1       NetTie_2          NetTie-2_SMD_Pad0.5mm                      164.0400   -99.8800  -90.0000  bottom
