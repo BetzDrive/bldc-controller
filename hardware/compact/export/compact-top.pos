@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-09-26T15:30:10 ###
+### Footprint positions - created on 2026-09-26T15:39:46 ###
 ### Printed by KiCad version 10.0.6-10.0.6~ubuntu22.04.1
 ## Unit = mm, Angle = deg.
 ## Side : top
@@ -41,7 +41,7 @@ J9        Conn_01x01_Pin    TestPoint_Pad_D0.5mm                               1
 J10       Conn_01x01_Pin    TestPoint_Pad_D0.5mm                               160.1000  -102.3200    0.0000  top
 L1        3.3uH             L_pol_2016                                         156.0200  -108.6600   45.0000  top
 NT2       NetTie_2          NetTie-2_SMD_Pad0.5mm                              164.0400  -100.8500  -90.0000  top
-Q1        IQE022N06LM5CGSC  IFX-PG-WHTFN-9-1-V                                 139.1022   -95.6218    0.0000  top
+Q1        IQE022N06LM5CGSC  IFX-PG-WHTFN-9-1-V                                 139.1022   -95.0718    0.0000  top
 Q3        IQE022N06LM5CGSC  IFX-PG-WHTFN-9-1-V                                 138.1939   -99.8529    0.0000  top
 Q5        IQE022N06LM5CGSC  IFX-PG-WHTFN-9-1-V                                 139.1076  -104.1740    0.0000  top
 R1        1kΩ               R_0201_0603Metric                                  156.2000  -102.4500    0.0000  top
@@ -57,8 +57,8 @@ R61       2k21              R_0402_1005Metric                                  1
 R62       49k9              R_0603_1608Metric                                  140.4267   -90.6587   90.0000  top
 R64       150k_1%           R_0201_0603Metric                                  144.3500  -110.9000  180.0000  top
 R65       10k_1%            R_0201_0603Metric                                  144.1500  -111.9800  -90.0000  top
-R68       0R                R_0201_0603Metric                                  139.4200   -93.3100    0.0000  top
-R70       0R                R_0201_0603Metric                                  140.9000   -98.4700  -90.0000  top
+R68       0R                R_0201_0603Metric                                  139.4200   -92.7600    0.0000  top
+R70       0R                R_0201_0603Metric                                  138.9800   -97.4500  180.0000  top
 R72       0R                R_0201_0603Metric                                  139.0000  -106.4500    0.0000  top
 R74       15.8k_1%          R_0201_0603Metric                                  162.3000   -94.6000   90.0000  top
 U2        INA4290A5IRGVR    QFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm_ThermalVias   149.5100  -111.5100    0.0000  top

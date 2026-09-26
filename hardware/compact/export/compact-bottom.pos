@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-09-26T10:09:53 ###
+### Footprint positions - created on 2026-09-26T15:39:47 ###
 ### Printed by KiCad version 10.0.6-10.0.6~ubuntu22.04.1
 ## Unit = mm, Angle = deg.
 ## Side : bottom
@@ -19,7 +19,7 @@ NT1       NetTie_2          NetTie-2_SMD_Pad0.5mm                      164.0400 
 NT3       NetTie_2          NetTie-2_SMD_Pad0.3mm                      144.1000  -104.4000  180.0000  bottom
 NT4       NetTie_2          NetTie-2_SMD_Pad0.3mm                      143.4300  -100.0800  180.0000  bottom
 NT5       NetTie_2          NetTie-2_SMD_Pad0.3mm                      144.1200   -95.8900  180.0000  bottom
-Q2        IQE022N06LM5CGSC  IFX-PG-WHTFN-9-1-V                         139.1479   -95.6244  180.0000  bottom
+Q2        IQE022N06LM5CGSC  IFX-PG-WHTFN-9-1-V                         139.1479   -95.0744  180.0000  bottom
 Q4        IQE022N06LM5CGSC  IFX-PG-WHTFN-9-1-V                         138.2319   -99.8420  180.0000  bottom
 Q6        IQE022N06LM5CGSC  IFX-PG-WHTFN-9-1-V                         139.1526  -104.1890  180.0000  bottom
 R3        0.3mΩ             R_1210_3225Metric                          143.3717   -95.8880    0.0000  bottom
@@ -28,7 +28,7 @@ R5        0.3mΩ             R_1210_3225Metric                          143.3500
 R14       5.1kΩ             R_0201_0603Metric                          148.7400   -93.9100    0.0000  bottom
 R63       2k21              R_0402_1005Metric                          140.7100   -91.2100  -90.0000  bottom
 R67       10k_1%            R_0201_0603Metric                          152.3000  -109.0500    0.0000  bottom
-R69       0R                R_0201_0603Metric                          138.6800   -93.3100    0.0000  bottom
+R69       0R                R_0201_0603Metric                          138.6800   -92.7600    0.0000  bottom
 R71       0R                R_0201_0603Metric                          136.2600   -97.5300    0.0000  bottom
 R73       0R                R_0201_0603Metric                          136.2800  -102.6800    0.0000  bottom
 TH1       10k_NTC_B3380     R_0201_0603Metric                          146.0000   -95.7000   90.0000  bottom

@@ -394,3 +394,31 @@ In1 U-turn at the via is gone too.
 ![](d19_pcb_top.png)
 
 DRC 0 / 0 unconnected / 0 parity. Nothing on In2/In3.
+
+## D20: Q1/Q2 stack up 0.55 mm; R70 moves into Q3's gate void (VBUS path fully open)
+
+D19 was still cramped, and the bulk caps can't be rearranged, so this makes a legal slot for R70 at Q3's
+gate. The whole Q1/Q2 stack moved up 0.55 mm:
+- Q1 and Q2 (a stacked pair), plus R68 and R69.
+- Q1_G and Q2_G, the gate vias beside R68/R69, and the vias in Q1/Q2's pads.
+- The tops of the PhaseA pour (F/B), the SenseA pour (B), and both lead-solder mask openings.
+
+J11's castellation holes and the 3x4 PhaseA lead-stitching via array stay where they were. The Q1/Q3
+courtyard gap grows from 0.18 to 0.73 mm.
+
+R70 now sits horizontally at (138.98, 97.45), in the void the gate pad and drive via already needed.
+GateBHigh drops straight down to the drive via, and Q3_G straight down into the gate pad. No gate copper
+is left in the VBUS pour between the bulk caps and the drains (D19's pair and resistor are gone).
+
+- Re-laid only the three dragged inner-layer chains: PhaseA sense and GateAHigh on In1, and the GateALow
+  stub. All 45/90 at matched widths; audit clean.
+- No new orphan islands. The pre-existing top GND orphan by the rim between Q1 and Q3 grew 1.7 -> 3.0 mm2.
+  It can't be stitched without cutting phase copper, so it's just unfilled.
+- Top VBUS copper in the cap-to-drain area (x 137-145, y 96.5-102): 22.9 (D18) -> 23.5 (D19) -> 24.4 mm2.
+  More importantly, the narrow neck next to the caps is gone.
+
+![](d20_pcb_top.png)
+![](d20_pcb_bottom.png)
+![](d20_pcb_in1.png)
+
+DRC 0 / 0 unconnected / 0 parity. Nothing on In2/In3. `export/` regenerated (position files changed).
