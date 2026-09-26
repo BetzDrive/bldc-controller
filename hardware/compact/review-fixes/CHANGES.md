@@ -167,3 +167,18 @@ from DT to GND is placed but **DNP**, so it builds at 55 ns until you populate i
 ![](d8_pcb_top.png)
 ![](d8_pcb_bottom.png)
 ![](d8_sch.png)
+
+## D9: NTC thermistor on GPIO29 / ADC3
+
+- **TH1 Murata NCP03XH103F05RL** (0201, 10 k 1 %, B25/50 = 3380 K 1 %; 490-11806-1-ND, 35.5 k stock) on the
+  bottom, 1.2 mm from shunt R3 in the low-side current path. Other end on GND pour.
+- **R67 10 k 1 %** (0201, RC0201FR-0710KL) from VDDA (U3's ADC_AVDD rail, so the reading is ratiometric) near
+  U3's ADC corner. Node `NTC_ADC` -> GPIO29/ADC3. ~1.65 V at 25 C; ~0.33 V at 100 C (NTC ~0.97 k).
+- Placement found by a search for legal spots (clearance/courtyard/edge/silk) ranked by distance to the FETs.
+  Routed with the grid router: 10.8 mm B.Cu + 13.2 mm In1 (around the centre hole), 2 through vias; bias
+  resistor to the existing pad-44 VDDA via, 1 via. Nothing on In2/In3 or the top.
+
+![](d9_pcb_B.png)
+![](d9_pcb_In1.png)
+![](d9_pcb_In4.png)
+![](d9_sch.png)
