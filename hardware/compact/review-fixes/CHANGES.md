@@ -182,3 +182,20 @@ from DT to GND is placed but **DNP**, so it builds at 55 ns until you populate i
 ![](d9_pcb_In1.png)
 ![](d9_pcb_In4.png)
 ![](d9_sch.png)
+
+## D10: Kelvin sense taps at the shunt pads' inner edges
+
+With a 0.3 mOhm 2-terminal shunt, pad + solder resistance is comparable to the shunt, so the sense points must
+sit at the pads' inner edges (between the solder joints), not where the phase current enters.
+
+- **R4 (phase B) was already right** (IN+ via at pad-1 inner edge, NT4 tie at pad-2 inner edge, return via in the
+  gap), so R3/R5 were brought to the same pattern.
+- **R3 (phase A):** IN+ microvia moved from the pad's outer end to the pad-1 inner edge, mid-width; NT5 tie moved
+  to the pad-2 inner edge with its return microvia in the gap. Short In4 stubs back to the existing sense pair.
+- **R5 (phase C):** return tie NT3 moved to the pad-2 inner edge (return re-routed on B.Cu). **IN+ tap left
+  mid-pad:** In4 under R5's inner half carries the whole A/B/C sense bus, so there's no legal via spot at the
+  inner edge without re-routing that bus. Worth doing when that bus is touched next.
+- Router fix: it now honours the routed net's own netclass clearance (DATA 0.15 mm), not just the obstacle's.
+
+![](d10_pcb_bottom.png)
+![](d10_pcb_in4.png)
