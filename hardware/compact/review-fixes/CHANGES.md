@@ -153,3 +153,17 @@ behaviour undefined).
 ![](d7_pcb_top.png)
 ![](d7_pcb_bottom.png)
 ![](d7_sch.png)
+
+## D8: DT resistor footprint (DNP)
+
+DT floating gives the fixed 55 ns deadtime. R66 (0201, RC0201FR-0710KL 10 k = 100 ns; 10-390 k -> 100-2000 ns)
+from DT to GND is placed but **DNP**, so it builds at 55 ns until you populate it.
+
+- Pin 27 stub + via; R66 on top beside it. Its GND pad sat in a pour pocket cut off by the new parts, so one
+  GND via ties it to pin 28's GND stub on the bottom.
+- R65 (D7) moved under R64 into open pour: next to R66 its GND pad only got one thermal spoke (DRC starved
+  thermal). No rules touched.
+
+![](d8_pcb_top.png)
+![](d8_pcb_bottom.png)
+![](d8_sch.png)
