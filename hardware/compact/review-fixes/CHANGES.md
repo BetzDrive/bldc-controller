@@ -94,3 +94,22 @@ clear latched faults, so it goes to a GPIO rather than a pull-up.
 ![](d4_pcb_bottom.png)
 ![](d4_sch_driver.png)
 ![](d4_sch_root.png)
+
+## D5: phase-lead castellations
+
+Per review (and your pick): castellations for the motor leads instead of the small mask-opened pads.
+
+- New footprint `compact:Castellation_2x0.6mm`: 2 plated half-holes (0.6 mm drill, 1.0 mm pad, 1.2 mm pitch),
+  pad property *castellated*, solid zone connection, no silk, excluded from BOM and position files.
+- J11/J12/J13 on PhaseA/B/C, centred on each phase pad and rotated tangent to the edge (hole centres on the
+  r = 15 mm outline). The existing top/bottom mask openings stay, so there's still a surface pad behind each.
+- Schematic: three Conn_01x01 symbols in the Frontend sheet on local PhaseA/B/C labels (join the hierarchical
+  phase nets); marked not-in-BOM / not-in-pos.
+- DRC treats castellated pads as edge-exempt, so no rule changes. In3 only loses slivers at the edge.
+- **Fab:** order with JLC's castellated-holes option; check their current minimum castellation hole size
+  against 0.6 mm when ordering.
+
+![](d5_pcb_top.png)
+![](d5_pcb_bottom.png)
+![](d5_pcb_in3.png)
+![](d5_sch.png)
