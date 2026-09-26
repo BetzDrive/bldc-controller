@@ -778,7 +778,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_SON:Texas_X2SON-4_1x1mm_P0.65mm"
+			(property "Footprint" "compact:Texas_X2SON-4_1x1mm_P0.65mm"
 				(at 0 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2008,7 +2008,7 @@
 					)
 				)
 			)
-			(property "Footprint" "RDA0015A-MFG"
+			(property "Footprint" "tpsm5601r:RDA0015A-MFG"
 				(at -0.254 18.796 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4584,7 +4584,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "compact:R_0402_1005Metric"
 			(at 83.82 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -4763,7 +4763,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "compact:R_0603_1608Metric"
 			(at 40.64 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -4942,7 +4942,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+		(property "Footprint" "compact:R_0402_1005Metric"
 			(at 55.88 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5880,7 +5880,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 209.55 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6226,7 +6226,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
+		(property "Footprint" "compact:R_0201_0603Metric"
 			(at 40.64 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -6339,7 +6339,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SON:Texas_X2SON-4_1x1mm_P0.65mm"
+		(property "Footprint" "compact:Texas_X2SON-4_1x1mm_P0.65mm"
 			(at 251.46 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -6762,7 +6762,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "compact:R_0603_1608Metric"
 			(at 226.06 72.898 90)
 			(hide yes)
 			(show_name no)
@@ -7183,7 +7183,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+		(property "Footprint" "compact:C_1210_3225Metric"
 			(at 133.35 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -7607,7 +7607,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
+		(property "Footprint" "compact:R_0201_0603Metric"
 			(at 195.58 81.28 0)
 			(hide yes)
 			(show_name no)
@@ -7721,7 +7721,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "compact:C_0402_1005Metric"
 			(at 234.95 127 0)
 			(hide yes)
 			(show_name no)
@@ -7992,7 +7992,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "compact:C_0402_1005Metric"
 			(at 262.89 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8183,7 +8183,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RDA0015A-MFG"
+		(property "Footprint" "tpsm5601r:RDA0015A-MFG"
 			(at 168.91 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -8336,7 +8336,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
+		(property "Footprint" "compact:R_0201_0603Metric"
 			(at 195.58 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -8450,7 +8450,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "compact:C_0402_1005Metric"
 			(at 234.95 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -9027,7 +9027,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "compact:C_0402_1005Metric"
 			(at 262.89 127 0)
 			(hide yes)
 			(show_name no)
@@ -9140,7 +9140,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_SON:Texas_X2SON-4_1x1mm_P0.65mm"
+		(property "Footprint" "compact:Texas_X2SON-4_1x1mm_P0.65mm"
 			(at 251.46 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -9252,7 +9252,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 218.44 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -9364,7 +9364,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0201_0603Metric"
+		(property "Footprint" "compact:R_0201_0603Metric"
 			(at 191.77 62.23 0)
 			(hide yes)
 			(show_name no)

@@ -12567,7 +12567,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 127 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -12873,7 +12873,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 127 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -13221,7 +13221,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 105.41 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -13335,7 +13335,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 127 74.93 0)
 			(hide yes)
 			(show_name no)

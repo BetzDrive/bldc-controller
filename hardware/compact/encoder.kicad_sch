@@ -34,7 +34,7 @@
 					)
 				)
 			)
-			(property "Footprint" "QFN-16_MA600_MNP"
+			(property "Footprint" "footprints:QFN-16_MA600_MNP"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2724,7 +2724,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 135.89 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -2812,7 +2812,7 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp yes)
 		(fields_autoplaced yes)
@@ -2837,7 +2837,7 @@
 				)
 			)
 		)
-		(property "Footprint" "QFN-16_MA600_MNP"
+		(property "Footprint" "footprints:QFN-16_MA600_MNP"
 			(at 88.9 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3039,7 +3039,7 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "4d88520a-1bbb-4f34-acd4-41c4add8bea8")
@@ -3065,7 +3065,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 135.89 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -3178,7 +3178,7 @@
 				)
 			)
 		)
-		(property "Footprint" "QFN-16_MA600_MNP"
+		(property "Footprint" "footprints:QFN-16_MA600_MNP"
 			(at 88.9 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3612,7 +3612,7 @@
 		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
-		(on_board yes)
+		(on_board no)
 		(in_pos_files yes)
 		(dnp yes)
 		(uuid "c32e6a5f-3fe0-4c20-80aa-0bf87954ce0e")
@@ -3638,7 +3638,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 146.05 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -3752,7 +3752,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0201_0603Metric"
+		(property "Footprint" "compact:C_0201_0603Metric"
 			(at 146.05 106.68 0)
 			(hide yes)
 			(show_name no)

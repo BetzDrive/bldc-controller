@@ -1636,7 +1636,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1210_3225Metric"
+		(property "Footprint" "compact:R_1210_3225Metric"
 			(at 215.9 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -1737,7 +1737,7 @@
 				)
 			)
 		)
-		(property "Footprint" "custom:NetTie-2_SMD_Pad0.3mm"
+		(property "Footprint" "compact:NetTie-2_SMD_Pad0.3mm"
 			(at 208.28 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -1819,7 +1819,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1210_3225Metric"
+		(property "Footprint" "compact:R_1210_3225Metric"
 			(at 152.4 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -2272,7 +2272,7 @@
 				)
 			)
 		)
-		(property "Footprint" "custom:NetTie-2_SMD_Pad0.3mm"
+		(property "Footprint" "compact:NetTie-2_SMD_Pad0.3mm"
 			(at 81.28 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -2429,7 +2429,7 @@
 				)
 			)
 		)
-		(property "Footprint" "custom:NetTie-2_SMD_Pad0.3mm"
+		(property "Footprint" "compact:NetTie-2_SMD_Pad0.3mm"
 			(at 144.78 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -3139,7 +3139,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1210_3225Metric"
+		(property "Footprint" "compact:R_1210_3225Metric"
 			(at 88.9 93.98 0)
 			(hide yes)
 			(show_name no)

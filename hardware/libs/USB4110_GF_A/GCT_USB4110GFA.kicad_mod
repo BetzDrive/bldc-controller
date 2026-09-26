@@ -1,12 +1,13 @@
 (footprint "GCT_USB4110GFA"
-	(version 20241229)
+	(version 20260206)
 	(generator "pcbnew")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(layer "F.Cu")
 	(property "Reference" "REF**"
-		(at -1.425 -3.135 0)
+		(at -1.425 -3.135 180)
 		(layer "F.SilkS")
-		(uuid "1f039baf-b6ee-4ec6-ba25-e8e31d458752")
+		(hide yes)
+		(uuid "18c0144a-37f6-45c6-8ce8-216d6465ab74")
 		(effects
 			(font
 				(size 1 1)
@@ -14,10 +15,10 @@
 			)
 		)
 	)
-	(property "Value" "GCT_USB4110GFA"
-		(at 4.29 7.265 0)
+	(property "Value" "USB4110GFA"
+		(at 4.29 7.265 180)
 		(layer "F.Fab")
-		(uuid "cb613bb9-e660-4840-bcb7-172f2cede2d8")
+		(uuid "0f05f4f2-dd3b-4307-9700-5fa783d451cd")
 		(effects
 			(font
 				(size 1 1)
@@ -26,10 +27,10 @@
 		)
 	)
 	(property "Datasheet" ""
-		(at 0 0 0)
+		(at 0 0 180)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "498505d4-4fc5-47b4-8de1-3641c8bb2050")
+		(uuid "51a507c4-4ddd-427c-892c-61b0af3a75cf")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -38,10 +39,10 @@
 		)
 	)
 	(property "Description" ""
-		(at 0 0 0)
+		(at 0 0 180)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "cf37a1d1-4ecb-481e-b15f-230b5c52cc12")
+		(uuid "ff2be2cc-c5ce-4653-977c-561cc3e822b8")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -49,7 +50,127 @@
 			)
 		)
 	)
+	(property "MF" "GCT"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "609dae7f-439e-4814-9ae3-fb29443da0f5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description_1" "USB-C (USB TYPE-C) USB 2.0 Receptacle Connector 24 (16+8 Dummy) Position Surface Mount, Right Angle; Through Hole"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b051a2c9-9c74-4a62-84c0-658ec697bc98")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Package" "None"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cb36156d-6bd0-4c62-a2fa-f2876c3a93be")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Price" "None"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ed92d6bd-e210-43d2-94a6-780c75e36c10")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MP" "USB4110GFA"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "92b6a682-4305-4ac6-bde7-6bacf47a2788")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Availability" "In Stock"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "085cc4fb-69df-4b0d-bccd-56ac3ccbe7c4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Digikey" "2073-USB4110-GF-A-6-ND"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2e16527a-360f-42b4-93f3-25be718653a0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "MPN" "USB4110GFA"
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a85deef5-225f-41c3-a49b-4f0a5b4e5002")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "JLCPCB" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "506a4760-3a19-41aa-b5f0-58a91f10d7f8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(sheetname "/Power & Comms/")
+	(sheetfile "power_n_comms.kicad_sch")
 	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
 		(start -4.47 0.86)
 		(end -4.47 2.07)
@@ -58,27 +179,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "3f62beaa-6891-42cc-b5ac-3d6692436148")
-	)
-	(fp_line
-		(start -4.47 4.79)
-		(end -4.47 6.28)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "686baefa-68d8-44d4-921a-6a20b10dc4eb")
-	)
-	(fp_line
-		(start -4.47 6.28)
-		(end 4.47 6.28)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "c6fbb647-c01e-4d69-b23e-f8a46e0c7523")
+		(uuid "c92046bf-a02f-40bd-9722-747768dfe7f5")
 	)
 	(fp_line
 		(start 4.47 0.86)
@@ -88,28 +189,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "ab26984b-c28b-4b0d-ae70-70dfdd3d08ef")
-	)
-	(fp_line
-		(start 4.47 6.28)
-		(end 4.47 4.79)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(layer "F.SilkS")
-		(uuid "75488bdf-6183-416a-a0f7-bff020fc4bf3")
-	)
-	(fp_circle
-		(center -3.78 -2.23)
-		(end -3.68 -2.23)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.SilkS")
-		(uuid "c2e37f88-1ea7-4959-942e-6d0e36687b71")
+		(uuid "ec0e4253-58aa-44a5-9d75-1bf1feffaea0")
 	)
 	(fp_line
 		(start -6.45 -1.9)
@@ -119,7 +199,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "08f701bc-c7f5-4f08-a951-7d09729fbeb3")
+		(uuid "3e272d34-8fea-47a0-9376-1716f7d9468c")
 	)
 	(fp_line
 		(start -6.45 6.53)
@@ -129,7 +209,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "62d53006-3de2-4a1a-aab0-7cb41511df8c")
+		(uuid "63efd54e-ccce-45b7-a251-d5444030f524")
 	)
 	(fp_line
 		(start 6.45 -1.9)
@@ -139,7 +219,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "d8c563e7-126f-445e-8d91-83162a62d9e1")
+		(uuid "86fd9f58-fd88-482d-8920-1a3fd0d21991")
 	)
 	(fp_line
 		(start 6.45 6.53)
@@ -149,7 +229,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "7b020b03-015b-4661-82f9-9cda9de237d9")
+		(uuid "c78c3000-6560-4fb5-becd-49bc32fee61f")
 	)
 	(fp_line
 		(start -4.47 -1.07)
@@ -159,7 +239,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "d7e70212-eea6-4cc9-a109-01091c175786")
+		(uuid "83607a28-68fe-4688-87e8-efeaefb91e86")
 	)
 	(fp_line
 		(start -4.47 6.28)
@@ -169,7 +249,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "3f3b4870-b458-4d41-8918-cf9c9b0de5f7")
+		(uuid "55cf1996-421c-413c-8c3e-68c25ac50f70")
 	)
 	(fp_line
 		(start 4.47 -1.07)
@@ -179,7 +259,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "7ad5ae07-ecf4-4125-90b1-a8a2670239e0")
+		(uuid "d48e32a2-8717-42c9-aca3-3db698c57ba6")
 	)
 	(fp_line
 		(start 4.47 6.28)
@@ -189,144 +269,133 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "66ebe64b-6713-4f2c-a49e-fa4ae72f2a8e")
-	)
-	(fp_circle
-		(center -3.78 -2.23)
-		(end -3.68 -2.23)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill no)
-		(layer "F.Fab")
-		(uuid "53c88e5b-de5c-4c74-9d0f-f41819101b8a")
+		(uuid "16612ce4-512b-4390-b6ba-3040a8e81d74")
 	)
 	(pad "" np_thru_hole circle
 		(at -2.89 0)
 		(size 0.65 0.65)
 		(drill 0.65)
 		(layers "*.Cu" "*.Mask")
-		(uuid "7bc7435c-d4be-47ce-845f-07b173d48f99")
+		(uuid "817b63fd-9b1b-4dc6-995c-b51693e5eedc")
 	)
 	(pad "" np_thru_hole circle
 		(at 2.89 0)
 		(size 0.65 0.65)
 		(drill 0.65)
 		(layers "*.Cu" "*.Mask")
-		(uuid "c5b19aa8-6cb2-4299-87d5-13c19202283d")
+		(uuid "9f49ad83-9215-42e5-8876-f1f2abff4b4b")
 	)
 	(pad "A1/B12" smd rect
 		(at -3.2 -1.075)
 		(size 0.6 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "039e1715-3037-4048-bbcd-9de7dc6f3001")
+		(uuid "fd107c76-cf24-469d-8335-c2d6d22cb131")
 	)
 	(pad "A4/B9" smd rect
 		(at -2.4 -1.075)
 		(size 0.6 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "12427530-b008-4f67-ba55-f2f2c03362d7")
+		(uuid "e68dbc47-2fd7-421e-b1cc-266288eb4cc9")
 	)
 	(pad "A5" smd rect
 		(at -1.25 -1.075)
 		(size 0.3 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "cb441fe9-74fd-44ec-8321-1d79fea371b4")
+		(uuid "15cc9609-ea23-4801-a179-3a0aa58b60cd")
 	)
 	(pad "A6" smd rect
 		(at -0.25 -1.075)
 		(size 0.3 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "e6613ee2-d03f-42d5-aecc-13e59cfd880b")
+		(uuid "d786c440-93a1-4c73-bd8a-4e3a9838d60c")
 	)
 	(pad "A7" smd rect
 		(at 0.25 -1.075)
 		(size 0.3 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "52eed688-26ac-4bdd-b686-8ee040d7e43a")
+		(uuid "dfe49086-1cee-4eb6-8bf1-baca24ff798f")
 	)
 	(pad "A8" smd rect
 		(at 1.25 -1.075)
 		(size 0.3 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "26ba05c0-a4d0-42b6-995d-afe87abcb88f")
+		(uuid "b4f724d5-61a1-4834-83e1-15982a1d1824")
 	)
 	(pad "B1/A12" smd rect
 		(at 3.2 -1.075)
 		(size 0.6 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "5ca13968-39cf-4b2f-aee5-0bd23928d921")
+		(uuid "cb62a345-690b-4a98-921c-599e1f20bc41")
 	)
 	(pad "B4/A9" smd rect
 		(at 2.4 -1.075)
 		(size 0.6 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "85c7ab90-3295-4a47-986b-6ba3000adf6e")
+		(uuid "1bcc6c1c-beb6-4244-8bb7-f0a68473395c")
 	)
 	(pad "B5" smd rect
 		(at 1.75 -1.075)
 		(size 0.3 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "d391db42-6f2e-47c9-9d28-f974d37ccb0c")
+		(uuid "7f8c64e5-9771-452a-9727-503a7968c198")
 	)
 	(pad "B6" smd rect
 		(at 0.75 -1.075)
 		(size 0.3 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "d1a5c066-9d81-4954-b551-0a8c4587ddd1")
+		(uuid "ecd887ed-4e07-4fad-83ca-6bd458b763f9")
 	)
 	(pad "B7" smd rect
 		(at -0.75 -1.075)
 		(size 0.3 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "ade684bf-54cb-44fa-aad0-19ec0bca5488")
+		(uuid "7626e6b1-0913-4a27-be6d-6cc53e2a5564")
 	)
 	(pad "B8" smd rect
 		(at -1.75 -1.075)
 		(size 0.3 1.15)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "3499384a-dd7b-46db-9088-c7a3b5fb5027")
+		(uuid "8cb19842-08ce-42c3-8cbd-d4c520f45e15")
 	)
 	(pad "S1" smd rect
 		(at -5.11 -0.5)
 		(size 2.18 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "6bb9b6d1-ab6e-41d3-9fb5-2afcf1896d3c")
+		(uuid "6efe2f4a-6c5e-48e3-8a87-a3be21f223e0")
 	)
 	(pad "S2" smd rect
 		(at 5.11 -0.5)
 		(size 2.18 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "671efc83-ba51-4bf2-ad14-61d427358d28")
+		(uuid "72032a43-59e7-4976-9953-38137b122111")
 	)
 	(pad "S3" smd rect
 		(at -5.11 3.43)
 		(size 2.18 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "fb512b20-0e2b-464c-afff-c0e6a0c7829d")
+		(uuid "f7750d53-968d-4943-b0a5-a1dd0742341a")
 	)
 	(pad "S4" smd rect
 		(at 5.11 3.43)
 		(size 2.18 2)
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(solder_mask_margin 0.102)
-		(uuid "d62918c9-60c7-476f-88a0-d106cf04904a")
+		(uuid "d3b80272-93e1-4198-b50e-413e41d12833")
 	)
 	(embedded_fonts no)
 	(model "../libs/USB4110_GF_A/USB4110GFA.step"

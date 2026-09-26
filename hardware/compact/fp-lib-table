@@ -6,5 +6,6 @@
   (lib (name "tpsm5601r")(type "KiCad")(uri "${KIPRJMOD}/../libs/TPSM5601R/")(options "")(descr ""))
   (lib (name "usb4110")(type "KiCad")(uri "${KIPRJMOD}/../libs/USB4110_GF_A/")(options "")(descr ""))
   (lib (name "custom")(type "KiCad")(uri "${KIPRJMOD}/../../../../kicad-libs/custom")(options "")(descr ""))
+  (lib (name "compact")(type "KiCad")(uri "${KIPRJMOD}/../libs/compact.pretty")(options "")(descr "Board-matched copies of stock/external footprints"))
   (lib (name "footprints")(type "KiCad")(uri "${KIPRJMOD}/../libs//MA600/footprints.pretty")(options "")(descr ""))
 )
