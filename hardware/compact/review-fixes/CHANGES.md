@@ -51,3 +51,19 @@ with INLA-C, so the driver would sit in undervoltage lockout.
 ![](d3_pcb_top.png)
 ![](d3_pcb_bottom.png)
 ![](d3_sch.png)
+
+## D3b: PVDD rerouted on In3, top GND pour restored
+
+D3's 0.25 mm F.Cu VBUS trace from pin 1 up to Q5's drain split the top GND pour: the strip between the trace
+and U1's via column was lost (see `d3_pcb_top.png`).
+
+- F.Cu PVDD trace removed. PVDD now runs on **In3** (a GND plane with no traces here, paired with In2) from the
+  pin-1 via to a new VBUS via at (140.2, 106.1) inside the top VBUS pour under Q5's drain. That spot was
+  searched for 0.2 mm clearance to every other net on all six layers, including Q6's pads underneath.
+- C42 moved so its VBUS pad sits on the pin-1 via; its GND pad lands in the restored top pour.
+- The top pocket between board edge, Q5 and U1's vias gets one GND stitch via (the new VBUS via sits in its neck).
+- Cost: a ~0.6 x 4.3 mm slot (plus a small wedge by U1's via column) in In3; see `d3b_pcb_in3.png`.
+
+![](d3b_pcb_top.png)
+![](d3b_pcb_in3.png)
+![](d3_net_top.png)
