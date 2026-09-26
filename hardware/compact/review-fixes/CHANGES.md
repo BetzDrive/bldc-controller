@@ -342,3 +342,32 @@ via. The through vias leave only small antipads in In2/In3; nothing is routed on
 ![](d17_pcb_top.png)
 
 DRC 0 / 0 unconnected / 0 parity. `export/` regenerated.
+
+## D18: all added traces re-laid at 45/90 degrees, widths matched
+
+You pointed out that some traces I added didn't match the width of the trace they joined, and that one
+entered a microvia at an odd angle. An audit of every segment added since the pre-review board found
+more: my router straightened paths into any-angle segments and used 0.15 mm everywhere.
+
+- Fixed the router: segments are 0/45/90 only, each stretch is a straight or a straight-plus-45 dogleg,
+  entries land exactly on pad and via centres, and it honours the routed net's own clearance class
+  (DATA 0.15, HVPD 0.2).
+- Re-laid 44 added chains, each on its own layer between its original pads, vias and junctions:
+  - Width = the existing trace it joins.
+  - Gate nets (Gate*, Q*_G) with nothing old to join use 0.2 mm, like the rest of the gate drive.
+  - U4 VIN to C25 is now 0.5 mm, matching the VBUS trace it meets.
+  - One exception: Q3_G only fits at 0.15 mm.
+- Hand-laid:
+  - GVDD (U1 pin 4 to C41): straight out of the pad, then 45 degrees into C41.
+  - nSLEEP on In1: runs parallel to SenseAGained at minimum pitch, so no GND sliver forms between them.
+- Audit after: 0 off-angle segments, 0 width mismatches at junctions. The only remaining short legs are
+  0.01-0.19 mm, where a trace lands on an off-grid pad centre inside the pad or via copper.
+- No new pour islands on B.Cu, In1 or In4. DRC 0 / 0 unconnected / 0 parity. Nothing on In2/In3.
+
+![](d18_gate_top.png)
+![](d18_gate_bot.png)
+![](d18_lower_bot.png)
+![](d18_buck_top.png)
+![](d18_buck_bot.png)
+![](d18_inner1.png)
+![](d18_inner4.png)
