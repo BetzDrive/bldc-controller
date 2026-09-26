@@ -33,3 +33,21 @@ wired straight to GND.
 ![](d2_pcb_bottom.png)
 ![](d2_sch.png)
 ![](d2_sch_boot.png)
+
+## D3: PVDD from VBUS (was on the 3.3 V VDD rail)
+
+PVDD (pin 1) is the bridge/gate-driver supply input, 4.5-60 V. It was wired to VDD (3.3 V, U11 LDO) together
+with INLA-C, so the driver would sit in undervoltage lockout.
+
+- Schematic: PVDD split from the INLx/VDD wire (INLx stay on VDD = 3x-PWM enable), now on **VBUS** with
+  **C42, 100 nF 100 V X7R 0402** (GRM155R72A104KA01D) to GND.
+- Board: pin 1's VDD stub and via removed. New VBUS via just outside pin 1, then a 0.25 mm F.Cu trace up into
+  Q5's drain pad (VBUS). C42 sits on top beside that trace, with its own GND via (the trace cuts a sliver of top
+  GND pour off, so the pad needs it).
+- The CPL via beside pin 2 was 0.16 mm from pin 1, fine against VDD but under VBUS's 0.2 mm (HVPD) clearance. Moved
+  0.22 mm outward with a short B.Cu stub to pin 2.
+- Bulk (> 10 uF) comes from C30-C32 (10 uF 1210 each on VBUS) about 4-5 mm away via Q5's drain copper.
+
+![](d3_pcb_top.png)
+![](d3_pcb_bottom.png)
+![](d3_sch.png)
