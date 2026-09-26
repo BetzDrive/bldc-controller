@@ -217,3 +217,14 @@ edges.
 ![](d11_pcb_top.png)
 ![](d11_pcb_bottom.png)
 ![](d11_sch.png)
+
+## D12: via-in-pad marked filled + capped
+
+82 of the board's 229 vias sit inside pads (IC exposed pads, cap/FET/shunt/USB pads, the new gate/sense vias).
+Unfilled, they wick solder away and can leave dry joints. Each of those 82 vias now carries KiCad 10's
+`filling yes` + `capping yes` properties (epoxy-filled, plated over = POFV / IPC-4761 type VII), so the intent
+is in the design data, not just a note.
+
+- **Order with via-in-pad filling (POFV / "epoxy filled & capped")** at JLCPCB. It's normally included on their
+  6-layer+ boards, but confirm on the order page. Laser microvias are copper-filled as part of the HDI process.
+- No copper changed; DRC unchanged.
