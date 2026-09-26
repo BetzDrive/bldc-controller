@@ -67,3 +67,14 @@ and U1's via column was lost (see `d3_pcb_top.png`).
 ![](d3b_pcb_top.png)
 ![](d3b_pcb_in3.png)
 ![](d3_net_top.png)
+
+## D3c: keep In2/In3 clean, PVDD run on In4 instead
+
+In2/In3 are intentionally near-solid ground planes. D3b's PVDD trace on In3 slotted one of them; moved to In4
+(signal layer; same straight path, nearest In4 trace GateCLow at 0.23 mm vs 0.2 mm rule). In2/In3 are now
+identical to the original board apart from the new via holes (`d3_net_in3.png`); the only traces left on In2
+are the original VDD/VDDA ones.
+
+![](d3c_pcb_in3.png)
+![](d3c_pcb_in4.png)
+![](d3_net_in3.png)
