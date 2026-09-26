@@ -199,3 +199,21 @@ sit at the pads' inner edges (between the solder joints), not where the phase cu
 
 ![](d10_pcb_bottom.png)
 ![](d10_pcb_in4.png)
+
+## D11: series gate resistors (0 R placeholders) on all six FETs
+
+The DRV8328's drive strength is fixed, so a series gate resistor is the only knob for switching speed. Six 0201
+footprints, fitted with **0 R** (Yageo RC0201JR-070RL, 311-0.0NCT-ND, 6.6 M stock); swap to a few ohms to slow
+edges.
+
+- Schematic (Frontend): R68-R73 between each gate label and FET pin 9; FET side nets named `Qn_G`.
+- Board, per FET: the gate pad's in-pad microvia was removed; the resistor sits at a searched legal spot next
+  to the gate pad (same side as the FET); FET side = one short same-layer stub; driver side = one via back to the
+  existing In1 (high side) / In4 (low side) gate trace (3 microvias, 3 through vias). Nothing on In2/In3.
+- **Watch:** R71 (Q4) and R73 (Q6) had only one legal spot each, right beside the phase-lead pads on the bottom
+  (R73 is ~0.2 mm from the Phase C pad). Solder motor leads carefully there, or move those two if you'd rather
+  keep that area clear. Q5's resistor is 2.3 mm from its gate (top pocket), with a short top-side run.
+
+![](d11_pcb_top.png)
+![](d11_pcb_bottom.png)
+![](d11_sch.png)
