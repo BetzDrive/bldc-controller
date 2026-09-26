@@ -136,3 +136,20 @@ table: CBST 1 uF 25 V, CGVDD >= 10 uF 25 V, CCP 470 nF PVDD-rated, CPVDD 0.1 uF 
 
 ![](d6_pcb_top.png)
 ![](d6_sch.png)
+
+## D7: VDSLVL set by a divider (was floating)
+
+Floating VDSLVL = internal 250 k pulldown = 0 V, outside the documented 0.1-2.5 V range (VDS overcurrent
+behaviour undefined).
+
+- R64 150 k (VDD) / R65 10 k (GND), both 0201 1 % (Yageo RC0201FR-07150KL YAG2272CT-ND, 136 k stock;
+  RC0201FR-0710KL 311-10.0KMCT-ND, 5.4 M stock) -> 0.206 V; ~0.20 V with the 150-350 k internal pulldown.
+- Trip = VDSLVL / R_DS(on): ~90 A cold (2.2 mOhm) down to ~60 A hot (~3.3 mOhm). The current-sense range is
+  22 A (0.3 mOhm x 500 V/V), so this is short-circuit protection at ~3-4x full scale. **To retune:** change R65
+  (20 k -> 0.39 V, 5.1 k -> 0.11 V; keep >= 0.1 V).
+- Board: pin 26 stub + via; R65 sits on that via on top, R64 on top below the label feeding from the existing
+  VDD via at (145.21, 110.89). F.Cu only on top; nothing on In2/In3.
+
+![](d7_pcb_top.png)
+![](d7_pcb_bottom.png)
+![](d7_sch.png)
