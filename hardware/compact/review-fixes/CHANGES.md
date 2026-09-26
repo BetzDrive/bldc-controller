@@ -292,3 +292,30 @@ kept, no DRC rules changed. The new vias in pads are marked filled + capped (as 
 ![](d15_pcb_in4.png)
 
 `export/` (Gerbers, drills, pos, BOM, zip) regenerated. DRC 0 / 0 unconnected / 0 parity; ERC 81, unchanged.
+
+## D16: re-stitch orphaned bottom GND/GNDD pour
+
+You spotted that the bottom pour between U3 (RP2350) and U1 (DRV8328) had disappeared. Cause: the traces added in
+D4 (nSLEEP), D9 (NTC to GPIO29) and D10 (R5 Kelvin return) cut that pour into pockets with no connection
+to their net, and KiCad deletes unconnected fill islands. Bottom copper in the area (x 140-157, y 104-115) went
+87 mm2 (pre-review) -> 42 mm2; D10 alone removed 30 mm2 of GND next to U1.
+
+![](gnd_loss_d10.png)
+
+Fix (no traces moved, no rules changed):
+- GND pocket by U1 (16.5 mm2): 4 microvias B.Cu <-> In4 (In4 is GND there). They don't go through In2/In3.
+- GNDD pockets (14.4 + 11.2 + 1.2 mm2): 6 through vias to the top GNDD pour. In4 is GND, not GNDD, so a
+  microvia can't reach it. Each one leaves a 0.3 mm via antipad in the In1-In4 GND planes. I dropped two
+  candidates that would have pinched off a sliver of In1.
+- Result: no orphan islands left on B.Cu, and bottom copper in the area is back to 69 mm2. The rest of the
+  difference is the new traces themselves.
+- Left as is: two older In4 GND islands (9.8 mm2 by the phase-B lead, 7.1 mm2 under U3). The top and bottom
+  above them are phase pour / GNDD, so a GND via would cut those pours. They sit right against the solid
+  In3 GND plane.
+
+![](d16_pcb_bottom.png)
+![](d16_pcb_top.png)
+![](d16_pcb_in1.png)
+![](d16_pcb_in4.png)
+
+DRC 0 / 0 unconnected / 0 parity. `export/` regenerated.
