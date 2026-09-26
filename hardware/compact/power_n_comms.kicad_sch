@@ -7172,7 +7172,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 100V"
 			(at 132.588 68.072 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7216,7 +7216,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-16266-1-ND"
+		(property "Digikey" "GMC32X7S106K100NT-ND"
 			(at 133.35 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -7227,7 +7227,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32EC72A106KE05L"
+		(property "MPN" "GMC32X7S106K100NT"
 			(at 133.35 66.04 0)
 			(hide yes)
 			(show_name no)

@@ -671,7 +671,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 100V"
 			(at 0 2.3 0)
 			(layer "F.Fab")
 			(uuid "241bcb21-fe19-4b6c-81fd-7dc7c3eba4d8")
@@ -706,7 +706,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-16266-1-ND"
+		(property "Digikey" "GMC32X7S106K100NT-ND"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -719,7 +719,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32EC72A106KE05L"
+		(property "MPN" "GMC32X7S106K100NT"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3427,7 +3427,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 100V"
 			(at 0 2.3 0)
 			(layer "F.Fab")
 			(uuid "7bf050f9-775f-4372-a84e-7b7496c8f7f0")
@@ -3462,7 +3462,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-16266-1-ND"
+		(property "Digikey" "GMC32X7S106K100NT-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3475,7 +3475,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32EC72A106KE05L"
+		(property "MPN" "GMC32X7S106K100NT"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15689,7 +15689,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 100V"
 			(at 0 2.3 90)
 			(layer "F.Fab")
 			(uuid "2b2c4bd6-f1e5-485e-aeaf-e83465ea65b3")
@@ -15724,7 +15724,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-16266-1-ND"
+		(property "Digikey" "GMC32X7S106K100NT-ND"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15737,7 +15737,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32EC72A106KE05L"
+		(property "MPN" "GMC32X7S106K100NT"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18261,7 +18261,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 100V"
 			(at 0 2.3 0)
 			(layer "F.Fab")
 			(uuid "496bc9ad-cff7-460a-88c5-f33d529c85a9")
@@ -18296,7 +18296,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-16266-1-ND"
+		(property "Digikey" "GMC32X7S106K100NT-ND"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18309,7 +18309,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32EC72A106KE05L"
+		(property "MPN" "GMC32X7S106K100NT"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")

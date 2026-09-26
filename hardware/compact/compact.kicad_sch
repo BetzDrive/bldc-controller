@@ -7973,7 +7973,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 100V"
 			(at 222.758 97.536 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8017,7 +8017,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-16266-1-ND"
+		(property "Digikey" "GMC32X7S106K100NT-ND"
 			(at 222.25 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -8028,7 +8028,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32EC72A106KE05L"
+		(property "MPN" "GMC32X7S106K100NT"
 			(at 222.25 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -10249,7 +10249,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 100V"
 			(at 210.058 97.536 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10293,7 +10293,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-16266-1-ND"
+		(property "Digikey" "GMC32X7S106K100NT-ND"
 			(at 209.55 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -10304,7 +10304,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32EC72A106KE05L"
+		(property "MPN" "GMC32X7S106K100NT"
 			(at 209.55 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -11812,7 +11812,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "10uF 100V"
 			(at 216.408 97.536 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11856,7 +11856,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-16266-1-ND"
+		(property "Digikey" "GMC32X7S106K100NT-ND"
 			(at 215.9 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -11867,7 +11867,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32EC72A106KE05L"
+		(property "MPN" "GMC32X7S106K100NT"
 			(at 215.9 95.25 0)
 			(hide yes)
 			(show_name no)

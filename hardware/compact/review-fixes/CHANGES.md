@@ -238,3 +238,20 @@ excluded), BOM with DigiKey/MPN columns, and `compact-export.zip`. 3D renders re
 
 Final state: DRC 0 errors / 0 warnings / 0 unconnected / 0 parity; no DRC rules changed; In2/In3 carry only the
 original VDD/VDDA traces.
+
+## D14: 60 V design basis (regen spikes) - rating audit
+
+Basis: VBUS can spike to **60 V** during regen, so anything that sees VBUS must be rated >= 60 V. Every part on a
+VBUS-referenced net was checked (no layout change; field/BOM update only):
+
+| Part | Sees | Rating | Result |
+|---|---|---|---|
+| Q1-Q6 IQE022N06LM5CGSC | VBUS / phase | 60 V V_DS | OK (at limit; keep ringing in check, see gate resistors D11) |
+| U1 DRV8328 PVDD / BSTx | VBUS / VBUS+GVDD | 65 V / 80 V abs max | OK |
+| U4 TPSM5601R | VBUS | 4.2-60 V input | OK (at limit). **Out of stock until ~Jan 2027** |
+| C42 PVDD decoupling | VBUS | 100 V | OK |
+| C25, C30-C32 bulk | VBUS | 100 V | OK; part **changed** (Murata GRM32EC72A106KE05L out of stock) to **Cal-Chip GMC32X7S106K100NT** (100 V X7S 1210, GMC32X7S106K100NT-ND, 456 k stock) |
+| J1/J2 USB4110-GF-A | VBUS | 48 V DC | Intentionally out of spec (your call: fine at 60 V, keep <= 5 A) |
+| C8 charge pump (CPH-CPL) | <= V_GVDD (~12 V) | 50 V | OK. TI's table says "PVDD-rated", but the abs-max table limits CPH/CPL to V_GVDD, so it never sees VBUS; no 0402/0603 470 nF >= 60 V exists (smallest is 0805, thin stock) |
+| C9-C11 bootstrap | BSTx-SHx ~12 V | 25 V | OK (differential only) |
+| R68/R70/R72 high-side gate R | ~0 V across | 0201 | OK (floats with the switch node; only I x R across it) |
