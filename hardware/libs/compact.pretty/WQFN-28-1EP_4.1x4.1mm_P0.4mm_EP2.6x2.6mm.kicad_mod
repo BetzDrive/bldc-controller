@@ -9,7 +9,7 @@
 		(at 3.73 -3.05 180)
 		(layer "F.SilkS")
 		(hide yes)
-		(uuid "ae9ed303-68c3-48df-bf9d-61dbb422699f")
+		(uuid "703e14a7-08d1-4942-aaf1-2502052486e7")
 		(effects
 			(font
 				(size 1 1)
@@ -20,7 +20,7 @@
 	(property "Value" "DRV8328BRUYR"
 		(at 0 3.1 180)
 		(layer "F.Fab")
-		(uuid "73c71df9-5ec0-4089-9b40-3c58ee0d09bb")
+		(uuid "537bcb90-3372-41fc-a435-a2ca6d7b040d")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(at 0 0 180)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "a55ba6d5-d3ea-41d0-81e9-5904e4c6ff1f")
+		(uuid "9f6f2777-c564-40a8-8716-d6393b39b21d")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -44,7 +44,7 @@
 		(at 0 0 180)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "d90415f9-884b-4c1d-94e9-4da7e79db40d")
+		(uuid "ab423839-6dff-4403-bc2b-5ebe57aaf79d")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -166,8 +166,8 @@
 		(uuid "d3dfdfc9-0ed7-49a4-881a-221b5b520657")
 	)
 	(fp_line
-		(start -3.35 -3.35)
-		(end -3.35 3.35)
+		(start -2.45 -2.45)
+		(end -2.45 2.45)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -176,8 +176,8 @@
 		(uuid "3b786700-24ab-4dcd-9966-cea568382805")
 	)
 	(fp_line
-		(start -3.35 3.35)
-		(end 3.35 3.35)
+		(start -2.45 2.45)
+		(end 2.45 2.45)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -186,8 +186,8 @@
 		(uuid "88b32c18-05af-4b89-85e2-58ed2068536b")
 	)
 	(fp_line
-		(start 3.35 -3.35)
-		(end -3.35 -3.35)
+		(start 2.45 -2.45)
+		(end -2.45 -2.45)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -196,8 +196,8 @@
 		(uuid "0c882e6f-30d8-4227-93c4-8258cec9e4e9")
 	)
 	(fp_line
-		(start 3.35 3.35)
-		(end 3.35 -3.35)
+		(start 2.45 2.45)
+		(end 2.45 -2.45)
 		(stroke
 			(width 0.05)
 			(type solid)

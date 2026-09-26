@@ -1544,12 +1544,6 @@
 		(uuid "d6427d8e-aa53-4ed1-b041-28c701fd48d1")
 	)
 	(junction
-		(at 101.6 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d66cbe23-d87a-49ed-ada9-dc4a64b00211")
-	)
-	(junction
 		(at 101.6 114.3)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1847,16 +1841,6 @@
 	)
 	(wire
 		(pts
-			(xy 100.33 95.25) (xy 101.6 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6e9dbd7d-27aa-45d5-b9fd-ffb1073bc5b7")
-	)
-	(wire
-		(pts
 			(xy 133.35 80.01) (xy 138.43 80.01)
 		)
 		(stroke
@@ -2124,16 +2108,6 @@
 			(type default)
 		)
 		(uuid "e5697990-8041-47bb-8d7e-7cdd87006eda")
-	)
-	(wire
-		(pts
-			(xy 100.33 93.98) (xy 100.33 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb276d9e-453e-46e6-9cb8-235d42350132")
 	)
 	(wire
 		(pts
@@ -12556,7 +12530,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF"
+		(property "Value" "1uF"
 			(at 133.35 50.8 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12600,7 +12574,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" ""
 			(at 127 52.07 90)
 			(hide yes)
 			(show_name no)
@@ -12611,7 +12585,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" ""
 			(at 127 52.07 90)
 			(hide yes)
 			(show_name no)
@@ -12862,7 +12836,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF"
+		(property "Value" "1uF"
 			(at 133.35 62.23 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12906,7 +12880,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" ""
 			(at 127 63.5 90)
 			(hide yes)
 			(show_name no)
@@ -12917,7 +12891,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" ""
 			(at 127 63.5 90)
 			(hide yes)
 			(show_name no)
@@ -13324,7 +13298,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7uF"
+		(property "Value" "1uF"
 			(at 133.35 73.66 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13368,7 +13342,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" ""
 			(at 127 74.93 90)
 			(hide yes)
 			(show_name no)
@@ -13379,7 +13353,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" ""
 			(at 127 74.93 90)
 			(hide yes)
 			(show_name no)
@@ -13583,5 +13557,237 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 92.71 100.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fe19fb3f-14ea-4655-bf30-8c9d01466368")
+		(property "Reference" "C41"
+			(at 93.218 98.044 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF 35V"
+			(at 93.218 102.616 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "compact:C_0603_1608Metric"
+			(at 92.71 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 92.71 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 92.71 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey" ""
+			(at 92.71 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM188R6YA106MA73D"
+			(at 92.71 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" ""
+			(at 92.71 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "16bd3a65-d885-49d1-8bbb-518532fd7fba")
+		)
+		(pin "1"
+			(uuid "37070a90-151f-4288-b6a9-87b436a4044f")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
+					(reference "C41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 92.71 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "239e10a0-ea36-4343-853f-d8e9400f666d")
+		(property "Reference" "#PWR134"
+			(at 92.71 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 92.71 107.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 92.71 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 92.71 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 92.71 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "07aac8a1-e74b-4348-9119-e9e90c6b7d6b")
+		)
+		(instances
+			(project "compact"
+				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
+					(reference "#PWR134")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 100.33 93.98) (xy 100.33 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea0f5bc0-715c-414f-8577-fe7ec1eec65c")
+	)
+	(wire
+		(pts
+			(xy 100.33 96.52) (xy 92.71 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c91b5d0-156b-4163-b23d-99bfe2d00202")
+	)
+	(wire
+		(pts
+			(xy 92.71 96.52) (xy 92.71 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a21a7a53-63ba-4778-9b3c-611c09af323a")
+	)
+	(label "GVDD"
+		(at 93.98 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "86a04976-4a98-4228-b93d-304dd47eec3d")
 	)
 )
