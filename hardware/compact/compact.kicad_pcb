@@ -13219,6 +13219,17 @@
 			(uuid "b4928bd3-eda8-4f69-ac83-cb3dc2c7890c")
 		)
 		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-16-1EP_4x4mm_P0.65mm_EP2.1x2.1mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 0.875 1.125 2.333)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "compact:C_0402_1005Metric"
 		(layer "F.Cu")
