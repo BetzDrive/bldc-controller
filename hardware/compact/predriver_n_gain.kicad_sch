@@ -14225,4 +14225,25 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 88.9 85.09) (xy 80.01 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c61a64d-075b-4c8a-93e9-df2e5b925806")
+	)
+	(hierarchical_label "nSLEEP"
+		(shape input)
+		(at 80.01 85.09 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "527f936a-4ef9-4d84-b77f-aa2b1ca8ea0d")
+	)
 )

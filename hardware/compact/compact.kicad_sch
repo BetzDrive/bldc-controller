@@ -3680,10 +3680,6 @@
 		(uuid "0714d84f-fabd-465c-9952-c29e6f45bb8d")
 	)
 	(no_connect
-		(at 158.75 132.08)
-		(uuid "0ac3e140-831b-4b93-b85c-de5de51750b2")
-	)
-	(no_connect
 		(at 158.75 137.16)
 		(uuid "118a577f-ee56-439a-aba4-cbdb924d9e1f")
 	)
@@ -13234,6 +13230,16 @@
 				(justify right)
 			)
 		)
+		(pin "nSLEEP" input
+			(at 196.85 142.24 180)
+			(uuid "ab72f8c7-c464-4f13-98ee-6caad0b61643")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "compact"
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
@@ -13347,6 +13353,46 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 158.75 132.08) (xy 176.53 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0b459566-d1aa-4c4a-8332-f213d2e65509")
+	)
+	(label "nSLEEP"
+		(at 176.53 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "85a955cf-f84c-4e90-936c-d9bd57d3a900")
+	)
+	(wire
+		(pts
+			(xy 181.61 142.24) (xy 196.85 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2754719-a959-4aa7-ac4a-6fbbdacd7a85")
+	)
+	(label "nSLEEP"
+		(at 181.61 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd484c1a-b9cd-4aec-95a1-2acf22e1f43c")
 	)
 	(sheet_instances
 		(path "/"

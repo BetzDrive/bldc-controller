@@ -78,3 +78,19 @@ are the original VDD/VDDA ones.
 ![](d3c_pcb_in3.png)
 ![](d3c_pcb_in4.png)
 ![](d3_net_in3.png)
+
+## D4: nSLEEP to the MCU (was floating)
+
+nSLEEP (pin 25) has an internal pulldown, so floating = permanently asleep. It also needs a 1-1.2 us low pulse to
+clear latched faults, so it goes to a GPIO rather than a pull-up.
+
+- Schematic: `nSLEEP` hierarchical label on U1 pin 25, new sheet pin, and **U3 GPIO20 (pad 32)** in the root
+  (no-connect flag removed). GPIO20 chosen because GPIO20-23 face U1; any free GPIO works in firmware.
+- Board: routed with a small grid router (B.Cu/In4/In1 only, never In2/In3/top pour; own-netclass clearances,
+  hole clearance, keepouts). Result: **15.5 mm on B.Cu only, no vias**, along the lower edge under U2's via
+  block. It crosses the bottom GND/GNDD pour split at x = 150 (as nFAULT already does on In4).
+- **Firmware:** drive GPIO20 high to enable the driver; pulse low 1-1.2 us to clear faults.
+
+![](d4_pcb_bottom.png)
+![](d4_sch_driver.png)
+![](d4_sch_root.png)
