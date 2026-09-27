@@ -747,3 +747,20 @@ into a half-covered hole) and 7 sat right at the mask edge. R5 had none inside i
 ![](d36_in1.png)
 
 DRC 0 / 0 unconnected / 0 parity. No pour islands changed.
+
+## D37: NTC off In1 (pour whole again); TH1 moved beside R5
+
+You pointed out that D36's 13.8 mm NTC run on In1 split the In1 ground pour. Instead of re-routing it, TH1 moved so
+the NTC signal never needs In1:
+- **TH1** is now on the bottom at (146.25, 105.15), right beside R5's GND pad. Its GND pad ties into R5's GND pad
+  (thermal bond to the phase-C shunt; it was bonded to R3/phase A before). R5 and Q6 are the same kind of
+  hotspot.
+- **NTC_ADC** is now bottom-layer only: TH1 to R67 (4.9 mm, 45/90) to U3 pin 43. The whole In1 run and both of
+  its vias are removed, so **In1 has no NTC copper at all** and its pour is continuous again.
+- One 1.0 mm2 unfilled GND pocket remains on the bottom between the NTC trace and SenseCReturn. There's no legal
+  via spot inside it, and it's empty copper, not floating copper.
+
+![](d37_in1.png)
+![](d37_bottom.png)
+
+DRC 0 / 0 unconnected / 0 parity.
