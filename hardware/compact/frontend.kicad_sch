@@ -1760,7 +1760,18 @@
 				)
 			)
 		)
-		(property "MPN" "SR120620F0M30SZ"
+		(property "MPN" "HCS1206FTL300"
+			(at 215.9 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey" "HCS1206FTL300CT-ND"
 			(at 215.9 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -1943,7 +1954,18 @@
 				)
 			)
 		)
-		(property "MPN" "SR120620F0M30SZ"
+		(property "MPN" "HCS1206FTL300"
+			(at 152.4 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey" "HCS1206FTL300CT-ND"
 			(at 152.4 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3263,7 +3285,18 @@
 				)
 			)
 		)
-		(property "MPN" "SR120620F0M30SZ"
+		(property "MPN" "HCS1206FTL300"
+			(at 88.9 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Digikey" "HCS1206FTL300CT-ND"
 			(at 88.9 93.98 0)
 			(hide yes)
 			(show_name no)

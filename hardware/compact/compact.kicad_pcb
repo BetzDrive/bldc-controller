@@ -18042,7 +18042,7 @@
 				)
 			)
 		)
-		(property "Digikey" "AOTA-B201610S3R3-101-T"
+		(property "Digikey" "535-AOTA-B201610S3R3-101-TDKR-ND"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18055,7 +18055,7 @@
 				)
 			)
 		)
-		(property "MPN" "535-AOTA-B201610S3R3-101-TDKR-ND"
+		(property "MPN" "AOTA-B201610S3R3-101-T"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22890,7 +22890,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "SR120620F0M30SZ"
+		(property "MPN" "HCS1206FTL300"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22902,6 +22902,17 @@
 					(thickness 0.15)
 				)
 				(justify mirror)
+			)
+		)
+		(property "Digikey" "HCS1206FTL300CT-ND"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "99d97ddf-c383-4add-966e-5af586109b9b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property ki_fp_filters "R_*")
@@ -28488,7 +28499,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "SR120620F0M30SZ"
+		(property "MPN" "HCS1206FTL300"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28500,6 +28511,17 @@
 					(thickness 0.15)
 				)
 				(justify mirror)
+			)
+		)
+		(property "Digikey" "HCS1206FTL300CT-ND"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "61ec371b-d1f6-45d5-94c5-3ca37c1a8cd5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property ki_fp_filters "R_*")
@@ -28730,7 +28752,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "SR120620F0M30SZ"
+		(property "MPN" "HCS1206FTL300"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28742,6 +28764,17 @@
 					(thickness 0.15)
 				)
 				(justify mirror)
+			)
+		)
+		(property "Digikey" "HCS1206FTL300CT-ND"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "ac80691b-4c61-4eae-a3f0-463f0196fdce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property ki_fp_filters "R_*")

@@ -526,3 +526,25 @@ From the power-path review:
 ![](d23_caps_top.png)
 
 Renders refreshed (`renders/`), including isometric top and bottom views.
+
+## D24: BOM fixes, shunt part check, footprint checks against the datasheets
+
+- **L1:** its MPN and DigiKey fields were swapped. Now MPN AOTA-B201610S3R3-101-T,
+  DigiKey 535-AOTA-B201610S3R3-101-TDKR-ND (schematic, board and `export/bom.csv`).
+- **R3-R5 shunt:** the old MPN, Ever Ohms SR120620F0M30SZ (LCSC C5119461), is a **1206** part, 0.3 mOhm +/-1 % 2 W.
+  - Added a DigiKey-stocked equivalent: **Stackpole HCS1206FTL300** (HCS1206FTL300CT-ND, about 25k in stock,
+    AEC-Q200). MPN and DigiKey now point to it; the JLCPCB field keeps C5119461 as the assembly alternate.
+  - Both datasheets give the same recommended land: 2.10 x 1.80 pads, 1.40 gap.
+- **Open: the board still uses the 1210 footprint** (1.12 x 2.65 pads, 1.8 gap).
+  - The pads do cover the part's terminals; the heel edge falls about 0.1 mm short.
+  - They are 1 mm wider than the body, so the part can skew during reflow, and much shorter than recommended.
+  - The datasheet footprint doesn't drop in: each pad grows 0.29 mm outward. That runs into TH1 and its via,
+    the Kelvin net ties NT3/NT4/NT5, and (on R3) the board edge. It needs a small re-layout of that area.
+- **Footprint checks against the datasheets (mm grids):** TVS5200 and INA241 match TI's land patterns. The shunt
+  image shows the board pads against the datasheet land and the part outline.
+
+![](d21_footprint_vs_datasheet.png)
+![](d22_footprint_vs_datasheet.png)
+![](shunt_land_vs_datasheet.png)
+
+DRC 0 / 0 unconnected / 0 parity. ERC 89 (unchanged).

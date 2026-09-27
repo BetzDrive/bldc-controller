@@ -7632,7 +7632,7 @@
 				)
 			)
 		)
-		(property "Digikey" "AOTA-B201610S3R3-101-T"
+		(property "Digikey" "535-AOTA-B201610S3R3-101-TDKR-ND"
 			(at 73.66 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -7643,7 +7643,7 @@
 				)
 			)
 		)
-		(property "MPN" "535-AOTA-B201610S3R3-101-TDKR-ND"
+		(property "MPN" "AOTA-B201610S3R3-101-T"
 			(at 73.66 81.28 90)
 			(hide yes)
 			(show_name no)
