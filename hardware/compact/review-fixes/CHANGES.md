@@ -712,3 +712,18 @@ rotation, so this adds a locating feature:
 ![](d34_notch_3d.png)
 
 DRC 0 / 0 unconnected / 0 parity. Revert this commit to drop the notch.
+
+## D35: flush flat under the USB-C connectors
+
+So the board's round edge doesn't stick out past the connector face: the rim is cut flat at the USB4110 mating
+face. The footprint's fab outline puts that face at y = 85.38, and the circle peaked at 85.00.
+- The flat runs from x 146.65 to 153.36 (6.7 mm), all within the connector's 8.94 mm width, and removes at most
+  0.38 mm of board.
+- The nearest USB pads start at y 87.2, so no copper moved. Pours pull back automatically, and no islands changed.
+- Both stacked connectors (J1 top, J2 bottom) share the same face line.
+- The housing's USB opening can now sit tight against a flat board edge.
+
+![](d35_top.png)
+![](d35_usb_3d.png)
+
+DRC 0 / 0 unconnected / 0 parity. Revert this commit to restore the round edge.
