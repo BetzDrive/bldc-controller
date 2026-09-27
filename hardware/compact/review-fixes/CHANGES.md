@@ -679,3 +679,17 @@ re-routed tight to the parts: down from its via, one 45 around the SenseB/SenseC
 ![](d32_top.png)
 
 DRC 0 / 0 unconnected / 0 parity. All numbered layer-review items are now closed. Layer images refreshed.
+
+## D33: SenseA threads between the two vias; SenseAReturn runs snug beside it
+
+Follow-up to D32:
+- **SenseA** now passes between the SenseC and SenseCReturn vias. Their copper edges are 0.51 mm apart; a
+  0.2 mm trace needs 0.50 mm, so it crosses the gap on a 45 through the midpoint (0.153 mm to each via).
+  Path: down from its via, 45 through the gap, down, 45 into U7 pin 8. Length 3.9 mm.
+- **SenseAReturn** (U7 pin 1) was still on its old wide western path. It now runs down west of the SenseCReturn
+  via, steps in beside SenseA at 0.35 mm centre-to-centre (0.15 mm gap), passes pin 8, and 45s into pin 1.
+  Length 6.8 mm, 0.17 mm from the nearest other copper. The two now route as a tight pair, as a Kelvin pair should.
+
+![](d33_top.png)
+
+DRC 0 / 0 unconnected / 0 parity. No new pour islands. Layer images refreshed.
