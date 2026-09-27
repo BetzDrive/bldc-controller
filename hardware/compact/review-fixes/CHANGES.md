@@ -548,3 +548,28 @@ Renders refreshed (`renders/`), including isometric top and bottom views.
 ![](shunt_land_vs_datasheet.png)
 
 DRC 0 / 0 unconnected / 0 parity. ERC 89 (unchanged).
+
+## D25 reverted; D26: shunts on a trimmed 1206 land at their original positions
+
+D25's full 2.10 mm datasheet pads forced R3-R5 toward the FETs. The sense pads then ran about 1.25 mm under
+the FET outlines and R3's body touched Q2. D25 is reverted.
+
+D26 keeps the shunts where they were (shunt-to-FET body gap 0.37-0.48 mm, as before). New footprint
+`compact:R_Shunt_1206_3216Metric_Trim` (Stackpole HCS1206 / Ever Ohms SR1206):
+- **Kept from the datasheet:** pad width 1.80 and gap 1.40 (inner edges at +/-0.70, 0.1 mm of heel under
+  each 0.8 mm terminal).
+- **Toes trimmed to fit:**
+  - Pad 1, sense/FET side: 1.30 long, ending flush with the FET body edge, with a 0.4 mm fillet past the part.
+  - Pad 2, GND/hole side: 1.40 long, with a 0.5 mm fillet past the part. R4 limits this: its GND pad is
+    0.40 mm from the hole edge (min 0.30). R3 and R5 have 0.63 and 0.82 mm.
+- **Current:** the part is rated 2 W, about 80 A at 0.3 mOhm; +/-24 A dissipates 0.17 W. Both pads connect
+  solid to the pours with in-pad vias.
+- **Kelvin net ties (NT3-NT5) and IN+ taps** sit at the new inner edges; the short sense chains are re-laid
+  at 45/90.
+- **TH1** moved above R3, with its GND pad tied into R3's GND pad. The NTC signal routes outside R3's pad to
+  the existing via, so no new via.
+- DRC 0 / 0 unconnected / 0 parity. No new islands. Nothing on In2/In3.
+
+![](d26_pcb_bottom.png)
+![](d26_pcb_in4.png)
+![](d26_3d_bottom.png)
