@@ -422,3 +422,37 @@ is left in the VBUS pour between the bulk caps and the drains (D19's pair and re
 ![](d20_pcb_in1.png)
 
 DRC 0 / 0 unconnected / 0 parity. Nothing on In2/In3. `export/` regenerated (position files changed).
+
+## D21: TVS5200 flat-clamp TVS on VBUS (hot-plug protection)
+
+From the power-path review: the VBUS input is ceramic-only (4x 10 uF 100 V). Plugging a live 48 V cable into
+that rings the bus. A simulation with 0.5-1 uH cable inductance and 0.02-0.3 ohm cable resistance peaks at
+50-91 V, and at 70-76 V for a typical 5 A cable. That is above the 60 V FETs and the DRV8328's 65 V PVDD
+abs max. A conventional 48 V TVS clamps at 77-80 V and barely changes the peak.
+
+**Part:** TI **TVS5200VEBR**, DigiKey 296-TVS5200VEBRCT-ND.
+- 52 V standoff (doesn't conduct at 48 V), 54 V breakdown min.
+- **60 V max clamp**; 1875 W / 30 A (8/20 us). TI lists 48 V USB-C EPR as a target application.
+- DFN1616 package, 1.6 x 1.6 mm.
+
+**Footprint:** new `compact:TI_VEB0006A_DFN1616`, from the datasheet land pattern (SLVSIH0 p.16):
+- 6x 0.5 x 0.2 mm pads, 0.5 mm pitch, pad columns 1.5 mm apart centre to centre.
+- Non-solder-mask-defined (+0.05 mm mask), 1:1 paste.
+- Pads connect solid, because 0.5 mm thermal spokes can't attach to 0.2 mm pads.
+
+**Board:** D5 on top at (154.0, 94.7), about 3-4 mm from J1's VBUS pins.
+- Pins 4-6 sit on the VBUS pour edge; pins 1-3 are on the top GND pour.
+- Two GND through vias beside the GND pads tie it into the planes.
+- The pad columns are bridged with short bars.
+- Symbol `bd_compact:TVS5200` on the Power sheet, VBUS to GND.
+
+**Caveats:**
+- With a very low-resistance cable, hot-plug peaks could exceed the 30 A surge rating. Bench-test hot-plug with
+  the real harness, or plug in cold (cable first, then turn the supply on).
+- A TVS can't absorb sustained regen. Firmware still has to watch VBUS and limit braking current.
+- There's no 3D model for this package yet.
+
+![](d21_pcb_top.png)
+![](d21_sch.png)
+
+DRC 0 / 0 unconnected / 0 parity. ERC 81, unchanged. No new orphan islands.
