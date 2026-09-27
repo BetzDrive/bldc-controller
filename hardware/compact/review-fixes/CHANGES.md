@@ -693,3 +693,22 @@ Follow-up to D32:
 ![](d33_top.png)
 
 DRC 0 / 0 unconnected / 0 parity. No new pour islands. Layer images refreshed.
+
+## D34: rotational key notch in the rim (for rim-clamp mounting)
+
+The board has no room for mounting holes (about 1 mm clear radius at best), so the plan is to clamp at the rim:
+screws in the housing just outside the 30 mm edge, with heads or tabs overlapping the rim. Rim clamps don't stop
+rotation, so this adds a locating feature:
+
+- **U-notch in the outer edge** at 95 degrees (6 o'clock, roughly opposite the USB-C connectors): 1.2 mm wide,
+  0.8 mm deep, with a R0.6 rounded bottom (millable). A matching rib in the housing drops into it.
+- **Second locating point:** the USB-C mouths sit at the rim (bodies start 0.11 mm inside the edge), so the
+  housing's plug opening pins the opposite side. That gives two locating points about 180 degrees apart.
+- **Depth:** limited to 0.8 mm by nSLEEP on In1, which passes 0.3 mm below the notch (the edge-clearance minimum).
+  No copper moved and no pour islands changed.
+
+![](d34_top.png)
+![](d34_in1.png)
+![](d34_notch_3d.png)
+
+DRC 0 / 0 unconnected / 0 parity. Revert this commit to drop the notch.
