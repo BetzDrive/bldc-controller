@@ -456,3 +456,50 @@ abs max. A conventional 48 V TVS clamps at 77-80 V and barely changes the peak.
 ![](d21_sch.png)
 
 DRC 0 / 0 unconnected / 0 parity. ERC 81, unchanged. No new orphan islands.
+
+## D22: INA4290 (high-side only) -> 3x INA241A5 low-side, bidirectional current sense
+
+The review found U2 (INA4290A5) couldn't work here. Its input common-mode range is 2.7-120 V (datasheet 6.3),
+but the shunts R3-R5 are low-side, so its inputs sit at about 0 V. It is also unidirectional. It is replaced by
+three **TI INA241A5IDDFR** (DigiKey 296-INA241A5IDDFRCT-ND, about 2.9k in stock):
+
+- -5 V to 110 V common mode, so the low-side node ringing below ground is covered.
+- Bidirectional. REF1 = VDDA and REF2 = GND put zero current at VDDA/2, with no reference buffer.
+- 200 V/V: VOUT = 1.65 V + 60 mV/A, about +/-24 A usable, which you said is plenty.
+- 1 us settling to 1%, PWM rejection, and +/-10 uV offset max (about 33 mA).
+
+**Schematic** (Predriver & Gain Stage sheet):
+- U7/U8/U9 for phases A/B/C, each with a 100 nF 0201 on VS (C46-C48).
+- Same hierarchical labels as before, so the parent sheet is unchanged.
+- Removed the INA4290 feature list, its layout figure and the 500 V/V shunt table; added a scaling note.
+- **Phase B (U8) inputs are swapped for layout** (SenseB on IN-, SenseBReturn on IN+). Its output is inverted:
+  1.65 V - 60 mV/A. **Firmware must negate channel B.** This is noted on the schematic.
+
+**Footprint:** new `compact:TI_DDF0008A_SOT-23-8`, from TI's DDF0008A example layout: 1.05 x 0.45 pads, 0.65 pitch,
+rows 2.6 mm apart. It is tighter than KiCad's generic SOT-23-8.
+
+**Board:**
+- U8 at (149.4, 107.5) and U7 at (149.6, 111.7), both rotated 90 degrees, where U2 was. U9 is at (153.0, 111.45).
+- IN pins face the existing sense fan-in; OUT faces U3.
+- Most of the original U2 fan-in (vias and inner-layer runs) is reused; only the last hops were re-laid. Specifics:
+  - SenseB gets a micro/through via pair.
+  - Phase C goes in on In1 from the original vias.
+  - SenseAGained runs on F under U9's body into its existing via.
+  - U7's VDDA drops to the bottom and back to the U8 VDDA via.
+- GND: U7 and U9 have via-in-pad GND. U8 grounds through a micro via to In1.
+- C46 and C47 are on the bottom next to their VDDA vias, and C48 is on the bottom next to U9's.
+- The U3 decoupling group's GNDD was cut off from the main GNDD pour by the new parts. It is reconnected to
+  U3's exposed pad (10 mm bridge, F/B, 0.2 mm).
+- New via-in-pad are marked filled and capped.
+- Everything is 45/90. One SenseCGained In1 segment stays at 0.15 mm next to 0.2 mm, because it can't widen
+  there without breaking clearance.
+- A few small new unfilled pour pieces (up to 2.7 mm2) are just empty copper, not dangling.
+
+![](d22_sch.png)
+![](d22_pcb_top.png)
+![](d22_pcb_bottom.png)
+![](d22_pcb_in1.png)
+![](d22_pcb_in4.png)
+
+DRC 0 / 0 unconnected / 0 parity. ERC 89: the 81 baseline plus 8 more copies of the existing library-drift
+warning on the new power symbols and caps. Nothing is routed on In2/In3. `export/` and the renders are regenerated.

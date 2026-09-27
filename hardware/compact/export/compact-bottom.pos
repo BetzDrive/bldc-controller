@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-09-26T15:39:47 ###
+### Footprint positions - created on 2026-09-26T18:15:15 ###
 ### Printed by KiCad version 10.0.6-10.0.6~ubuntu22.04.1
 ## Unit = mm, Angle = deg.
 ## Side : bottom
@@ -13,6 +13,9 @@ C41       10uF_35V          C_0603_1608Metric                          139.9500 
 C43       1uF_25V           C_0402_1005Metric                          161.6400   -96.5900    0.0000  bottom
 C44       100nF_100V        C_0402_1005Metric                          159.8500   -93.9800  -90.0000  bottom
 C45       22uF_25V          C_0805_2012Metric                          157.9000   -91.4500   90.0000  bottom
+C46       100nF             C_0201_0603Metric                          150.1000  -110.4000   90.0000  bottom
+C47       100nF             C_0201_0603Metric                          149.0200  -108.5300   90.0000  bottom
+C48       100nF             C_0201_0603Metric                          153.0000  -109.7500  180.0000  bottom
 D4        SMF3.3            D_SOD-123F                                 142.3500   -89.9475   90.0000  bottom
 J2        USB4110GFA        GCT_USB4110GFA                             150.0000   -91.6600    0.0000  bottom
 NT1       NetTie_2          NetTie-2_SMD_Pad0.5mm                      164.0400   -99.8800  -90.0000  bottom
