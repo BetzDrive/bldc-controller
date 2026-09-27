@@ -16,5 +16,6 @@
 	(pad "4" smd roundrect (at 0.750 0.500) (size 0.5 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.05) (zone_connect 2))
 	(pad "5" smd roundrect (at 0.750 0.000) (size 0.5 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.05) (zone_connect 2))
 	(pad "6" smd roundrect (at 0.750 -0.500) (size 0.5 0.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (solder_mask_margin 0.05) (zone_connect 2))
+	(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/WSON-6_1.5x1.5mm_P0.5mm.step" (offset (xyz 0 0 0)) (scale (xyz 1.067 1.067 0.77)) (rotate (xyz 0 0 0)))
 	(embedded_fonts no)
 )
