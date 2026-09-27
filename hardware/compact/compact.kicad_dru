@@ -18,9 +18,10 @@
 	(condition "A.Via_Type == 'Micro' || B.Via_Type == 'Micro'"))
 
 # RP2354 QFN-60 is 0.4mm pitch: pads are 0.14mm apart, below the DATA netclass 0.15mm.
+# Only U3's own pads (and what escapes between them) get the 0.1mm; pours and other layers keep full clearance.
 (rule "RP2354 fine-pitch escape"
 	(constraint clearance (min 0.1mm))
-	(condition "A.intersectsCourtyard('U3') && B.intersectsCourtyard('U3')"))
+	(condition "A.Type != 'Zone' && B.Type != 'Zone' && A.intersectsCourtyard('U3') && B.intersectsCourtyard('U3') && (A.memberOfFootprint('U3') || B.memberOfFootprint('U3'))"))
 
 # Small GND pads only get one thermal spoke in the dense fill; connect them solid.
 (rule "Small GND pads solid"

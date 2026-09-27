@@ -601,3 +601,20 @@ island of 2 mm2 or more):
 ![](d27_top.png)
 
 DRC 0 / 0 unconnected / 0 parity.
+
+## D28: pour clearance restored around U3 (DRC rule scope bug)
+
+You noticed the GND pour hugging traces around U3. Cause: the "RP2354 fine-pitch escape" rule I added in
+fd6efed (first DRC cleanup) lowered clearance to 0.1 mm for **anything** inside U3's courtyard, on every layer,
+including the GND/GNDD pours. So the pours filled to 0.1 mm around traces and vias there (about 0.11 mm gaps on
+In1, In4, F and B), instead of 0.2 mm.
+
+Fix: the rule now applies only to non-zone items where one of them is a U3 pad, which is what the 0.4 mm-pitch
+pins actually need. Pours and other traces there are back to their full 0.2 mm zone clearance. DRC is still
+0 / 0 / 0, so nothing else relied on the loophole. Some unfilled pour slivers near U3 changed size as the pour
+pulled back; the layer images are regenerated.
+
+![](d28_In1.png)
+![](d28_In4.png)
+![](d28_F.png)
+![](d28_B.png)
