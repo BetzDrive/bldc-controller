@@ -9195,7 +9195,7 @@
 			)
 		)
 	)
-	(text "Low-side phase current: INA241A5 (200 V/V, zero-drift, -5 V..110 V CM).\nREF1 = VDDA, REF2 = GND -> VOUT = VDDA/2 + 200 x I x 0.3 mOhm = 1.65 V + 60 mV/A.\nUsable about +/-24 A (output swings to VS - 0.2 V).\nPositive = current from FET source through shunt to GND.\nPhase B (U8) inputs are swapped for layout: its output is inverted, firmware must negate it."
+	(text "Low-side phase current: INA241A5 (200 V/V, zero-drift, -5 V..110 V CM).\nREF1 = VDDA, REF2 = GND -> VOUT = VDDA/2 + 200 x I x 0.3 mOhm = 1.65 V + 60 mV/A.\nUsable about +/-24 A (output swings to VS - 0.2 V).\nPositive = current from FET source through shunt to GND."
 		(exclude_from_sim no)
 		(at 139.7 152.4 0)
 		(effects
@@ -9951,7 +9951,7 @@
 		)
 		(uuid "5157805d-5baa-4e01-b20f-081b07f8a693")
 	)
-	(hierarchical_label "SenseBReturn"
+	(hierarchical_label "SenseB"
 		(shape input)
 		(at 116.84 162.56 0)
 		(effects
@@ -9972,7 +9972,7 @@
 		)
 		(uuid "c84301f3-e8c4-4834-9217-039977857437")
 	)
-	(hierarchical_label "SenseB"
+	(hierarchical_label "SenseBReturn"
 		(shape input)
 		(at 116.84 167.64 0)
 		(effects

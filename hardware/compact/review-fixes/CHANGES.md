@@ -644,3 +644,28 @@ full 0.2 mm width, 0.21 mm from the nearest copper. The top-side stub into the m
 ![](d30_in1.png)
 
 DRC 0 / 0 unconnected / 0 parity.
+
+## D31: U8 (phase-B amp) inputs back to normal polarity; SenseB V-dogleg removed
+
+Items #4 and #5 from the layer review. D22 had swapped U8's inputs for layout, so channel B read inverted and
+SenseB made a V-shaped detour around the SenseC via.
+
+- **Rotating U8 doesn't help.** Rotating the SOT-23-8 moves both inputs to the other side of the chip rather
+  than swapping them, and drags OUT/VDDA/GND with them.
+- **Instead, a layer-change crossing between U8's pin rows:**
+  - SenseB comes up through a via at (147.97, 107.3), then runs north and one 45 into pin 8 (IN+).
+  - SenseBReturn comes up through a via at (148.42, 107.45), then runs straight south into pin 1 (IN-).
+  - On In4 the two stay side by side; they cross only by changing layers.
+- **SenseC's via moved** from (148.45, 107.95) to (147.95, 108.0), because it sat on pin 1's path. Its In4/In1
+  joins are re-laid.
+- **Schematic:** U8's labels are back to SenseB on IN+ and SenseBReturn on IN-. The "firmware must negate
+  channel B" note is removed.
+- All three phases now read VOUT = 1.65 V + 60 mV/A with the same polarity.
+
+![](d31_top.png)
+![](d31_in4.png)
+![](d31_in1.png)
+![](d31_sch.png)
+
+DRC 0 / 0 unconnected / 0 parity. ERC 89 (unchanged). Layer images refreshed. Items #2 (R4 hole gap, accepted)
+and #4/#5/#6 are closed; #3 (SenseA jog) is left as is.
