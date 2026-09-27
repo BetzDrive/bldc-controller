@@ -618,3 +618,19 @@ pulled back; the layer images are regenerated.
 ![](d28_In4.png)
 ![](d28_F.png)
 ![](d28_B.png)
+
+## D29: NTC loop removed (R67 moved onto the NTC line)
+
+Item #1 from the layer review: NTC_ADC went R67 -> U3 pin 43 with a 5.2 mm loop. Cause: pin 43 escapes to the
+southwest, and the SenseCGained and SenseBGained outputs run west directly below it, while R67 sat south of both.
+The trace had to go west past their ends and come back.
+
+R67 (10 k NTC bias) moved to (150.4, 107.0), vertical, north of those two traces and on the NTC path. The net is
+now one run: NTC via -> 45 -> R67 pad 1 -> east -> short 45/45 entry into pin 43 along its escape direction.
+Via-to-pin went from about 10 mm to 6.6 mm with no loop. R67's VDDA pad reaches the VDDA via through one
+through via and a 1.2 mm top-side stub.
+
+![](d29_bottom.png)
+![](d29_top.png)
+
+DRC 0 / 0 unconnected / 0 parity. Nothing on In2/In3. Layer images refreshed.

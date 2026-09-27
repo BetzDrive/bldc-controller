@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-09-27T00:28:24 ###
+### Footprint positions - created on 2026-09-27T07:30:51 ###
 ### Printed by KiCad version 10.0.6-10.0.6~ubuntu22.04.1
 ## Unit = mm, Angle = deg.
 ## Side : bottom
@@ -30,7 +30,7 @@ R4        0.3mΩ             R_Shunt_1206_3216Metric_Trim               142.5342
 R5        0.3mΩ             R_Shunt_1206_3216Metric_Trim               143.3500  -104.4000    0.0000  bottom
 R14       5.1kΩ             R_0201_0603Metric                          148.7400   -93.9100    0.0000  bottom
 R63       2k21              R_0402_1005Metric                          140.7100   -91.2100  -90.0000  bottom
-R67       10k_1%            R_0201_0603Metric                          152.3000  -109.0500    0.0000  bottom
+R67       10k_1%            R_0201_0603Metric                          150.4000  -107.0000   90.0000  bottom
 R69       0R                R_0201_0603Metric                          138.6800   -92.7600    0.0000  bottom
 R71       0R                R_0201_0603Metric                          136.2600   -97.5300    0.0000  bottom
 R73       0R                R_0201_0603Metric                          136.2800  -102.6800    0.0000  bottom
