@@ -548,3 +548,28 @@ Renders refreshed (`renders/`), including isometric top and bottom views.
 ![](shunt_land_vs_datasheet.png)
 
 DRC 0 / 0 unconnected / 0 parity. ERC 89 (unchanged).
+
+## D25: shunts R3-R5 on the datasheet 1206 land (revert this commit to go back to the 1210 pads)
+
+The shunts are 1206 parts (Stackpole HCS1206FTL300 / Ever Ohms SR1206). Both datasheets give the same land:
+**2.10 x 1.80 pads, 1.40 gap**. New footprint: `compact:R_Shunt_1206_3216Metric_2.1x1.8`, with solid
+pour connection and KiCad's 1206 3D model.
+
+- **Pads:** longer (2.10 vs 1.12) and narrower (1.80 vs 2.65), so the part self-centres and gets full
+  heel/toe fillets for the phase current.
+- **Shunts moved toward the FETs** to keep the GND pads out of the centre-hole keep-out (5.3 mm from the board
+  centre): R3 -0.45 mm, R4 -0.65 mm, R5 -0.20 mm. R3 also moved 0.2 mm up, clear of Q2's silkscreen.
+- **Kelvin taps stay at the pads' inner edges**, as in D10 and as both datasheets draw it:
+  - NT3/NT4/NT5 move with the new GND-pad inner edge.
+  - The IN+ tap vias move to the new sense-pad inner edge.
+  - Those short In4/B sense chains are re-laid at 45/90.
+- **TH1 (NTC)** moved from beside R3 (now under its pad) to (145.4, 94.15). Its GND pad is tied straight into
+  R3's GND pad, for better thermal coupling to the shunt than before. New NTC via at (146.0, 94.6), short In1
+  hop back to the NTC run.
+- DRC 0 / 0 unconnected / 0 parity. Nothing on In2/In3. One new small In4 GND island (1.5 mm2, empty copper)
+  near R4.
+
+![](d25_pcb_bottom.png)
+![](d25_pcb_in4.png)
+![](d25_pcb_in1.png)
+![](d25_3d_bottom.png)

@@ -1716,7 +1716,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "compact:R_1210_3225Metric"
+		(property "Footprint" "compact:R_Shunt_1206_3216Metric_2.1x1.8"
 			(at 215.9 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -1910,7 +1910,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "compact:R_1210_3225Metric"
+		(property "Footprint" "compact:R_Shunt_1206_3216Metric_2.1x1.8"
 			(at 152.4 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3241,7 +3241,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "compact:R_1210_3225Metric"
+		(property "Footprint" "compact:R_Shunt_1206_3216Metric_2.1x1.8"
 			(at 88.9 93.98 0)
 			(hide yes)
 			(show_name no)
