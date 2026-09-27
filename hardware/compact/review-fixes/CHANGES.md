@@ -669,3 +669,13 @@ SenseB made a V-shaped detour around the SenseC via.
 
 DRC 0 / 0 unconnected / 0 parity. ERC 89 (unchanged). Layer images refreshed. Items #2 (R4 hole gap, accepted)
 and #4/#5/#6 are closed; #3 (SenseA jog) is left as is.
+
+## D32: SenseA snug into U7
+
+Item #3 from the layer review: SenseA swung about 1 mm west to x 146.5 and came back into U7 pin 8 (6.9 mm). It is
+re-routed tight to the parts: down from its via, one 45 around the SenseB/SenseC vias, down, and one 45 into pin 8
+(about 3.9 mm, 0.2 mm wide). The 2.8 mm2 GND pocket the old swing walled off is now part of the top pour.
+
+![](d32_top.png)
+
+DRC 0 / 0 unconnected / 0 parity. All numbered layer-review items are now closed. Layer images refreshed.
