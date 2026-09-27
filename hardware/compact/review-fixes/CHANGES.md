@@ -634,3 +634,13 @@ through via and a 1.2 mm top-side stub.
 ![](d29_top.png)
 
 DRC 0 / 0 unconnected / 0 parity. Nothing on In2/In3. Layer images refreshed.
+
+## D30: SenseCGained full width around the VDD via
+
+Item #6 from the layer review: one In1 segment of SenseCGained (U9 output) was 0.15 mm next to 0.20 mm because it
+passed a VDD via with only 0.14 mm to spare. It now bends around the via's east side (east, one 45, north) at
+full 0.2 mm width, 0.21 mm from the nearest copper. The top-side stub into the microvia is 0.2 mm too.
+
+![](d30_in1.png)
+
+DRC 0 / 0 unconnected / 0 parity.
