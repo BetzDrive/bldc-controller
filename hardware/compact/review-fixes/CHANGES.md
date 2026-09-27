@@ -573,3 +573,31 @@ D26 keeps the shunts where they were (shunt-to-FET body gap 0.37-0.48 mm, as bef
 ![](d26_pcb_bottom.png)
 ![](d26_pcb_in4.png)
 ![](d26_3d_bottom.png)
+
+## D27: odd-shaped traces straightened; full per-layer review images
+
+You spotted two strange traces on In4. A scan of every copper chain on the board for sharp turns (90 degrees
+or more), U-turns/hooks and big detours found four real ones, all now simple straight / 45-degree runs:
+
+| Net | Layer | Was | Now |
+|---|---|---|---|
+| SenseAReturn (NT5 -> sense bus) | In4 | hook: down, 45 east, then back west | down, one 45 west, straight |
+| GateCLow (R73 via -> U1) | In4 | east, down, then 45 (the jog) | east, then a single 45 into U1's via |
+| GateCHigh (U1 -> R72 via) | In1 | went up past the via and came back down (8.8 mm for 2.5 mm) | one 45 run (2.5 mm) |
+| GND R12 -> C39 (buck FB area; original design) | F | 3 wiggles + hook (4.8 mm) | straight down + one 45 (3.1 mm) |
+
+Full-board per-layer images (green = fixed now, orange numbers = please confirm, yellow dashed = unfilled pour
+island of 2 mm2 or more):
+
+![](layer_F.png)
+![](layer_In1.png)
+![](layer_In2.png)
+![](layer_In3.png)
+![](layer_In4.png)
+![](layer_B.png)
+
+![](d27_in4.png)
+![](d27_in1.png)
+![](d27_top.png)
+
+DRC 0 / 0 unconnected / 0 parity.
