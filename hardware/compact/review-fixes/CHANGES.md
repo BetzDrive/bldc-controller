@@ -727,3 +727,23 @@ face. The footprint's fab outline puts that face at y = 85.38, and the circle pe
 ![](d35_usb_3d.png)
 
 DRC 0 / 0 unconnected / 0 parity. Revert this commit to restore the round edge.
+
+## D36: shunt GND stitching cleaned up for the new 1206 pads
+
+After D26 shrank the shunt pads, the old ground vias no longer matched them: 4 straddled a pad edge (solder wicks
+into a half-covered hole) and 7 sat right at the mask edge. R5 had none inside its pad. Now:
+- Every via that straddled or crowded a GND-pad edge is removed.
+- The NTC trace on In1, which ran under the R3 and R4 GND pads, is re-routed around them (13.8 mm, same layer).
+- Regular in-pad grids (0.5 mm pitch or more). Through vias are marked filled + capped; laser microvias are
+  copper-filled by the HDI process anyway (as in D12):
+  - **R3:** 3 through + 2 In4-to-bottom microvias. Its inner column sits under C30's VBUS pad on top, so only
+    microvias fit there. One spot was dropped for the NT5 net-tie.
+  - **R4:** 5 through (one dropped for the NT4 net-tie), plus 6 existing GND vias within 1 mm in the pour.
+  - **R5:** 1 through. The sense bus runs under its pad on In1 and In4, and there are no further legal spots,
+    through or micro. It has 3 more GND vias within 1 mm in the pour, and the pad connects solid to the pour.
+- Nothing straddles or crowds a pad edge anymore.
+
+![](d36_bottom.png)
+![](d36_in1.png)
+
+DRC 0 / 0 unconnected / 0 parity. No pour islands changed.
