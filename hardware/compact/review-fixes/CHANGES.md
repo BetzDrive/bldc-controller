@@ -503,3 +503,26 @@ rows 2.6 mm apart. It is tighter than KiCad's generic SOT-23-8.
 
 DRC 0 / 0 unconnected / 0 parity. ERC 89: the 81 baseline plus 8 more copies of the existing library-drift
 warning on the new power symbols and caps. Nothing is routed on In2/In3. `export/` and the renders are regenerated.
+
+## D23: solid ground on the high-current pads; R3 and C25 return vias
+
+From the power-path review:
+
+- **Solid pour connection** (was 4 x 0.5 mm thermal spokes):
+  - Shunts R3-R5 (both pads).
+  - Bulk caps C25 and C30-C32 (both pads).
+  - The USB-C GND and shield pins on J1/J2.
+  - Set as a footprint pad property in `compact:R_1210_3225Metric`, `compact:C_1210_3225Metric` and
+    `usb4110:GCT_USB4110GFA` (used only by these parts) and on the board. No DRC rules changed.
+- **R3 (phase A shunt) GND pad:** 0 -> 6 vias in the pad. Before, phase A's low-side current returned through
+  spokes and bottom copper. R4 has 8 and R5 has 4. There's no legal spot for more on R5, and the left column
+  of R3's pad is blocked by inner-layer sense routing.
+- **C25 (bulk cap nearest the buck input) GND pad:** 0 -> 5 vias in the pad, so the buck input loop returns
+  straight to the planes.
+- All new via-in-pad are marked filled + capped.
+- No new pour islands. DRC 0 / 0 unconnected / 0 parity. Nothing on In2/In3.
+
+![](d23_shunts_bot.png)
+![](d23_caps_top.png)
+
+Renders refreshed (`renders/`), including isometric top and bottom views.
