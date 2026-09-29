@@ -764,3 +764,38 @@ the NTC signal never needs In1:
 ![](d37_bottom.png)
 
 DRC 0 / 0 unconnected / 0 parity.
+
+## D38: local routing cleanup (right angles, wiggles, short detours)
+
+You asked for every layer to be scanned for right angles and locally inefficient routing. A scan (`localscan`)
+flagged 90 degree corners, sideways wiggles under 0.25 mm, and short detours (path at least 1.4x the direct distance).
+The annotated before-images are `localscan_<layer>.png`.
+- **Automatic shortcutting** straightened 27 chains with octilinear shortcuts, and each change was clearance-checked.
+  Five of them (PhaseB, DISCO_BUS_OUT, DISCO_BUS_IN and SenseCReturn on In1, plus SCLK on In4) made or grew GND pour
+  islands, so those were put back as they were. Pour islands match the pre-D38 baseline on every layer.
+- **PhaseB (In1)** corner chamfered to 45.
+- **nSLEEP (In1)** now leaves its via in one 45 degree run to the horizontal, with no vertical stub and no corner.
+  To make room, the DISCO_BUS_IN via moved 0.63 mm left (154.87 to 154.24). Its In1 notch is gone: it's now one
+  diagonal and a short drop. The bottom-side approach runs under the DISCO_BUS_OUT via.
+- **SenseCReturn (bottom)** used to run 0.2 mm above U1's top pin row, which cut the GND pour off around the package.
+  It now tucks under R5's GND pad (y 105.56, the DATA 0.15 mm clearance), then runs one diagonal past TH1. GND now
+  wraps continuously around U1's top edge. The small unfilled pocket from D37 (between NTC_ADC and SenseCReturn,
+  no legal via spot) grew from 1.0 to 1.2 mm2.
+
+![](d38_senseCret_B.png)
+![](d38_nsleep_In1.png)
+![](d38_discoin_B.png)
+![](d38_full_In1.png)
+![](d38_full_In4.png)
+![](d38_full_B.png)
+![](d38_full_F.png)
+
+What's still flagged (`d38after_<layer>.png`):
+- USB and XIN/XOUT were skipped on purpose (pair and length matching).
+- The original PWM and SCLK bus wiggles were left alone.
+- The In4 sense fan-in beside the shunt vias still has these, where every move so far broke clearance or the pour:
+  - SenseA: a 1.5 mm detour.
+  - SenseB, SenseC: small wiggles.
+  - SenseBReturn: a 90 degree drop into its via.
+
+DRC 0 / 0 unconnected / 0 parity.
