@@ -799,3 +799,51 @@ What's still flagged (`d38after_<layer>.png`):
   - SenseBReturn: a 90 degree drop into its via.
 
 DRC 0 / 0 unconnected / 0 parity.
+
+## D39: drop the board NTC; FET temperature from the RP2350's internal sensor
+
+**Why.** The schematic review (finding H1) showed nothing on the board measures VBUS. Firmware can't limit regen,
+and the TVS5200 only handles about 0.5 W continuous. All four RP2354A ADC inputs were in use: three phase
+currents plus the NTC on GPIO29. VBUS sensing matters more than a second temperature reading, so GPIO29 goes to a
+VBUS divider (next delta, D40). TH1 had to go.
+
+**What I tried to replace TH1 with.** The smallest in-stock I²C sensors across vendors (TI, Maxim/ADI, NXP,
+Sensirion, ams, ST) that run from 3.3 V:
+- **MAX31875:** WLP-4, 0.84 × 0.84 mm, −55 to 150 °C, ±2 °C to 100 °C. This was the best fit.
+- **TMP108:** 0.76 × 1.16 mm.
+- **TMP119:** 0.95 × 1.49 mm, ±0.2 °C.
+- **TMP114** is smaller still, but needs a 1.8 V rail.
+
+A sensor needs SDA, SCL, VDD and GND brought to U3. I searched every legal bottom-side spot (blue tint below) and
+tried to route each candidate:
+- **Spots 1–8 (near the FETs and shunts, the only places that read FET temperature well):** every route has to pass
+  U3's SW corner. That corner is packed on all routed layers: the three amplifier outputs, VDD/+1V1/VDDA vias,
+  DISCO, PWM_PHASE_C and nFAULT on In4. The routes the router found either cut a strip of pour along the hole, left
+  a large unfilled area on In4 under the hole, or went 55 mm around U3 on In1.
+- **Spot 9 (SW of U3):** only one of the two I²C lines can escape that face.
+- **Spot 10 (NE of U3, GPIO2/3):** routes cleanly on the bottom layer (2.6 / 3.7 mm). But it's 22 mm from the FETs,
+  so it would only read board temperature.
+
+![](d39_sensor_spots.png)
+
+**Decision.** Use the RP2350's internal temperature sensor (ADC channel 4, needs no pin). On a 30 mm board with
+two solid ground planes (In2/In3), the die tracks overall board temperature. Like spot 10, it can't see the FETs
+directly. Caveats for firmware:
+- The die reads a few °C above the board from its own dissipation (about 0.1 W).
+- It lags the FETs during fast current steps. Pair it with an I²t estimate from the phase currents
+  (R_DS(on) ≈ 3.3 mΩ hot, per the review) rather than relying on it alone for short overloads.
+- The DRV8328's thermal shutdown is still the hard backstop.
+
+**Changes:**
+- Schematic: TH1 (NTC) and R67 (its 10 k pull-up) removed; GPIO29/ADC3 marked no-connect with a note that it's
+  reserved for the D40 VBUS divider.
+- Board: TH1, R67 and the whole NTC_ADC trace (TH1 → R67 → U3 pin 43) removed. R67's VDDA feed (one via and its
+  top-layer stub) and TH1's ground stub to R5 also removed.
+- Side effect: the bottom pour refills where the NTC trace was. The two pockets it created (1.2 mm² GND beside R5,
+  0.6 mm² GNDD by U3) are gone. No new pour islands on any layer.
+
+![](d39_sch.png)
+![](d39_bottom.png)
+![](d39_top.png)
+
+DRC 0 / 0 unconnected / 0 parity. ERC 89 (unchanged baseline).
