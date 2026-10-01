@@ -847,3 +847,45 @@ directly. Caveats for firmware:
 ![](d39_top.png)
 
 DRC 0 / 0 unconnected / 0 parity. ERC 89 (unchanged baseline).
+
+## D40: VBUS sense divider on GPIO29/ADC3
+
+Closes review finding H1. Firmware can now read the bus voltage, so it can limit regen braking before VBUS reaches
+the TVS5200's 52 V standoff (about 0.5 W continuous in that package).
+
+**Circuit:**
+- **R67, 1 MΩ 1 % 0603** (RC0603FR-071ML, JLC C105578), VBUS to node. It has to be 0603: it sees about 57 V, and
+  0201 parts are only rated for 25 V.
+- **R78, 49.9 kΩ 1 % 0201** (RC0201FR-0749K9L, C138136), node to GND.
+- **C49, 10 nF X7R 0201** (GRM033R71E103KE14D, C85930), node to GNDD, near the ADC pin.
+- Scale: 60 V reads 2.85 V, full scale is 69 V, 21 mV per ADC count. The divider draws 57 µA (3.4 mW). The filter
+  time constant is 0.48 ms, fast enough for regen control, and the cap keeps the ADC's sampling kick off the 47 kΩ
+  source.
+
+**Routing (two options tried, impact checked for each):**
+- **A, chosen. Divider at the VBUS entry.**
+  - R67 straddles the edge of J2's bottom VBUS pour; R78 is beside it, tied solid into the GND pour.
+  - The sense line runs on the bottom down the right side of the centre hole, hugging the hole keepout, so no pour
+    strip is left between them.
+  - One through via hops to In1 under U3's corner, a second brings it back up to C49, and the line enters pin 43
+    with a single 45° along the pad's axis. On the bottom it runs snug above SenseBGained, so no pour pocket forms
+    at U3 (the first attempt made a 0.6 mm² wedge there).
+  - Pour impact: no new islands on any layer. The only change is an existing top-side GNDD pocket by test pad J8,
+    which shrinks from 1.3 to 1.1 mm² because the via sits in it.
+- **B, rejected. VBUS tapped at the FET side** (a via into the top VBUS pour between shunts R4 and R5).
+  - The sense run is shorter (11 mm), but R67 lands on the D36 shunt stitching vias and R4's courtyard. There is
+    only about 1.7 mm between R4 and R5.
+  - The VBUS through-via also strands 1.1 mm² of In4 pour among the sense-bus traces.
+
+![](d40_sch.png)
+![](d40_bottom.png)
+![](d40_in1.png)
+![](d40_top.png)
+
+Option B, for reference:
+
+![](d40_optB_bottom.png)
+![](d40_optB_in4.png)
+
+DRC 0 / 0 unconnected / 0 parity. ERC 90 (baseline 89, plus the same symbol-library warning every C_Small already
+has). Firmware: GPIO29 is ADC3, and V_BUS = V_adc × 21.04.
