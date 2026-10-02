@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-10-01T23:38:30 ###
+### Footprint positions - created on 2026-10-02T16:02:33 ###
 ### Printed by KiCad version 10.0.6-10.0.6~ubuntu22.04.1
 ## Unit = mm, Angle = deg.
 ## Side : bottom
@@ -31,11 +31,11 @@ R4        0.3mΩ             R_Shunt_1206_3216Metric_Trim               142.5342
 R5        0.3mΩ             R_Shunt_1206_3216Metric_Trim               143.3500  -104.4000    0.0000  bottom
 R14       5.1kΩ             R_0201_0603Metric                          148.7400   -93.9100    0.0000  bottom
 R63       2k21              R_0402_1005Metric                          140.7100   -91.2100  -90.0000  bottom
-R67       1M_1%             R_0603_1608Metric                          153.2000   -94.6000    0.0000  bottom
+R67       1M_1%             R_0603_1608Metric                          161.0500   -93.5000  -90.0000  bottom
 R69       0R                R_0201_0603Metric                          138.6800   -92.7600    0.0000  bottom
 R71       0R                R_0201_0603Metric                          136.2600   -97.5300    0.0000  bottom
 R73       0R                R_0201_0603Metric                          136.2800  -102.6800    0.0000  bottom
-R78       49.9k_1%          R_0201_0603Metric                          154.0000   -95.7000    0.0000  bottom
+R78       49.9k_1%          R_0201_0603Metric                          162.1500   -94.6450  -90.0000  bottom
 U1        DRV8328BRUYR      WQFN-28-1EP_4.1x4.1mm_P0.4mm_EP2.6x2.6mm   143.3100  -108.9900    0.0000  bottom
 U3        RP2354A-QFN60     RP2350A_QFN-60_EP_7.75x7.75_Pitch0.4mm     157.1943  -106.4365  -135.0000  bottom
 U10       TPS7A20xxxDQN     Texas_X2SON-4_1x1mm_P0.65mm                161.6007  -100.7413   90.0000  bottom

@@ -902,3 +902,31 @@ same report for the rejected option B, which shows its 9 violations marked:
 
 ![](d40_report.png)
 ![](d40_optB_report.png)
+
+## D41: VBUS divider moved beside C44, out of the J2/hole ground neck
+
+You pointed out that D40's divider (R67/R78) and the start of its sense line sat in the narrow bottom-side GND neck
+between the corner of J2's VBUS pad and the centre hole. That neck carries ground around that end of the connector.
+(The image with R67 between the shunts was the rejected option B; it was never on the board.)
+
+**New location:**
+- **R67** (1 MΩ 0603) is now vertical beside **C44**, U4's input cap on the bottom near the board edge. A short
+  VBUS trace ties it to C44's VBUS pad.
+- **R78** (49.9 kΩ) sits beside it with its GND pad tied solidly into the pour.
+- The sense line drops to **In1** next to the divider and runs inside the board, east of the USB_IN pair. It comes
+  back to the bottom layer by the hole and joins the existing hole-edge run to C49 and pin 43, which is unchanged.
+  Total length is about 14 mm.
+- The J2 neck is solid ground again (bottom layer).
+
+**Remaining cost, for your review:** where the line comes back to the bottom by the hole, it closes off a **3.0 mm²**
+patch of GND pour. The patch is bounded by the sense line, the GNDD trace from the via at (156.26, 97.19), and the
+GNDD zone edge, so it carries no return current. Ways I tried to avoid it, none of which worked:
+- Moving that GNDD via so the pour can flow through: every legal position strands 3.8–3.9 mm² of top-side pour
+  instead, because that via sits between two pours.
+- Keeping the line on In1 down to y ≈ 99.7: there is no legal through-via spot there (U6's footprint on top and an
+  In2 VDD trace are in the way).
+- A GND stitching via inside the patch: the only legal spot is on the far side of the GNDD trace.
+
+![](d41_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. No other pour changes on any layer.
