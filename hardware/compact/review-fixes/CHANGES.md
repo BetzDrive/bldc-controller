@@ -889,3 +889,16 @@ Option B, for reference:
 
 DRC 0 / 0 unconnected / 0 parity. ERC 90 (baseline 89, plus the same symbol-library warning every C_Small already
 has). Firmware: GPIO29 is ADC3, and V_BUS = V_adc × 21.04.
+
+### D40 fix-up: schematic parity
+
+The new change-report tool (`hardware/tools/changereport.py`) found that D40 had **1 schematic-parity warning**,
+not the 0 stated above: R67's Description field was empty on the board and read "Resistor, small symbol" in the
+schematic. My DRC summary only printed the first two lines, so I missed it. R67 and R78 now carry the schematic's
+Description. DRC 0 / 0 / 0 parity.
+
+The full D40 change report (DRC before/after, every changed layer, 3D bottom, schematic) is below, followed by the
+same report for the rejected option B, which shows its 9 violations marked:
+
+![](d40_report.png)
+![](d40_optB_report.png)
