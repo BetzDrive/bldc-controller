@@ -102,20 +102,44 @@ def item_layers(desc):
 
 
 # ---------------------------------------------------------------- plotting
+def _arc_pts(p0, rx, ry, large, sweep, p1, n=48):
+    """Sample an SVG elliptical arc (circular case, rx == ry) from p0 to p1."""
+    import math
+    r = rx; (x0, y0), (x1, y1) = p0, p1
+    dx, dy = (x0 - x1) / 2, (y0 - y1) / 2; d2 = dx * dx + dy * dy
+    if d2 == 0: return [p1]
+    r = max(r, math.sqrt(d2))
+    k = math.sqrt(max(0.0, r * r / d2 - 1)) * (-1 if large == sweep else 1)
+    cx, cy = (x0 + x1) / 2 + k * dy, (y0 + y1) / 2 - k * dx
+    a0, a1 = math.atan2(y0 - cy, x0 - cx), math.atan2(y1 - cy, x1 - cx)
+    da = a1 - a0
+    if sweep and da < 0: da += 2 * math.pi
+    if not sweep and da > 0: da -= 2 * math.pi
+    return [(cx + r * math.cos(a0 + da * i / n), cy + r * math.sin(a0 + da * i / n)) for i in range(n + 1)]
+
+
 def board_bbox(pcb, tmp):
-    """Board outline bbox in board mm (+0.5 mm), from a coarse Edge.Cuts plot in page coordinates."""
+    """Board outline bbox in board mm (+0.5 mm), from the Edge.Cuts SVG geometry (page coordinates)."""
     svg = os.path.join(tmp, 'edge.svg')
     run(CLI, 'pcb', 'export', 'svg', '--layers', 'Edge.Cuts', '--mode-single', '--page-size-mode', '1',
         '--exclude-drawing-sheet', '-o', svg, pcb)
     t = open(svg).read()
     vb = list(map(float, re.search(r'viewBox="([^"]+)"', t).group(1).split()))
-    w_mm = float(re.search(r'width="([\d.]+)mm"', t).group(1)); unit = vb[2] / w_mm
-    png = svg[:-4] + '.png'
-    run('convert', '-density', '254', '-background', 'white', svg, '-flatten', png)     # 10 px/mm
-    a = np.asarray(Image.open(png).convert('L')) < 200
-    ys, xs = np.nonzero(a); ppm = a.shape[1] / w_mm
-    ox, oy = vb[0] / unit, vb[1] / unit
-    return ox + xs.min() / ppm - 0.5, oy + ys.min() / ppm - 0.5, ox + xs.max() / ppm + 0.5, oy + ys.max() / ppm + 0.5
+    unit = vb[2] / float(re.search(r'width="([\d.]+)mm"', t).group(1))
+    pts = []
+    for d in re.findall(r'<path[^>]*\sd="([^"]+)"', t):
+        tok = re.findall(r'[MLA]|-?[\d.]+', d); i = 0; cur = None
+        while i < len(tok):
+            c = tok[i]
+            if c in 'ML': cur = (float(tok[i + 1]), float(tok[i + 2])); pts.append(cur); i += 3
+            elif c == 'A':
+                rx, ry, _, large, sweep, x, y = map(float, tok[i + 1:i + 8])
+                pts += _arc_pts(cur, rx, ry, int(large), int(sweep), (x, y)); cur = (x, y); i += 8
+            else: i += 1
+    for cx, cy, r in re.findall(r'<circle cx="([-\d.]+)" cy="([-\d.]+)" r="([\d.]+)"', t):
+        cx, cy, r = float(cx), float(cy), float(r); pts += [(cx - r, cy - r), (cx + r, cy + r)]
+    xs = [p[0] / unit for p in pts]; ys = [p[1] / unit for p in pts]
+    return min(xs) - 0.5, min(ys) - 0.5, max(xs) + 0.5, max(ys) + 0.5
 
 
 def plot(pcb, layer, box, tmp, tag):
