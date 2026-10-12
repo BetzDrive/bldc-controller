@@ -7,8 +7,11 @@
 	(constraint hole_to_hole (min 0mm))
 	(condition "!A.isPlated() && !B.isPlated() && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2')) && (B.memberOfFootprint('J1') || B.memberOfFootprint('J2'))"))
 
-# Vendor land pattern puts the A1/B12 GND pads 0.17mm from the peg holes.
-(rule "USB-C pad to peg hole"
+# @vendor-exception
+# reason: GCT USB4110 land pattern puts the A1/B12 GND pads 0.175mm from the NPTH peg holes; hole is unplated and the pad is GND, so drill wander cannot short anything.
+# vendors: JLCPCB
+# approved: Greg Balke 2026-10-11
+(rule "Vendor exception: USB-C pad to peg hole"
 	(constraint hole_clearance (min 0.15mm))
 	(condition "(A.memberOfFootprint('J1') || A.memberOfFootprint('J2')) && (B.memberOfFootprint('J1') || B.memberOfFootprint('J2'))"))
 

@@ -973,3 +973,17 @@ comment. The exclusions name the two hole pairs by position and pad; any other c
 ![](d44_report.png)
 
 DRC 0 / 0 unconnected / 0 parity (2 excluded). `changereport.py` now leaves excluded violations out of its counts.
+
+## D45: USB-C pad-to-peg-hole rule converted to a JLCPCB vendor exception
+
+The existing `compact.kicad_dru` rule "USB-C pad to peg hole" (hole_clearance 0.15 mm between J1/J2 items) is now a
+pcb-studio vendor exception: renamed "Vendor exception: USB-C pad to peg hole" with the `# @vendor-exception` header
+(reason, `vendors: JLCPCB`, approved Greg Balke 2026-10-11). Constraint and condition are unchanged, so the project
+DRC behaves as before; pcb-studio now re-applies the rule after the JLCPCB rule sets, waiving their 0.2 mm
+hole-to-copper limit for the J1/J2 GND pads (0.1751 mm, GCT USB4110 land pattern). The board file is untouched.
+
+![](d45_report.png)
+
+DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). JLCPCB HDI
+10 -> 2 and JLCPCB standard 53 -> 45 (the 8 hole_clearance findings are waived). PCBWay is not named in the exception
+and still reports the same 8.
