@@ -23933,7 +23933,7 @@
 				(justify mirror)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C41378174"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "B.Fab")

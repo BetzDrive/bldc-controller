@@ -1014,3 +1014,15 @@ so it is now the only marking there. No copper, placement or rule changed.
 
 DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). JLCPCB HDI
 2 -> 0 (passes), JLCPCB standard 45 -> 43, PCBWay HDI 11 -> 9, PCBWay standard 253 -> 251.
+
+## D48: U3 JLCPCB part number
+
+U3 (RP2354A, QFN-60, Raspberry Pi order code SC1511(13)-A4) had an empty `JLCPCB` field. It is now `C41378174` on
+both the schematic symbol and the board footprint. Value, MPN, Digikey (`2648-SC1511(13)-A4DKR-ND`) and the
+footprint were already right and are unchanged; no copper, placement or rule changed. The JLC listing does not state
+the stepping; A4 is assumed.
+
+![](d48_report.png)
+
+DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
