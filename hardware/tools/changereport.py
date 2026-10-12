@@ -27,6 +27,7 @@ CLI = os.environ.get('KICAD_CLI', 'kicad-cli10')
 sys.path.insert(0, os.environ.get('PCB_STUDIO', os.path.expanduser('~/projects/pcb-studio')))
 try:
     from pcbstudio import drc as drcmod
+    from pcbstudio.kicad import svg_raster
 except ImportError:
     sys.exit('changereport needs pcb-studio: set PCB_STUDIO to its checkout (default ~/projects/pcb-studio)')
 DPMM = 40                      # plot resolution, px per mm
@@ -132,9 +133,7 @@ def plot(pcb, layer, box, tmp, tag):
     t = re.sub(r'width="[\d.]+mm"', 'width="%fmm"' % (x1 - x0), t, 1)
     t = re.sub(r'height="[\d.]+mm"', 'height="%fmm"' % (y1 - y0), t, 1)
     open(svg, 'w').write(t)
-    png = svg[:-4] + '.png'
-    run('convert', '-density', str(int(DPMM * 25.4)), '-background', '#101010', svg, '-flatten', png)
-    return np.asarray(Image.open(png).convert('RGB')).astype(np.int16)
+    return svg_raster(svg, DPMM)                              # pcb-studio's rasterizer (drops KiCad's hidden text)
 
 
 def delta(a, b):
