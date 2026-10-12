@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.6-10.0.6~ubuntu22.04.1*%
-%TF.CreationDate,2026-10-11T19:16:58-07:00*%
+%TF.CreationDate,2026-10-11T20:36:35-07:00*%
 %TF.ProjectId,compact,636f6d70-6163-4742-9e6b-696361645f70,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Bot*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.6-10.0.6~ubuntu22.04.1) date 2026-10-11 19:16:58*
+G04 Created by KiCad (PCBNEW 10.0.6-10.0.6~ubuntu22.04.1) date 2026-10-11 20:36:35*
 %MOMM*%
 %LPD*%
 G01*
@@ -91,8 +91,8 @@ G04 Aperture macros list end*
 G04 APERTURE END LIST*
 D10*
 %TO.C,J1*%
-X152888730Y-91664648D03*
-X147108730Y-91664648D03*
+X152890000Y-91660000D03*
+X147110000Y-91660000D03*
 %TD*%
 D11*
 %TO.C,C23*%

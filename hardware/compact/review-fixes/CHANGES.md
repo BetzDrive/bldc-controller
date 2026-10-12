@@ -945,3 +945,20 @@ In4 sits far from the buck's switching loop and has the solid In3 ground plane n
 ![](d42_report.png)
 
 DRC 0 / 0 unconnected / 0 parity. No pour islands created or removed on any layer.
+
+## D43: J1 snapped onto J2 so the shared peg holes coincide
+
+J1 (top USB-C) sat 1.3 µm / 4.6 µm off J2 (bottom USB-C), so the two Ø0.65 NPTH peg holes they share were
+near-duplicates in the drill file (X147.109 Y91.665 next to X147.11 Y91.66). J1 is now at **(150, 91.66)**, the same
+position as J2. J2 did not move. Nothing was rerouted: the J1 pads shifted under 5 µm and all tracks stay connected.
+
+- `compact-NPTH.drl` now has two identical hits per hole (was two hits a few µm apart).
+- Every J1/J2 GND pad is 0.1751 mm from the peg hole (was 0.1704 / 0.1751 / 0.1797). That gap is the GCT USB4110
+  land pattern and is unchanged by this delta.
+
+![](d43_report.png)
+
+**DRC 2 warnings / 0 unconnected / 0 parity (was 0 / 0 / 0).** Both warnings are `holes_co_located`: "NPTH pad of J1"
+on "NPTH pad of J2", one per shared hole. This is KiCad reporting exactly what this delta does on purpose; before,
+the holes were a few µm apart and fell under the existing "USB-C shared peg holes" rule instead. No DRC rules or
+exclusions were changed. No pour islands created or removed. `export/` regenerated.

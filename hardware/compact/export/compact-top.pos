@@ -1,4 +1,4 @@
-### Footprint positions - created on 2026-10-11T19:16:58 ###
+### Footprint positions - created on 2026-10-11T20:36:35 ###
 ### Printed by KiCad version 10.0.6-10.0.6~ubuntu22.04.1
 ## Unit = mm, Angle = deg.
 ## Side : top
@@ -34,7 +34,7 @@ C42       100nF_100V        C_0402_1005Metric             140.2500  -109.8700   
 D1        SMF3.3            D_SOD-123F                    142.3518   -89.9387   90.0000  top
 D5        TVS5200           TI_VEB0006A_DFN1616           154.0000   -94.7000  180.0000  top
 FB1       22Ω@100MHz        R_0603_1608Metric             160.4100   -99.4000  -90.0000  top
-J1        USB4110GFA        GCT_USB4110GFA                149.9987   -91.6646  180.0000  top
+J1        USB4110GFA        GCT_USB4110GFA                150.0000   -91.6600  180.0000  top
 J6        Conn_01x01_Pin    TestPoint_Pad_D0.5mm          159.5700  -110.3000    0.0000  top
 J7        Conn_01x01_Pin    TestPoint_Pad_D0.5mm          158.8700  -110.9200    0.0000  top
 J8        Conn_01x01_Pin    TestPoint_Pad_D0.5mm          155.1900  -102.4300    0.0000  top
