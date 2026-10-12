@@ -930,3 +930,18 @@ GNDD zone edge, so it carries no return current. Ways I tried to avoid it, none 
 ![](d41_report.png)
 
 DRC 0 / 0 unconnected / 0 parity. No other pour changes on any layer.
+
+## D42: VBUS sense run under U4 moved from In1 to In4
+
+A pcb-studio review of D41 found a problem: the new sense-line run on **In1**, from the via by R67 at (161.7, 94.2)
+to the via by the hole at (156.3, 96.6), cut a slot about 6.4 mm long in the In1 ground plane. In1 sits 0.1 mm
+under F.Cu, and the slot ran directly beneath U4 (TPSM365R6), across its input loop between the VIN pads and the
+GND pad.
+
+That run is now on **In4**, between the same two through vias. Only the layer changed: same path, same vias.
+In4 has room there, and the In1 ground plane under U4 is solid again. In4's pour picks up the slot instead, but
+In4 sits far from the buck's switching loop and has the solid In3 ground plane next to it.
+
+![](d42_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. No pour islands created or removed on any layer.
