@@ -76,7 +76,16 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "holes_co_located|152890000|91660000|817b63fd-9b1b-4dc6-995c-b51693e5eedc|b4dfaad3-c3cd-417d-a5ac-fefadcd2cc78",
+          "J1/J2 stacked USB4110 receptacles share this NPTH peg hole on purpose (D43)"
+        ],
+        [
+          "holes_co_located|147110000|91660000|9f49ad83-9215-42e5-8876-f1f2abff4b4b|d679118e-9cc4-4da6-80db-2ca27a4f7109",
+          "J1/J2 stacked USB4110 receptacles share this NPTH peg hole on purpose (D43)"
+        ]
+      ],
       "meta": {
         "version": 2
       },

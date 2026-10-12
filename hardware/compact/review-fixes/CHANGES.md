@@ -962,3 +962,14 @@ position as J2. J2 did not move. Nothing was rerouted: the J1 pads shifted under
 on "NPTH pad of J2", one per shared hole. This is KiCad reporting exactly what this delta does on purpose; before,
 the holes were a few µm apart and fell under the existing "USB-C shared peg holes" rule instead. No DRC rules or
 exclusions were changed. No pour islands created or removed. `export/` regenerated.
+
+## D44: DRC exclusions for the shared J1/J2 USB-C peg holes
+
+D43 left two `holes_co_located` warnings, one per Ø0.65 NPTH peg hole that J1 (top) and J2 (bottom) share. The owner
+accepted the stacked receptacles, so both are now excluded in `compact.kicad_pro` (`drc_exclusions`), each with a
+comment. The exclusions name the two hole pairs by position and pad; any other co-located hole still warns.
+`holes_co_located` severity and `compact.kicad_dru` are unchanged, and the board file is untouched.
+
+![](d44_report.png)
+
+DRC 0 / 0 unconnected / 0 parity (2 excluded). `changereport.py` now leaves excluded violations out of its counts.
