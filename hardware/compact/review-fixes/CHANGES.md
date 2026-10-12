@@ -987,3 +987,18 @@ hole-to-copper limit for the J1/J2 GND pads (0.1751 mm, GCT USB4110 land pattern
 DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). JLCPCB HDI
 10 -> 2 and JLCPCB standard 53 -> 45 (the 8 hole_clearance findings are waived). PCBWay is not named in the exception
 and still reports the same 8.
+
+## D46: R67 stale footprint fields removed
+
+R67 (VBUS divider top, 1 MΩ 1% 0603, Yageo RC0603FR-071ML) still carried six fields on its board footprint from the
+49.9 k resistor it was copied from: `D1N Digikey`, `D1PN P49.9KHCT-ND`, `MFN Panasonic`, `Maximum Power 0.0625W`,
+`Resistance 49k9` and `Tolerance 1%`. A BOM built from those would have put a 49.9 k part in the 1 MΩ position
+(about 30 V on the ADC pin at a 60 V bus). They are removed, so the footprint now has the same fields as the
+schematic symbol and as R78: Value, MPN, Digikey (empty), JLCPCB. The schematic was already correct and is untouched;
+no copper, placement or rule changed.
+
+`JLCPCB C105578` checked against the JLC parts database: Yageo RC0603FR-071ML, 1 MΩ ±1 %, 0603, 100 mW, 75 V.
+
+![](d46_report.png)
+
+DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid).
