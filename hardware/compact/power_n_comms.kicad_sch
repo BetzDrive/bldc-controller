@@ -6107,7 +6107,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF 16V"
 			(at 212.09 83.3 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6151,7 +6151,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10749-1-ND"
+		(property "Digikey" "1276-2909-1-ND"
 			(at 209.55 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6162,7 +6162,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E226ME44L"
+		(property "MPN" "CL21A226MOQNNNE"
 			(at 209.55 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -6173,7 +6173,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C98190"
+			(at 209.55 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 209.55 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "187-CL21A226MOQNNNE"
 			(at 209.55 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -9415,7 +9437,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF 16V"
 			(at 220.98 83.3 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9459,7 +9481,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10749-1-ND"
+		(property "Digikey" "1276-2909-1-ND"
 			(at 218.44 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -9470,7 +9492,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E226ME44L"
+		(property "MPN" "CL21A226MOQNNNE"
 			(at 218.44 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -9481,7 +9503,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C98190"
+			(at 218.44 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 218.44 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "187-CL21A226MOQNNNE"
 			(at 218.44 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -9675,7 +9719,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF 16V"
 			(at 205.74 83.3 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9719,7 +9763,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10749-1-ND"
+		(property "Digikey" "1276-2909-1-ND"
 			(at 203.2 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -9730,7 +9774,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM21BR61E226ME44L"
+		(property "MPN" "CL21A226MOQNNNE"
 			(at 203.2 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -9741,7 +9785,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C98190"
+			(at 203.2 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 203.2 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "187-CL21A226MOQNNNE"
 			(at 203.2 77.47 0)
 			(hide yes)
 			(show_name no)

@@ -18824,7 +18824,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF 16V"
 			(at 0 -1.68 180)
 			(layer "B.Fab")
 			(uuid "e0248701-9ec0-4575-b2ec-c2509c09a6bd")
@@ -18873,7 +18873,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM21BR61E226ME44L"
+		(property "MPN" "CL21A226MOQNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18885,7 +18885,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10749-1-ND"
+		(property "Digikey" "1276-2909-1-ND"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18897,11 +18897,35 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C98190"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f252988a-5342-4d6e-8188-8dec0459170d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "60f6b9cc-6192-44d8-8498-74398fe13164")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "187-CL21A226MOQNNNE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d3a016ac-892f-42e3-a09a-c960dd682f8d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -22738,7 +22762,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF 16V"
 			(at 0 -1.68 270)
 			(layer "B.Fab")
 			(uuid "96b00ed9-2ef6-4bf9-a29b-8260178a896b")
@@ -22787,7 +22811,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM21BR61E226ME44L"
+		(property "MPN" "CL21A226MOQNNNE"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22799,7 +22823,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10749-1-ND"
+		(property "Digikey" "1276-2909-1-ND"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -22811,11 +22835,35 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C98190"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c755f49b-e117-4479-9159-793204068471")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9f32627-e67d-49d5-b23d-8f424f724eae")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "187-CL21A226MOQNNNE"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "40a7be50-f736-4d03-9ac2-0bd290a02884")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -29058,7 +29106,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "22uF 25V"
+		(property "Value" "22uF 16V"
 			(at 0 -1.68 90)
 			(layer "B.Fab")
 			(uuid "9fd21c96-0ced-40d2-b919-5522bcb664ed")
@@ -29107,7 +29155,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM21BR61E226ME44L"
+		(property "MPN" "CL21A226MOQNNNE"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -29119,7 +29167,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-10749-1-ND"
+		(property "Digikey" "1276-2909-1-ND"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -29131,11 +29179,35 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C98190"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5c025ad0-04fb-4a03-84c0-b58f89668273")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d47b4d79-014a-4679-9ec6-29ee1b3b464c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "187-CL21A226MOQNNNE"
+			(at 0 0 270)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "37019270-f1d7-44a3-a87e-b574a9ea36c3")
 			(effects
 				(font
 					(size 1.27 1.27)

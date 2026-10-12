@@ -1069,3 +1069,18 @@ and Mouser `581-KGM03DR50J475MH`, on both the schematic symbols and the board fo
 
 DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D52: C22/C23/C45 22uF part fields
+
+C22, C23 and C45 (output caps on the U4 TPSM365R6 buck, about 3.8 V) were Murata `GRM21BR61E226ME44L` (22uF 25V X5R
+0805), which has no DigiKey or Mouser stock. They are now Samsung Electro-Mechanics `CL21A226MOQNNNE` (22uF +/-20% X5R
+0805, 16 V): Value `22uF 16V`, MPN `CL21A226MOQNNNE`, Digikey `1276-2909-1-ND`, JLCPCB `C98190`, and new fields
+Manufacturer `Samsung Electro-Mechanics` and Mouser `187-CL21A226MOQNNNE`, on both the schematic symbols and the board
+footprints. Footprint (`compact:C_0805_2012Metric`), placement and copper are unchanged. The voltage rating drops from
+25 V to 16 V (about 4x margin at 3.8 V). Effective capacitance under DC bias was not compared against the Murata part
+(no datasheet curves checked). `export/bom.csv` was not regenerated.
+
+![](d52_report.png)
+
+DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
