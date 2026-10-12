@@ -29871,19 +29871,6 @@
 		)
 		(uuid "95226417-19c5-46b3-81db-bff67ad6639c")
 	)
-	(gr_text "Betz Rekindled\nMay 2026"
-		(at 144.796028 108.605403 0)
-		(layer "F.SilkS")
-		(uuid "8ea0ab76-2683-41e7-8152-f04f5e6dd7cd")
-		(effects
-			(font
-				(size 0.508 0.508)
-				(thickness 0.1016)
-				(bold yes)
-			)
-			(justify top)
-		)
-	)
 	(gr_text "30mm OD\n10mm ID"
 		(at 166.87 102.01 0)
 		(layer "Cmts.User")

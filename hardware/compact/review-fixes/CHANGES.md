@@ -1002,3 +1002,15 @@ no copper, placement or rule changed.
 ![](d46_report.png)
 
 DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid).
+
+## D47: F.Silkscreen text dropped, three-dot logo kept
+
+The `Betz Rekindled / May 2026` text on F.Silkscreen (0.508 mm high, 0.1016 mm line) was below JLCPCB's silkscreen
+limits (height >= 1.0 mm, line >= 0.15 mm), and a min-size version fits nowhere near that spot. The owner chose to
+drop it. The three-dot logo right above it (three filled Ø0.86 mm dots) was already on the board and is unchanged,
+so it is now the only marking there. No copper, placement or rule changed.
+
+![](d47_report.png)
+
+DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). JLCPCB HDI
+2 -> 0 (passes), JLCPCB standard 45 -> 43, PCBWay HDI 11 -> 9, PCBWay standard 253 -> 251.
