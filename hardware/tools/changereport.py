@@ -22,6 +22,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 CLI = os.environ.get('KICAD_CLI', 'kicad-cli10')
+# DRC running, counting and before/after matching come from pcb-studio's drc module, so this report and the
+# pcb-studio viewer always agree. PCB_STUDIO points at its checkout.
+sys.path.insert(0, os.environ.get('PCB_STUDIO', os.path.expanduser('~/projects/pcb-studio')))
+try:
+    from pcbstudio import drc as drcmod
+except ImportError:
+    sys.exit('changereport needs pcb-studio: set PCB_STUDIO to its checkout (default ~/projects/pcb-studio)')
 DPMM = 40                      # plot resolution, px per mm
 PANEL_W = 620                  # each of before | delta | after is scaled to at most this width
 MARGIN = 1.5                   # mm around a change
@@ -60,38 +67,6 @@ def materialise(proj, spec, tmp, tag):
     pcbs = glob.glob(os.path.join(dst, '*.kicad_pcb'))
     if len(pcbs) != 1: sys.exit(f'{spec}: expected one .kicad_pcb, found {len(pcbs)}')
     return pcbs[0]
-
-
-def drc(pcb):
-    """Refill zones (saved, so the plots match) and return the DRC report."""
-    out = pcb + '.drc.json'
-    subprocess.run([CLI, 'pcb', 'drc', '--schematic-parity', '--severity-all', '--refill-zones', '--save-board',
-                    '--format', 'json', '-o', out, pcb], capture_output=True)
-    return json.load(open(out))
-
-
-def viol_list(rep):
-    out = []
-    for k in ('violations', 'unconnected_items', 'schematic_parity'):
-        for v in rep.get(k, []):
-            if v.get('excluded'): continue  # waived in the project's drc_exclusions
-            items = [(i.get('description', ''), i.get('pos', {})) for i in v.get('items', [])]
-            key = (v['type'], tuple(sorted(re.sub(r'length [\d.]+ mm', '', d) for d, _ in items)))
-            out.append(dict(kind=k, type=v['type'], sev=v.get('severity', ''), desc=v.get('description', ''),
-                            items=items, key=key))
-    return out
-
-
-def match(before, after):
-    """Tag each violation new / fixed / same (multiset match on type + item descriptions)."""
-    pool = {}
-    for v in before: pool.setdefault(v['key'], []).append(v)
-    for v in after:
-        lst = pool.get(v['key'])
-        if lst: v['status'] = 'same'; lst.pop(0)['status'] = 'same'
-        else: v['status'] = 'new'
-    for v in before: v.setdefault('status', 'fixed')
-    return before, after
 
 
 def item_layers(desc):
@@ -267,11 +242,9 @@ def main():
     o = ap.parse_args()
     tmp = tempfile.mkdtemp(prefix='changereport_')
     pa, pb = materialise(o.project, o.before, tmp, 'before'), materialise(o.project, o.after, tmp, 'after')
-    va, vb = match(viol_list(drc(pa)), viol_list(drc(pb)))
-    numbered = [v for v in vb if v['status'] == 'new'] + [v for v in va if v['status'] == 'fixed'] + [v for v in vb if v['status'] == 'same']
-    for i, v in enumerate(numbered, 1): v['n'] = i
-    for v in va:                                              # unchanged ones share the number of their after twin
-        if v['status'] == 'same': v['n'] = next((w['n'] for w in vb if w['status'] == 'same' and w['key'] == v['key']), 0)
+    res = drcmod.compare(drcmod.run(CLI, pa), drcmod.run(CLI, pb))     # zones refilled + saved, so plots match
+    va, vb = res['before'], res['after']
+    numbered = sorted([v for v in vb] + [v for v in va if v['status'] == 'fixed'], key=lambda v: v['n'])
 
     bb = board_bbox(pb, tmp)
     rows = []
@@ -279,7 +252,8 @@ def main():
     def pts(vs, layer):
         r = []
         for v in vs:
-            for desc, pos in v['items'][:1] or []:
+            for it in v['items'][:1] or []:
+                desc, pos = it['desc'], it['pos']
                 if pos and layer in item_layers(desc): r.append((pos['x'], pos['y'], v['n'], COL[v['status']]))
         return r
     for L in LAYERS:
@@ -332,22 +306,18 @@ def main():
                 rows.append(triptych('Schematic page %d, change %d' % (i, k), a[Y0:Y1, X0:X1], d[Y0:Y1, X0:X1], b[Y0:Y1, X0:X1], [], [], False))
 
     # header: DRC summary + numbered list
-    def counts(vs):
-        c = {}
-        for v in vs: c[v['kind']] = c.get(v['kind'], 0) + 1
-        return c
-    ca, cb = counts(va), counts(vb)
+    ca, cb = res['counts_before'], res['counts_after']
     W = max([r.width for r in rows] + [1400])
     lines = [('%s' % (o.title or 'Change report'), (255, 208, 96), 30),
              ('before: %s     after: %s' % (short(o.before), short(o.after) if o.after else 'working tree'), (200, 200, 200), 18),
              ('DRC  violations %d -> %d    unconnected %d -> %d    schematic parity %d -> %d' % (
                  ca.get('violations', 0), cb.get('violations', 0), ca.get('unconnected_items', 0), cb.get('unconnected_items', 0),
                  ca.get('schematic_parity', 0), cb.get('schematic_parity', 0)),
-              (255, 255, 255) if not vb else (255, 120, 120), 24),
+              (255, 255, 255) if res['passed'] else (255, 120, 120), 24),
              ('arrows: red = new in after, green = fixed (shown on before), grey = unchanged; delta: red removed, green added, yellow changed',
               (170, 170, 170), 16)]
     for v in numbered:
-        it = '; '.join(d for d, _ in v['items'][:2])
+        it = '; '.join(i['desc'] for i in v['items'][:2])
         lines.append(('%2d  %-5s %s: %s  [%s]' % (v['n'], v['status'], v['type'], v['desc'][:70], it[:110]), COL[v['status']], 17))
     if not numbered: lines.append(('no DRC findings before or after', (40, 220, 90), 18))
     hh = 14 + sum(s + 8 for _, _, s in lines)
