@@ -1054,3 +1054,18 @@ field name in this project; `export/bom.csv` was not regenerated.
 
 DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D51: C3/C6/C7/C12 4.7uF part fields
+
+C3, C6, C7 and C12 (4.7uF 0201 decoupling on +1V1, VREG_AVDD and VDDA) were Taiyo Yuden `MEASA065QB5475MANC12`,
+which JLC does not carry. They are now KYOCERA AVX `KGM03DR50J475MH` (4.7uF +/-20% X5R 0201, 6.3 V): MPN
+`KGM03DR50J475MH`, Digikey `478-KGM03DR50J475MHCT-ND`, JLCPCB `C20552212`, and new fields Manufacturer `KYOCERA AVX`
+and Mouser `581-KGM03DR50J475MH`, on both the schematic symbols and the board footprints. Value (`4.7uF`), footprint
+(`compact:C_0201_0603Metric`), placement and copper are unchanged. Body height was not compared against the old part
+(datasheet not checked), and the JLC listing shows package `-` rather than 0201; the MPN match is exact.
+`Manufacturer` is a new field name in this project; `export/bom.csv` was not regenerated.
+
+![](d51_report.png)
+
+DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

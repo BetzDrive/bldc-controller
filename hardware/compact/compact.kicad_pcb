@@ -3938,7 +3938,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" "478-KGM03DR50J475MHCT-ND"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3951,7 +3951,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" "KGM03DR50J475MH"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3964,12 +3964,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20552212"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e55752cb-b330-4434-b30f-be0fbfbdecae")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "35c6e6d7-b87a-4f60-ac63-e0841f492df2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "581-KGM03DR50J475MH"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a47c6cc-a57a-4194-8d5e-884e8d6e280f")
 			(effects
 				(font
 					(size 1 1)
@@ -4759,7 +4785,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" "478-KGM03DR50J475MHCT-ND"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4772,7 +4798,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" "KGM03DR50J475MH"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4785,12 +4811,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20552212"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "cc4d9b2d-a9d4-4b70-99a9-4fd34203677a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 0 0 225)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "141dfdcd-3daa-4945-a4df-2e03cacb8845")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "581-KGM03DR50J475MH"
+			(at 0 0 225)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85ade438-2f1c-4ccc-96df-21d4a9c27408")
 			(effects
 				(font
 					(size 1 1)
@@ -14897,7 +14949,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" "478-KGM03DR50J475MHCT-ND"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14910,7 +14962,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" "KGM03DR50J475MH"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14923,12 +14975,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20552212"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e3489387-edff-4010-a549-b0b10dcbd11b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ded9ca9a-e90c-428f-be83-732816a1e307")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "581-KGM03DR50J475MH"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "024fe4a4-2cbb-4ec8-bef5-443ac6f89598")
 			(effects
 				(font
 					(size 1 1)
@@ -16775,7 +16853,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" "478-KGM03DR50J475MHCT-ND"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16788,7 +16866,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" "KGM03DR50J475MH"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16801,12 +16879,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20552212"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b0a74632-bf5b-4505-9cea-3af287df7672")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d44989f5-6e07-4c55-a65d-2adeb8fe9063")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "581-KGM03DR50J475MH"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "65a957f7-c08d-4e72-835e-0cc0af72c17a")
 			(effects
 				(font
 					(size 1 1)

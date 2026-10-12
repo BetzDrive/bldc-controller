@@ -7320,7 +7320,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" "478-KGM03DR50J475MHCT-ND"
 			(at 175.26 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7331,7 +7331,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" "KGM03DR50J475MH"
 			(at 175.26 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7342,7 +7342,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20552212"
+			(at 175.26 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 175.26 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "581-KGM03DR50J475MH"
 			(at 175.26 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8852,7 +8874,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" "478-KGM03DR50J475MHCT-ND"
 			(at 66.04 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8863,7 +8885,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" "KGM03DR50J475MH"
 			(at 66.04 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8874,7 +8896,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20552212"
+			(at 66.04 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 66.04 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "581-KGM03DR50J475MH"
 			(at 66.04 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -9548,7 +9592,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" "478-KGM03DR50J475MHCT-ND"
 			(at 33.02 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -9559,7 +9603,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" "KGM03DR50J475MH"
 			(at 33.02 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -9570,7 +9614,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20552212"
+			(at 33.02 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 33.02 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "581-KGM03DR50J475MH"
 			(at 33.02 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -11389,7 +11455,7 @@
 				)
 			)
 		)
-		(property "Digikey" "587-MEASA065QB5475MANC12DKR-ND"
+		(property "Digikey" "478-KGM03DR50J475MHCT-ND"
 			(at 46.99 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -11400,7 +11466,7 @@
 				)
 			)
 		)
-		(property "MPN" "MEASA065QB5475MANC12"
+		(property "MPN" "KGM03DR50J475MH"
 			(at 46.99 64.77 0)
 			(hide yes)
 			(show_name no)
@@ -11411,7 +11477,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20552212"
+			(at 46.99 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KYOCERA AVX"
+			(at 46.99 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "581-KGM03DR50J475MH"
 			(at 46.99 64.77 0)
 			(hide yes)
 			(show_name no)
