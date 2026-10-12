@@ -8806,7 +8806,7 @@
 				)
 			)
 		)
-		(property "Value" "MA600GQE-0000-P"
+		(property "Value" "MA600GQE-0000-Z"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8842,7 +8842,7 @@
 				)
 			)
 		)
-		(property "MPN" "MAQ600A"
+		(property "MPN" "MA600GQE-0000-Z"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8855,7 +8855,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C18221548"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

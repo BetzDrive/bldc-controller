@@ -1026,3 +1026,16 @@ the stepping; A4 is assumed.
 
 DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D49: U6 encoder part fields
+
+U6 (MA600 angle sensor, QFN-16) had `MPN` = `MAQ600A`, which matches nothing at any distributor, and an empty
+`JLCPCB` field. Value and MPN are now `MA600GQE-0000-Z` and JLCPCB is `C18221548`, on both the schematic symbol and
+the board footprint. `-Z` is the 5000-piece reel of the same part as `-P`; the footprint (`QFN-16_MA600_MNP`),
+placement and copper are unchanged. No Digikey field was added: DigiKey and Mouser list no stock of any MA600 variant.
+U5 (DNP, not on the board) and the `maq600a.html` datasheet link are untouched.
+
+![](d49_report.png)
+
+DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
