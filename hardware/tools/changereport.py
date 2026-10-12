@@ -74,6 +74,7 @@ def viol_list(rep):
     out = []
     for k in ('violations', 'unconnected_items', 'schematic_parity'):
         for v in rep.get(k, []):
+            if v.get('excluded'): continue  # waived in the project's drc_exclusions
             items = [(i.get('description', ''), i.get('pos', {})) for i in v.get('items', [])]
             key = (v['type'], tuple(sorted(re.sub(r'length [\d.]+ mm', '', d) for d, _ in items)))
             out.append(dict(kind=k, type=v['type'], sev=v.get('severity', ''), desc=v.get('description', ''),
