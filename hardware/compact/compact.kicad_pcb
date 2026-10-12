@@ -2653,7 +2653,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A20xxxDQN"
+		(property "Value" "TPS7A2033DQNR"
 			(at 0 1.5 0)
 			(layer "F.Fab")
 			(uuid "71caa2bc-1d16-4eb7-a9e5-173558b6243d")
@@ -2690,7 +2690,7 @@
 				)
 			)
 		)
-		(property "Digikey" "296-TPS7A2033PDQNRDKR-ND"
+		(property "Digikey" "296-TPS7A2033DQNRDKR-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2703,12 +2703,38 @@
 				)
 			)
 		)
-		(property "MPN" "TPS7A2033PDQNR"
+		(property "MPN" "TPS7A2033DQNR"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1617f2a4-84e2-4d7e-9b4c-fcfbe038c793")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "JLCPCB" "C46459900"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8770265b-bc9d-441c-8590-dad0891bc17b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "595-TPS7A2033DQNR"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ad81d5c4-edfd-45b9-b1c2-9503988b3f1e")
 			(effects
 				(font
 					(size 1 1)
@@ -26858,7 +26884,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "TPS7A20xxxDQN"
+		(property "Value" "TPS7A2033DQNR"
 			(at 0 -1.5 90)
 			(layer "B.Fab")
 			(uuid "57cb8da6-8465-47ab-8484-1e05c727711d")
@@ -26898,7 +26924,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Digikey" "296-TPS7A2033PDQNRDKR-ND"
+		(property "Digikey" "296-TPS7A2033DQNRDKR-ND"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26912,12 +26938,40 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "TPS7A2033PDQNR"
+		(property "MPN" "TPS7A2033DQNR"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "a2af5f1a-8652-4249-b17f-2478a45cc780")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "JLCPCB" "C46459900"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "de5005ee-6f0d-4180-9db8-a2363d8dc725")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser" "595-TPS7A2033DQNR"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9c523074-10b9-4b45-a79c-ef281d5ae957")
 			(effects
 				(font
 					(size 1 1)

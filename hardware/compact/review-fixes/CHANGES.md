@@ -1039,3 +1039,18 @@ U5 (DNP, not on the board) and the `maq600a.html` datasheet link are untouched.
 
 DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D50: U10/U11 LDO part fields
+
+U10 (VDDA) and U11 (VDD) were `TPS7A2033PDQNR`, which has no stock at DigiKey or Mouser and 14 at JLC. They are now
+`TPS7A2033DQNR` (same TPS7A20 family, 3.3 V, 300 mA, X2SON-4 1x1 mm, same pinout): Value and MPN `TPS7A2033DQNR`,
+Digikey `296-TPS7A2033DQNRDKR-ND`, and new fields JLCPCB `C46459900` and Mouser `595-TPS7A2033DQNR`, on both the
+schematic symbols and the board footprints. The footprint (`compact:Texas_X2SON-4_1x1mm_P0.65mm`), placement and
+copper are unchanged. The non-P part has no active output discharge: EN is tied to IN (+3V8) on both regulators, so
+VDD and VDDA now decay through their loads at power-down instead of through the internal pulldown. `Mouser` is a new
+field name in this project; `export/bom.csv` was not regenerated.
+
+![](d50_report.png)
+
+DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

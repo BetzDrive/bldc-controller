@@ -6567,7 +6567,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A20xxxDQN"
+		(property "Value" "TPS7A2033DQNR"
 			(at 251.46 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6610,7 +6610,7 @@
 				)
 			)
 		)
-		(property "Digikey" "296-TPS7A2033PDQNRDKR-ND"
+		(property "Digikey" "296-TPS7A2033DQNRDKR-ND"
 			(at 251.46 127 0)
 			(hide yes)
 			(show_name no)
@@ -6621,7 +6621,29 @@
 				)
 			)
 		)
-		(property "MPN" "TPS7A2033PDQNR"
+		(property "MPN" "TPS7A2033DQNR"
+			(at 251.46 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" "C46459900"
+			(at 251.46 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "595-TPS7A2033DQNR"
 			(at 251.46 127 0)
 			(hide yes)
 			(show_name no)
@@ -9260,7 +9282,7 @@
 				)
 			)
 		)
-		(property "Value" "TPS7A20xxxDQN"
+		(property "Value" "TPS7A2033DQNR"
 			(at 251.46 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9303,7 +9325,7 @@
 				)
 			)
 		)
-		(property "Digikey" "296-TPS7A2033PDQNRDKR-ND"
+		(property "Digikey" "296-TPS7A2033DQNRDKR-ND"
 			(at 251.46 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -9314,7 +9336,29 @@
 				)
 			)
 		)
-		(property "MPN" "TPS7A2033PDQNR"
+		(property "MPN" "TPS7A2033DQNR"
+			(at 251.46 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "JLCPCB" "C46459900"
+			(at 251.46 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "595-TPS7A2033DQNR"
 			(at 251.46 96.52 0)
 			(hide yes)
 			(show_name no)
