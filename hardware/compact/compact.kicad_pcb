@@ -11628,7 +11628,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-GRM033Z71C104KE14DDKR-ND"
+		(property "Digikey" "490-GRM033Z71C104ME14DCT-ND"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11641,7 +11641,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033Z71C104KE14D"
+		(property "MPN" "GRM033Z71C104ME14D"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11654,12 +11654,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C3901090"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f28e7a3a-bea3-453a-a872-b942a07a954b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7cb8415c-190c-4379-aa4d-f7276dffbb2e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM033Z71C104ME4D"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "05279486-4ce0-42a1-af28-cac2971c806d")
 			(effects
 				(font
 					(size 1 1)

@@ -3796,7 +3796,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-GRM033Z71C104KE14DDKR-ND"
+		(property "Digikey" "490-GRM033Z71C104ME14DCT-ND"
 			(at 146.05 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -3807,7 +3807,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM033Z71C104KE14D"
+		(property "MPN" "GRM033Z71C104ME14D"
 			(at 146.05 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -3818,7 +3818,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C3901090"
+			(at 146.05 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 146.05 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM033Z71C104ME4D"
 			(at 146.05 106.68 0)
 			(hide yes)
 			(show_name no)

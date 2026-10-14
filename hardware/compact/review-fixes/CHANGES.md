@@ -1113,3 +1113,18 @@ was added. `export/bom.csv` was not regenerated.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D55: C29 0.1uF 0201 part fields
+
+C29 (0.1uF VDD to GNDD bypass on the encoder sheet) was Murata `GRM033Z71C104KE14D`, which has 0 stock at DigiKey and
+Mouser. It is now the +/-20% sibling Murata `GRM033Z71C104ME14D` (0.1uF 16V X7R 0201, same series): MPN
+`GRM033Z71C104ME14D`, Digikey `490-GRM033Z71C104ME14DCT-ND`, JLCPCB `C3901090`, and new fields Manufacturer `Murata`
+and Mouser `81-GRM033Z71C104ME4D`, on the schematic symbol and the board footprint. Value (`0.1uF`), footprint
+(`compact:C_0201_0603Metric`), placement and copper are unchanged. Stock: JLC 131 (thin), DigiKey 959,790, Mouser
+1,766,625. For a JLC-assembled build the old part (C668346, 223,725 at JLC) is the safer JLC pick.
+`export/bom.csv` was not regenerated.
+
+![](d55_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
