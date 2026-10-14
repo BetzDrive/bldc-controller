@@ -1128,3 +1128,17 @@ and Mouser `81-GRM033Z71C104ME4D`, on the schematic symbol and the board footpri
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D56: C37-C40 2.2uF 0402 part fields
+
+C37, C38, C39 and C40 (2.2uF 0402 on the Power & Comms sheet) were Murata `GRM155Z71A225KE44D` (2.2uF 10V X7R),
+which has 0 stock at DigiKey and Mouser. They are now Murata `GRT155C71A225KE13D` (2.2uF +/-10% 10V X7S 0402, AEC-Q200
+GRT series): MPN `GRT155C71A225KE13D`, Digikey `490-16304-1-ND`, JLCPCB `C415540`, and new field Manufacturer `Murata`,
+on the schematic symbols and the board footprints. Mouser was left unset (stock not confirmed). Value (`2.2uF`),
+footprint (`compact:C_0402_1005Metric`), placement and copper are unchanged. X7S allows +/-22% over temperature instead
+of +/-15% (still rated to 125C). Stock: JLC 6,415, DigiKey 11,995. `export/bom.csv` was not regenerated.
+
+![](d56_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

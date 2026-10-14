@@ -6680,7 +6680,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
+		(property "Digikey" "490-16304-1-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6693,7 +6693,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155Z71A225KE44D"
+		(property "MPN" "GRT155C71A225KE13D"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6706,12 +6706,25 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C415540"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "47912838-4fb7-4ac6-801a-c544985b9043")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c0c335a-69c4-4bf7-b814-b88ba6fae082")
 			(effects
 				(font
 					(size 1 1)
@@ -15526,7 +15539,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
+		(property "Digikey" "490-16304-1-ND"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15539,7 +15552,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155Z71A225KE44D"
+		(property "MPN" "GRT155C71A225KE13D"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15552,12 +15565,25 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C415540"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "aebfdbfb-2253-4910-927d-d14630d5380b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47c5a63b-5319-477b-b7ad-3577d7e1b591")
 			(effects
 				(font
 					(size 1 1)
@@ -21786,7 +21812,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
+		(property "Digikey" "490-16304-1-ND"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21800,7 +21826,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155Z71A225KE44D"
+		(property "MPN" "GRT155C71A225KE13D"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21814,12 +21840,26 @@
 				(justify mirror)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C415540"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "1245ad3e-976f-4eab-a18d-6fc2f65ee00a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ab22a596-3db2-4260-9ae2-2cb6e4ad6119")
 			(effects
 				(font
 					(size 1 1)
@@ -27748,7 +27788,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
+		(property "Digikey" "490-16304-1-ND"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27762,7 +27802,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM155Z71A225KE44D"
+		(property "MPN" "GRT155C71A225KE13D"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27776,12 +27816,26 @@
 				(justify mirror)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C415540"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "41bbd5a0-c3db-4fa3-9cd4-ca065cc5f818")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "54faf13b-ed85-4de6-a547-719218fce34d")
 			(effects
 				(font
 					(size 1 1)

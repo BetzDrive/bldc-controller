@@ -8058,7 +8058,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
+		(property "Digikey" "490-16304-1-ND"
 			(at 234.95 127 0)
 			(hide yes)
 			(show_name no)
@@ -8069,7 +8069,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155Z71A225KE44D"
+		(property "MPN" "GRT155C71A225KE13D"
 			(at 234.95 127 0)
 			(hide yes)
 			(show_name no)
@@ -8080,7 +8080,18 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C415540"
+			(at 234.95 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 234.95 127 0)
 			(hide yes)
 			(show_name no)
@@ -8251,7 +8262,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
+		(property "Digikey" "490-16304-1-ND"
 			(at 262.89 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8262,7 +8273,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155Z71A225KE44D"
+		(property "MPN" "GRT155C71A225KE13D"
 			(at 262.89 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8273,7 +8284,18 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C415540"
+			(at 262.89 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 262.89 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8679,7 +8701,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
+		(property "Digikey" "490-16304-1-ND"
 			(at 234.95 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8690,7 +8712,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155Z71A225KE44D"
+		(property "MPN" "GRT155C71A225KE13D"
 			(at 234.95 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -8701,7 +8723,18 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C415540"
+			(at 234.95 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 234.95 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -9256,7 +9289,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-GRM155Z71A225KE44DDKR-ND"
+		(property "Digikey" "490-16304-1-ND"
 			(at 262.89 127 0)
 			(hide yes)
 			(show_name no)
@@ -9267,7 +9300,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM155Z71A225KE44D"
+		(property "MPN" "GRT155C71A225KE13D"
 			(at 262.89 127 0)
 			(hide yes)
 			(show_name no)
@@ -9278,7 +9311,18 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C415540"
+			(at 262.89 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 262.89 127 0)
 			(hide yes)
 			(show_name no)
