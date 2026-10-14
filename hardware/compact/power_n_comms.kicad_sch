@@ -10154,7 +10154,7 @@
 				)
 			)
 		)
-		(property "Digikey" "YAG2422CT-ND"
+		(property "Digikey" ""
 			(at 153.67 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -10165,7 +10165,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201FR-0715K8L"
+		(property "MPN" "RC-01W1582FT"
 			(at 153.67 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -10176,7 +10176,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C43523077"
 			(at 153.67 73.66 0)
 			(hide yes)
 			(show_name no)

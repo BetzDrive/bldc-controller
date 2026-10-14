@@ -4604,7 +4604,7 @@
 				)
 			)
 		)
-		(property "Digikey" "YAG2422CT-ND"
+		(property "Digikey" ""
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4617,7 +4617,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201FR-0715K8L"
+		(property "MPN" "RC-01W1582FT"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4630,7 +4630,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C43523077"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")

@@ -1181,3 +1181,17 @@ of the JLC BOM/CPL. Symbol, footprint, placement and copper are unchanged. `expo
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D60: R74 part fields
+
+R74 (15.8k 1% 0201, Power & Comms sheet) had MPN Yageo `RC0201FR-0715K8L`, which JLC does not carry. Set MPN to
+`RC-01W1582FT` (15.8k 1% 50 mW 0201; manufacturer inferred as Fenghua from the part number, not confirmed, so no
+Manufacturer field added), JLCPCB to `C43523077` (14,590 in stock), and cleared Digikey (`YAG2422CT-ND` pointed at the
+old Yageo part; new part is not at DigiKey/Mouser) on the schematic symbol and board footprint. Value, footprint
+(`compact:R_0201_0603Metric`), placement and copper are unchanged. Hand-build fallback: original RC0201FR-0715K8L
+(DigiKey YAG2422CT-ND). `export/bom.csv` was not regenerated.
+
+![](d60_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
