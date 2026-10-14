@@ -8031,7 +8031,7 @@
 				)
 			)
 		)
-		(property "Digikey" "GMC32X7S106K100NT-ND"
+		(property "Digikey" "490-GRM32EC72A106ME05LCT-ND"
 			(at 222.25 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -8042,7 +8042,7 @@
 				)
 			)
 		)
-		(property "MPN" "GMC32X7S106K100NT"
+		(property "MPN" "GRM32EC72A106ME05L"
 			(at 222.25 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -8053,7 +8053,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C3891756"
+			(at 222.25 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 222.25 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM32EC72A106ME5L"
 			(at 222.25 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -10351,7 +10373,7 @@
 				)
 			)
 		)
-		(property "Digikey" "GMC32X7S106K100NT-ND"
+		(property "Digikey" "490-GRM32EC72A106ME05LCT-ND"
 			(at 209.55 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -10362,7 +10384,7 @@
 				)
 			)
 		)
-		(property "MPN" "GMC32X7S106K100NT"
+		(property "MPN" "GRM32EC72A106ME05L"
 			(at 209.55 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -10373,7 +10395,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C3891756"
+			(at 209.55 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 209.55 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM32EC72A106ME5L"
 			(at 209.55 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -11936,7 +11980,7 @@
 				)
 			)
 		)
-		(property "Digikey" "GMC32X7S106K100NT-ND"
+		(property "Digikey" "490-GRM32EC72A106ME05LCT-ND"
 			(at 215.9 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -11947,7 +11991,7 @@
 				)
 			)
 		)
-		(property "MPN" "GMC32X7S106K100NT"
+		(property "MPN" "GRM32EC72A106ME05L"
 			(at 215.9 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -11958,7 +12002,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C3891756"
+			(at 215.9 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 215.9 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM32EC72A106ME5L"
 			(at 215.9 95.25 0)
 			(hide yes)
 			(show_name no)

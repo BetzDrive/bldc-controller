@@ -706,7 +706,7 @@
 				)
 			)
 		)
-		(property "Digikey" "GMC32X7S106K100NT-ND"
+		(property "Digikey" "490-GRM32EC72A106ME05LCT-ND"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -719,7 +719,7 @@
 				)
 			)
 		)
-		(property "MPN" "GMC32X7S106K100NT"
+		(property "MPN" "GRM32EC72A106ME05L"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -732,12 +732,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C3891756"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "2a03bd45-1aec-4052-827e-59cbd741f10c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6d444ed9-4925-4901-911f-5725214b78f3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM32EC72A106ME5L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78090e17-f8ef-46b8-8c9b-0c66b23b6ab2")
 			(effects
 				(font
 					(size 1 1)
@@ -3450,7 +3476,7 @@
 				)
 			)
 		)
-		(property "Digikey" "GMC32X7S106K100NT-ND"
+		(property "Digikey" "490-GRM32EC72A106ME05LCT-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3463,7 +3489,7 @@
 				)
 			)
 		)
-		(property "MPN" "GMC32X7S106K100NT"
+		(property "MPN" "GRM32EC72A106ME05L"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3476,12 +3502,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C3891756"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e13328e2-9cf9-4427-9d4d-2816e56ed109")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f86d0d44-2d3d-400f-ab7d-f720c5518a20")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM32EC72A106ME5L"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a8df9aa0-79c6-438d-b759-c6da0fdb1223")
 			(effects
 				(font
 					(size 1 1)
@@ -15892,7 +15944,7 @@
 				)
 			)
 		)
-		(property "Digikey" "GMC32X7S106K100NT-ND"
+		(property "Digikey" "490-GRM32EC72A106ME05LCT-ND"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15905,7 +15957,7 @@
 				)
 			)
 		)
-		(property "MPN" "GMC32X7S106K100NT"
+		(property "MPN" "GRM32EC72A106ME05L"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15918,12 +15970,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C3891756"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "958bc579-640c-46a0-b3d2-1f801d360bc2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90138cfc-ebd4-4bcf-9523-c52334c9f7ba")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM32EC72A106ME5L"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "078453fb-c4cd-4892-97df-3e0a83e4e9ec")
 			(effects
 				(font
 					(size 1 1)
@@ -17736,7 +17814,7 @@
 				)
 			)
 		)
-		(property "Digikey" "GMC32X7S106K100NT-ND"
+		(property "Digikey" "490-GRM32EC72A106ME05LCT-ND"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17749,7 +17827,7 @@
 				)
 			)
 		)
-		(property "MPN" "GMC32X7S106K100NT"
+		(property "MPN" "GRM32EC72A106ME05L"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17762,12 +17840,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C3891756"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b05b6f54-3817-4388-abf5-05384a03293d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "be487acb-9407-4a80-8db5-47f76f72f800")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM32EC72A106ME5L"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fe1677e5-041b-44a8-ab59-20d888cd1c86")
 			(effects
 				(font
 					(size 1 1)

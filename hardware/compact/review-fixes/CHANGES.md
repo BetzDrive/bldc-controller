@@ -1084,3 +1084,18 @@ footprints. Footprint (`compact:C_0805_2012Metric`), placement and copper are un
 
 DRC 0 / 0 unconnected / 0 parity (2 excluded). `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D53: C25/C30/C31/C32 10uF 100V part fields
+
+C25, C30, C31 and C32 (VBUS bulk caps) were Cal-Chip `GMC32X7S106K100NT` (10uF +/-10% 100V X7S 1210), which JLCPCB
+does not carry. They are now Murata `GRM32EC72A106ME05L` (10uF +/-20% 100V X7S 1210): MPN `GRM32EC72A106ME05L`,
+Digikey `490-GRM32EC72A106ME05LCT-ND`, JLCPCB `C3891756`, and new fields Manufacturer `Murata` and Mouser
+`81-GRM32EC72A106ME5L`, on both the schematic symbols and the board footprints. Value (`10uF 100V`), footprint
+(`compact:C_1210_3225Metric`), placement and copper are unchanged. Tolerance loosens from +/-10% to +/-20%. Stock:
+JLC 4,077 and Mouser 12,324; DigiKey has 0. Body height was not compared against the Cal-Chip part. `export/bom.csv` was
+not regenerated.
+
+![](d53_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
