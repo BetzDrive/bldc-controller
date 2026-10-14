@@ -7960,7 +7960,7 @@
 				)
 			)
 		)
-		(property "Digikey" "P122957DKR-ND"
+		(property "Digikey" "YAG2649CT-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7973,7 +7973,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-1GNF3571C"
+		(property "MPN" "RC0201FR-073K57L"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7986,12 +7986,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C474659"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "517e5295-6e07-42f9-ba80-f81283f9488a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "179f85d2-59bf-440d-9688-31ef3ecb408a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "603-RC0201FR-073K57L"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5ef4ecec-7ae2-4ab1-ae0c-73a6b5dde68e")
 			(effects
 				(font
 					(size 1 1)

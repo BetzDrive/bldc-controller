@@ -1221,3 +1221,17 @@ placement and copper are unchanged. `export/bom.csv` was not regenerated.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D63: R12 part fields
+
+R12 (3.57k 1% 0201, bottom feedback resistor of the U4 TPSM365R6 buck with R11 10k on top, Power & Comms sheet) had
+Panasonic `ERJ-1GNF3571C`, which JLC does not carry. Set MPN to YAGEO `RC0201FR-073K57L` (same 3.57k 1% 50 mW 0201),
+JLCPCB to `C474659`, Digikey to `YAG2649CT-ND`, and added Manufacturer (YAGEO) and Mouser (`603-RC0201FR-073K57L`)
+fields on the schematic symbol and board footprint. JLC stock is only 17 (enough for a build of 10); fallback if gone
+at order time is UniOhm `0201WMF3571TEE` (C784149, JLC-only). Value, footprint (`compact:R_0201_0603Metric`),
+placement and copper are unchanged. `export/bom.csv` was not regenerated.
+
+![](d63_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
