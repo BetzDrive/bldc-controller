@@ -4865,7 +4865,7 @@
 				)
 			)
 		)
-		(property "D1PN" "P2.21KLCT-ND "
+		(property "D1PN" "13-AC0402FR-7W2K21LCT-ND"
 			(at 80.01 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -4876,7 +4876,7 @@
 				)
 			)
 		)
-		(property "MFN" "Panasonic"
+		(property "MFN" "YAGEO"
 			(at 80.01 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -4887,7 +4887,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF2211X"
+		(property "MPN" "AC0402FR-7W2K21L"
 			(at 80.01 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -4898,7 +4898,7 @@
 				)
 			)
 		)
-		(property "Maximum Power" "0.0625W"
+		(property "Maximum Power" "0.125W"
 			(at 83.82 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -4931,7 +4931,7 @@
 				)
 			)
 		)
-		(property "Digikey" "P2.21KLDKR-ND"
+		(property "Digikey" "13-AC0402FR-7W2K21LCT-ND"
 			(at 83.82 180.34 90)
 			(hide yes)
 			(show_name no)
@@ -4942,7 +4942,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20141290"
+			(at 83.82 180.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 83.82 180.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "603-AC0402FR-7W2K21L"
 			(at 83.82 180.34 90)
 			(hide yes)
 			(show_name no)
@@ -5223,7 +5245,7 @@
 				)
 			)
 		)
-		(property "D1PN" "P2.21KLCT-ND "
+		(property "D1PN" "13-AC0402FR-7W2K21LCT-ND"
 			(at 59.69 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -5234,7 +5256,7 @@
 				)
 			)
 		)
-		(property "MFN" "Panasonic"
+		(property "MFN" "YAGEO"
 			(at 59.69 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -5245,7 +5267,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF2211X"
+		(property "MPN" "AC0402FR-7W2K21L"
 			(at 59.69 181.61 0)
 			(hide yes)
 			(show_name no)
@@ -5256,7 +5278,7 @@
 				)
 			)
 		)
-		(property "Maximum Power" "0.0625W"
+		(property "Maximum Power" "0.125W"
 			(at 55.88 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -5289,7 +5311,7 @@
 				)
 			)
 		)
-		(property "Digikey" "P2.21KLDKR-ND"
+		(property "Digikey" "13-AC0402FR-7W2K21LCT-ND"
 			(at 55.88 180.34 90)
 			(hide yes)
 			(show_name no)
@@ -5300,7 +5322,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20141290"
+			(at 55.88 180.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 55.88 180.34 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "603-AC0402FR-7W2K21L"
 			(at 55.88 180.34 90)
 			(hide yes)
 			(show_name no)

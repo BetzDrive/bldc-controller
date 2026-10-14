@@ -8453,7 +8453,7 @@
 				)
 			)
 		)
-		(property "D1PN" "P2.21KLCT-ND "
+		(property "D1PN" "13-AC0402FR-7W2K21LCT-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8466,7 +8466,7 @@
 				)
 			)
 		)
-		(property "MFN" "Panasonic"
+		(property "MFN" "YAGEO"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8479,7 +8479,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2RKF2211X"
+		(property "MPN" "AC0402FR-7W2K21L"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8492,7 +8492,7 @@
 				)
 			)
 		)
-		(property "Maximum Power" "0.0625W"
+		(property "Maximum Power" "0.125W"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8531,7 +8531,7 @@
 				)
 			)
 		)
-		(property "Digikey" "P2.21KLDKR-ND"
+		(property "Digikey" "13-AC0402FR-7W2K21LCT-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8544,12 +8544,38 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20141290"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "163768a6-322a-4452-8477-9492468d90e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "85e33d0d-c192-4047-ae25-181dea01fd10")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "603-AC0402FR-7W2K21L"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fc1a2708-a24c-4599-bcb4-9a12cf5e8c95")
 			(effects
 				(font
 					(size 1 1)
@@ -22305,7 +22331,7 @@
 				(justify mirror)
 			)
 		)
-		(property "D1PN" "P2.21KLCT-ND "
+		(property "D1PN" "13-AC0402FR-7W2K21LCT-ND"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22319,7 +22345,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MFN" "Panasonic"
+		(property "MFN" "YAGEO"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22333,7 +22359,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERJ-2RKF2211X"
+		(property "MPN" "AC0402FR-7W2K21L"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22347,7 +22373,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Maximum Power" "0.0625W"
+		(property "Maximum Power" "0.125W"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22389,7 +22415,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Digikey" "P2.21KLDKR-ND"
+		(property "Digikey" "13-AC0402FR-7W2K21LCT-ND"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -22403,12 +22429,40 @@
 				(justify mirror)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C20141290"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "f26ba84e-6acb-4a58-a0d3-443db122a07c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b329025d-1819-4599-bbdb-8200db872cf8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Mouser" "603-AC0402FR-7W2K21L"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6493b862-5c58-422a-99ce-b6f84232eb87")
 			(effects
 				(font
 					(size 1 1)

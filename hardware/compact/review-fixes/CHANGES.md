@@ -1207,3 +1207,17 @@ Digikey (`P49.9KHDKR-ND`), value, footprint (`compact:R_0603_1608Metric`), place
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D62: R61/R63 part fields
+
+R61/R63 (2k21 1% 0402 series resistors on DISCO_BUS_IN_HW / DISCO_BUS_OUT_HW ahead of the D1/D4 clamps, Power & Comms
+sheet) had Panasonic `ERJ-2RKF2211X`, which JLC does not carry. Set MPN to YAGEO `AC0402FR-7W2K21L` (2.21k 1% 125 mW
+0402, ±100 ppm/°C), MFN to YAGEO, JLCPCB to `C20141290`, Digikey and D1PN to `13-AC0402FR-7W2K21LCT-ND`, Maximum Power
+to 0.125W, and added Manufacturer (YAGEO) and Mouser (`603-AC0402FR-7W2K21L`) fields on the schematic symbols and board
+footprints. Cheaper 62.5 mW parts were rejected as a power downgrade. Value, footprint (`compact:R_0402_1005Metric`),
+placement and copper are unchanged. `export/bom.csv` was not regenerated.
+
+![](d62_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
