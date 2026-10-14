@@ -23425,7 +23425,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Digikey" "478-KGM15CR51V106MTCT-ND"
+		(property "Digikey" "490-13248-1-ND"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23437,7 +23437,7 @@
 				)
 			)
 		)
-		(property "MPN" "KGM15CR51V106MT"
+		(property "MPN" "GRM188R6YA106MA73D"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23449,11 +23449,35 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C194427"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "4309df71-a289-419b-aaa6-856d2d0a2ff7")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6f148b14-0328-4123-a056-99c92825d8c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM188R6YA106MA3D"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d1d7b0cb-384e-4e5b-9044-e353071ec21a")
 			(effects
 				(font
 					(size 1.27 1.27)

@@ -1142,3 +1142,17 @@ of +/-15% (still rated to 125C). Stock: JLC 6,415, DigiKey 11,995. `export/bom.c
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D57: C41 10uF 35V 0603 part fields
+
+C41 (GVDD decoupling on the DRV8328B, Predriver & Gain Stage sheet) was Kyocera AVX `KGM15CR51V106MT`, which has no
+JLC listing. It is now Murata `GRM188R6YA106MA73D` (10uF +/-20% 35V X5R 0603, same specs): MPN `GRM188R6YA106MA73D`,
+Digikey `490-13248-1-ND`, JLCPCB `C194427`, and new fields Manufacturer `Murata` and Mouser `81-GRM188R6YA106MA3D`, on
+the schematic symbol and the board footprint. Value (`10uF 35V`), footprint (`compact:C_0603_1608Metric`), placement and
+copper are unchanged. Stock: JLC 375,050, DigiKey 0, Mouser 0. For a PCBWay/Mouser build substitute Murata
+`ZRB18AR6YA106ME01L` (Mouser 1,763; body height not checked). `export/bom.csv` was not regenerated.
+
+![](d57_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

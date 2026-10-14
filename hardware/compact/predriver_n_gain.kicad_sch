@@ -7278,7 +7278,7 @@
 				)
 			)
 		)
-		(property "Digikey" "478-KGM15CR51V106MTCT-ND"
+		(property "Digikey" "490-13248-1-ND"
 			(at 92.71 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -7289,7 +7289,7 @@
 				)
 			)
 		)
-		(property "MPN" "KGM15CR51V106MT"
+		(property "MPN" "GRM188R6YA106MA73D"
 			(at 92.71 100.33 0)
 			(hide yes)
 			(show_name no)
@@ -7300,7 +7300,29 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C194427"
+			(at 92.71 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 92.71 100.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "81-GRM188R6YA106MA3D"
 			(at 92.71 100.33 0)
 			(hide yes)
 			(show_name no)
