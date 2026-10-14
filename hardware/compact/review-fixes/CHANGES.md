@@ -1156,3 +1156,16 @@ copper are unchanged. Stock: JLC 375,050, DigiKey 0, Mouser 0. For a PCBWay/Mous
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D58: J1/J2 USB-C receptacle part fields
+
+J1 and J2 (GCT USB4110 USB-C receptacles, Power & Comms sheet) had MPN `USB4110GFA`, which is missing the hyphens of
+the real GCT part number, so JLC and DigiKey lookups failed. Set MPN and MP to `USB4110-GF-A`, JLCPCB to `C5143397` and
+Digikey to `2073-USB4110-GF-A-1-ND` (cut tape) on the schematic symbols and board footprints. Same physical part: value,
+footprint (`usb4110:GCT_USB4110GFA`), placement and copper are unchanged. Stock: JLC 693, DigiKey 141,840 (need 20);
+Mouser not checked (API rate limited). `export/bom.csv` was not regenerated.
+
+![](d58_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

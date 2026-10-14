@@ -7239,7 +7239,7 @@
 				(justify bottom)
 			)
 		)
-		(property "MP" "USB4110GFA"
+		(property "MP" "USB4110-GF-A"
 			(at 71.12 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -7263,7 +7263,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Digikey" "2073-USB4110-GF-A-6-ND"
+		(property "Digikey" "2073-USB4110-GF-A-1-ND"
 			(at 71.12 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -7274,7 +7274,7 @@
 				)
 			)
 		)
-		(property "MPN" "USB4110GFA"
+		(property "MPN" "USB4110-GF-A"
 			(at 71.12 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -7285,7 +7285,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C5143397"
 			(at 71.12 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -9030,7 +9030,7 @@
 				(justify bottom)
 			)
 		)
-		(property "MP" "USB4110GFA"
+		(property "MP" "USB4110-GF-A"
 			(at 71.12 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -9054,7 +9054,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Digikey" "2073-USB4110-GF-A-6-ND"
+		(property "Digikey" "2073-USB4110-GF-A-1-ND"
 			(at 71.12 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -9065,7 +9065,7 @@
 				)
 			)
 		)
-		(property "MPN" "USB4110GFA"
+		(property "MPN" "USB4110-GF-A"
 			(at 71.12 132.08 0)
 			(hide yes)
 			(show_name no)
@@ -9076,7 +9076,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C5143397"
 			(at 71.12 132.08 0)
 			(hide yes)
 			(show_name no)

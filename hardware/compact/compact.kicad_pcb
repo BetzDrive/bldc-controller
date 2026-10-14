@@ -14020,7 +14020,7 @@
 				)
 			)
 		)
-		(property "MP" "USB4110GFA"
+		(property "MP" "USB4110-GF-A"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14046,7 +14046,7 @@
 				)
 			)
 		)
-		(property "Digikey" "2073-USB4110-GF-A-6-ND"
+		(property "Digikey" "2073-USB4110-GF-A-1-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14059,7 +14059,7 @@
 				)
 			)
 		)
-		(property "MPN" "USB4110GFA"
+		(property "MPN" "USB4110-GF-A"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14072,7 +14072,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C5143397"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28933,7 +28933,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MP" "USB4110GFA"
+		(property "MP" "USB4110-GF-A"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28961,7 +28961,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Digikey" "2073-USB4110-GF-A-6-ND"
+		(property "Digikey" "2073-USB4110-GF-A-1-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28975,7 +28975,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "USB4110GFA"
+		(property "MPN" "USB4110-GF-A"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28989,7 +28989,7 @@
 				(justify mirror)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C5143397"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
