@@ -1195,3 +1195,15 @@ old Yageo part; new part is not at DigiKey/Mouser) on the schematic symbol and b
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D61: R62 JLCPCB part number
+
+R62 (49k9 1% 0603, Power & Comms sheet, Panasonic `ERJ-3EKF4992V`) had an empty JLCPCB field. JLC lists the same part
+as `ERJ3EKF4992V`, so set JLCPCB to `C403254` (23,330 in stock) on the schematic symbol and board footprint. MPN,
+Digikey (`P49.9KHDKR-ND`), value, footprint (`compact:R_0603_1608Metric`), placement and copper are unchanged.
+`export/bom.csv` was not regenerated.
+
+![](d61_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

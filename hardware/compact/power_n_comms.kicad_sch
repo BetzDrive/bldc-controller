@@ -5121,7 +5121,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C403254"
 			(at 40.64 182.88 0)
 			(hide yes)
 			(show_name no)

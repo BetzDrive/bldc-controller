@@ -6460,7 +6460,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C403254"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
