@@ -1099,3 +1099,17 @@ not regenerated.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D54: C28 1uF 0201 part fields
+
+C28 (1uF VDD to GNDD bypass for the MA600 encoder) was Yageo `CC0201KRX5R5BB105`, which has 0 stock at JLCPCB
+(C541330). It is now Samsung Electro-Mechanics `CL03A105KQ3CSNC` (1uF +/-10% 6.3V X5R 0201, a drop-in): MPN
+`CL03A105KQ3CSNC`, Digikey `1276-1323-6-ND`, JLCPCB `C318541`, and new field Manufacturer `Samsung Electro-Mechanics`,
+on the schematic symbol and the board footprint. Value (`1uF`), footprint (`compact:C_0201_0603Metric`), placement and
+copper are unchanged. Stock: JLC 11,938 and DigiKey 574,077. Mouser was not checked (API rate limit), so no Mouser field
+was added. `export/bom.csv` was not regenerated.
+
+![](d54_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

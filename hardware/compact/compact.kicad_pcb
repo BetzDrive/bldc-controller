@@ -16691,7 +16691,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-3471-6-ND"
+		(property "Digikey" "1276-1323-6-ND"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16704,7 +16704,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0201KRX5R5BB105"
+		(property "MPN" "CL03A105KQ3CSNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16717,12 +16717,25 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C318541"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "18a6df7e-bfa7-4e27-b6bc-cedee04fc15c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aa691e34-a2a3-4ecc-8977-708b0d7b7669")
 			(effects
 				(font
 					(size 1 1)

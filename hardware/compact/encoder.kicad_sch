@@ -2757,7 +2757,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-3471-6-ND"
+		(property "Digikey" "1276-1323-6-ND"
 			(at 135.89 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -2768,7 +2768,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0201KRX5R5BB105"
+		(property "MPN" "CL03A105KQ3CSNC"
 			(at 135.89 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -2779,7 +2779,18 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C318541"
+			(at 135.89 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 135.89 106.68 0)
 			(hide yes)
 			(show_name no)
