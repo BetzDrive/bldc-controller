@@ -1169,3 +1169,15 @@ Mouser not checked (API rate limited). `export/bom.csv` was not regenerated.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D59: J6-J10 test pads excluded from BOM and position files
+
+J6-J10 (`Connector:Conn_01x01_Pin` on `compact:TestPoint_Pad_D0.5mm`) are bare 0.5 mm copper test pads with nothing to
+buy or place, but they were in the BOM with no MPN. Set `in_bom no` and `in_pos_files no` on the five schematic symbols
+(still on board) and added `(attr exclude_from_pos_files exclude_from_bom)` to the five board footprints so they drop out
+of the JLC BOM/CPL. Symbol, footprint, placement and copper are unchanged. `export/bom.csv` was not regenerated.
+
+![](d59_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
