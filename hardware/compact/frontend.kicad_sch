@@ -3765,7 +3765,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 71.374 55.88 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3808,7 +3808,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 73.66 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -3819,7 +3819,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 73.66 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -3830,7 +3830,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 73.66 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -3907,7 +3907,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 71.374 78.74 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3950,7 +3950,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 73.66 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -3961,7 +3961,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 73.66 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -3972,7 +3972,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 73.66 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -4049,7 +4049,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 134.874 55.88 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4092,7 +4092,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 137.16 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -4103,7 +4103,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 137.16 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -4114,7 +4114,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 137.16 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -4191,7 +4191,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 134.874 78.74 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4234,7 +4234,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 137.16 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -4245,7 +4245,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 137.16 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -4256,7 +4256,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 137.16 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -4333,7 +4333,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 198.374 55.88 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4376,7 +4376,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 200.66 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -4387,7 +4387,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 200.66 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -4398,7 +4398,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 200.66 55.88 90)
 			(hide yes)
 			(show_name no)
@@ -4475,7 +4475,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 198.374 78.74 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4518,7 +4518,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 200.66 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -4529,7 +4529,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 200.66 78.74 90)
 			(hide yes)
 			(show_name no)
@@ -4540,7 +4540,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 200.66 78.74 90)
 			(hide yes)
 			(show_name no)

@@ -5335,7 +5335,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 0 1.05 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5371,7 +5371,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5384,7 +5384,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5397,7 +5397,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13580,7 +13580,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 0 1.05 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -13616,7 +13616,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13629,7 +13629,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13642,7 +13642,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15404,7 +15404,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 0 1.05 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15440,7 +15440,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15453,7 +15453,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15466,7 +15466,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17360,7 +17360,7 @@
 				)
 			)
 		)
-		(property "Value" "10k 1% (DNP: 55ns)"
+		(property "Value" "39k 1% (DT ~245ns)"
 			(at 0 1.05 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17396,7 +17396,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-10.0KMCT-ND"
+		(property "Digikey" "P122983CT-ND"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17409,7 +17409,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201FR-0710KL"
+		(property "MPN" "ERJ-1GNF3902C"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17439,7 +17439,7 @@
 		(path "/a7acd38b-0eb2-478f-bbba-b6bdecb2558e/5decd5a4-328a-4d78-bc8d-20697fdd5668")
 		(sheetname "/Predriver & Gain Stage/")
 		(sheetfile "predriver_n_gain.kicad_sch")
-		(attr smd dnp)
+		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start 0.7 -0.35)
@@ -20467,7 +20467,7 @@
 			(size 0.6 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/PWM_PHASE_C")
+			(net "/PWM_PHASE_A")
 			(pinfunction "INHC_18")
 			(pintype "input")
 			(uuid "20338b31-d3f3-4399-b88a-1b03c6c3a040")
@@ -20487,7 +20487,7 @@
 			(size 0.6 0.2)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
-			(net "/PWM_PHASE_A")
+			(net "/PWM_PHASE_C")
 			(pinfunction "INHA_20")
 			(pintype "input")
 			(uuid "1e9d90e4-be11-4f64-a375-a4bcb45b73d1")
@@ -21450,7 +21450,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 0 -1.05 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -21489,7 +21489,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21503,7 +21503,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -21517,7 +21517,7 @@
 				(justify mirror)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -25018,7 +25018,7 @@
 			(at -2.8 -3.437501 225)
 			(size 0.2 0.875)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/PWM_PHASE_C")
+			(net "/PWM_PHASE_A")
 			(pinfunction "GPIO12_16")
 			(pintype "bidirectional")
 			(thermal_bridge_angle 45)
@@ -25038,7 +25038,7 @@
 			(at -2 -3.4375 225)
 			(size 0.2 0.875)
 			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "/PWM_PHASE_A")
+			(net "/PWM_PHASE_C")
 			(pinfunction "GPIO14_18")
 			(pintype "bidirectional")
 			(thermal_bridge_angle 45)
@@ -26193,7 +26193,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 0 -1.05 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -26232,7 +26232,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26246,7 +26246,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26260,7 +26260,7 @@
 				(justify mirror)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26434,7 +26434,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "10R"
 			(at 0 -1.05 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -26473,7 +26473,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Digikey" "311-0.0NCT-ND"
+		(property "Digikey" "311-10.0MCT-ND"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26487,7 +26487,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0201JR-070RL"
+		(property "MPN" "RC0201FR-0710RL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26501,7 +26501,7 @@
 				(justify mirror)
 			)
 		)
-		(property "JLCPCB" ""
+		(property "JLCPCB" "C106226"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -39987,7 +39987,7 @@
 		(end 159.229 107.98)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "008dd858-6a2a-4746-b47d-c18bd9edffe8")
 	)
 	(segment
@@ -39995,7 +39995,7 @@
 		(end 147.103603 109.13)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "1f79c100-4d40-4e0e-be34-35c615136fb2")
 	)
 	(segment
@@ -40003,7 +40003,7 @@
 		(end 161.278 106.538)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "46aa6a9f-ee06-47dc-923f-2e027bc8a3e9")
 	)
 	(segment
@@ -40011,7 +40011,7 @@
 		(end 158.784 108.425)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "6a50cecb-cab1-46fe-8e0e-c9706b828260")
 	)
 	(segment
@@ -40019,7 +40019,7 @@
 		(end 158.068206 110.12)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "6f9a5172-57a2-44b2-a255-3c11380d4b17")
 	)
 	(segment
@@ -40027,7 +40027,7 @@
 		(end 153.515025 110.12)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "7506d52a-0857-456a-a81c-36b9cf0fbd2f")
 	)
 	(segment
@@ -40035,7 +40035,7 @@
 		(end 145.21 108.89)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "7afc7753-496d-4ec5-9723-8fd59b48e02c")
 	)
 	(segment
@@ -40043,7 +40043,7 @@
 		(end 146.863603 108.89)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "89b52aaa-db3f-4023-b4fe-d314457ed353")
 	)
 	(segment
@@ -40051,7 +40051,7 @@
 		(end 147.716397 108.89)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "90be138f-9148-4654-99d1-9c171b5e9d29")
 	)
 	(segment
@@ -40059,7 +40059,7 @@
 		(end 147.476397 109.13)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "97e9431f-6be0-41e5-9754-c970d32b2426")
 	)
 	(segment
@@ -40067,7 +40067,7 @@
 		(end 159.229 107.956407)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "9eff8bb3-05b3-445e-aa2e-966650a95ae4")
 	)
 	(segment
@@ -40075,7 +40075,7 @@
 		(end 160.647407 106.538)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "b3218e4c-257a-471f-808a-9ff03ccac703")
 	)
 	(segment
@@ -40083,7 +40083,7 @@
 		(end 158.784 109.404205)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "d59f8d2c-e642-4c04-9438-9f8636300153")
 	)
 	(segment
@@ -40091,7 +40091,7 @@
 		(end 152.285026 108.89)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "d69595e1-6ed5-42c6-b653-8ea44d2bbd29")
 	)
 	(via micro
@@ -40109,7 +40109,7 @@
 			(back no)
 		)
 		(filling yes)
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "074e81eb-ff27-49e6-8db6-694cb100690d")
 	)
 	(via micro
@@ -40127,7 +40127,7 @@
 			(back no)
 		)
 		(filling yes)
-		(net "/PWM_PHASE_C")
+		(net "/PWM_PHASE_A")
 		(uuid "108f30a3-c914-416d-84a3-cc3e787db751")
 	)
 	(segment
@@ -40299,7 +40299,7 @@
 		(end 159.486 109.694983)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "1af700eb-e169-472a-b14b-cad0edac8c7a")
 	)
 	(segment
@@ -40307,7 +40307,7 @@
 		(end 159.929 108.482363)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "26d0be0f-20df-41e8-983e-e337dca315fe")
 	)
 	(segment
@@ -40315,7 +40315,7 @@
 		(end 152.152197 109.83)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "340f6be1-1573-4deb-b26e-12bfcc0642a5")
 	)
 	(segment
@@ -40323,7 +40323,7 @@
 		(end 145.35 109.83)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "7fbded6a-9665-45ce-be8b-61b48c5ca97a")
 	)
 	(segment
@@ -40331,7 +40331,7 @@
 		(end 159.486001 108.925361)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "8d8d7398-1eea-446f-acc7-8ad99cbdfdc4")
 	)
 	(segment
@@ -40339,7 +40339,7 @@
 		(end 160.98 107.38)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "9871c453-f405-4551-ad49-b68e5e3b8a87")
 	)
 	(segment
@@ -40347,7 +40347,7 @@
 		(end 159.929 108.249185)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "a5a1bb74-ac8b-467d-bd4d-08946507dee4")
 	)
 	(segment
@@ -40355,7 +40355,7 @@
 		(end 158.358985 110.821999)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "c131a24e-3812-4028-8e83-b253ec7a9469")
 	)
 	(segment
@@ -40363,7 +40363,7 @@
 		(end 160.798184 107.38)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "cc3ce479-ce34-4894-b4c1-5fe4406a6bf8")
 	)
 	(segment
@@ -40371,7 +40371,7 @@
 		(end 153.144197 110.822)
 		(width 0.2)
 		(layer "In4.Cu")
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "cf555dfe-c444-4980-8db8-efbc5b63d7c0")
 	)
 	(via micro
@@ -40389,7 +40389,7 @@
 			(back no)
 		)
 		(filling yes)
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "60203ed8-933e-44e4-b506-9c0c4fdad45f")
 	)
 	(via micro
@@ -40407,7 +40407,7 @@
 			(back no)
 		)
 		(filling yes)
-		(net "/PWM_PHASE_A")
+		(net "/PWM_PHASE_C")
 		(uuid "62118b54-bc69-4de0-a427-126de734bcb7")
 	)
 	(via

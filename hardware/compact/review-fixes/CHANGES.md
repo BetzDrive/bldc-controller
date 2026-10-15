@@ -1384,3 +1384,21 @@ Part, footprint and default/PCBWay BOMs unchanged.
 ![](d74_report.png)
 
 DRC 0 / 0 unconnected / 0 parity. JLCPCB HDI passes.
+
+## D75: 10 Ω gate resistors, 245 ns dead time, PWM A/C labels match the phases
+
+From the gate-drive review (DRV8328 SLVSFF3C, IQE022N06LM5CGSC rev 2.0):
+
+- **R68-R73 0 Ω → 10 Ω** (RC0201FR-0710RL, JLC C106226). With 0 Ω the switch-node slew was estimated at
+  6-9 V/ns against the DRV8328's 4 V/ns limit, with more overshoot on a 60 V part.
+- **R66 fitted, 39 kΩ** (dead time ≈ 245 ns; DNP gave ≈ 55 ns). In 3x-PWM mode the DT resistor is the only dead
+  time and 55 ns is shorter than these FETs' turn-off once gate resistance is added. Default/PCBWay part
+  ERJ-1GNF3902C; JLC variant override RC0201FR-0739KL (C163500), since each is stocked at its house.
+- **PWM_PHASE_A ↔ PWM_PHASE_C swapped (labels only).** DRV8328 channel A is pins 6-8 and INHA is pin 20; this board
+  wires channel A's pins to the PhaseC FETs (Q5/Q6, shunt R5). Before, PWM_PHASE_A drove the physical PhaseC
+  half-bridge. Now PWM_PHASE_A (U3 pin 16) → INHC → GHC/GLC → GateA* → Q1/Q2 = PhaseA, sensed by R3 (SenseA), and
+  likewise for C. Connectivity is unchanged; firmware using these names now gets matching PWM and sense phases.
+
+![](d75_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes. JLCPCB HDI passes.

@@ -8297,7 +8297,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "5decd5a4-328a-4d78-bc8d-20697fdd5668")
 		(property "Reference" "R66"
 			(at 83.312 104.14 90)
@@ -8309,7 +8309,7 @@
 				)
 			)
 		)
-		(property "Value" "10k 1% (DNP: 55ns)"
+		(property "Value" "39k 1% (DT ~245ns)"
 			(at 78.994 104.14 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8352,7 +8352,7 @@
 				)
 			)
 		)
-		(property "Digikey" "311-10.0KMCT-ND"
+		(property "Digikey" "P122983CT-ND"
 			(at 81.28 104.14 90)
 			(hide yes)
 			(show_name no)
@@ -8363,7 +8363,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0201FR-0710KL"
+		(property "MPN" "ERJ-1GNF3902C"
 			(at 81.28 104.14 90)
 			(hide yes)
 			(show_name no)
@@ -8396,6 +8396,17 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
 					(reference "R66")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "RC0201FR-0739KL")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C163500")
+						)
+					)
 				)
 			)
 		)

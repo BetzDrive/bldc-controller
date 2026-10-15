@@ -6562,7 +6562,7 @@
 			"EREREZHP+H/9maoWFYt23QAAAABJRU5ErkJggg=="
 		)
 	)
-	(label "PWM_PHASE_C"
+	(label "PWM_PHASE_A"
 		(at 173.99 111.76 180)
 		(effects
 			(font
@@ -6572,7 +6572,7 @@
 		)
 		(uuid "02ba626b-c871-44e9-875e-5229a09bde0d")
 	)
-	(label "PWM_PHASE_A"
+	(label "PWM_PHASE_C"
 		(at 181.61 127 0)
 		(effects
 			(font
@@ -6592,7 +6592,7 @@
 		)
 		(uuid "05f1cc1e-f787-4d9d-b9f5-5f9c40a4881a")
 	)
-	(label "PWM_PHASE_A"
+	(label "PWM_PHASE_C"
 		(at 173.99 116.84 180)
 		(effects
 			(font
@@ -6782,7 +6782,7 @@
 		)
 		(uuid "57f08d73-ce3a-40db-975e-8c118ec547ff")
 	)
-	(label "PWM_PHASE_C"
+	(label "PWM_PHASE_A"
 		(at 181.61 132.08 0)
 		(effects
 			(font
