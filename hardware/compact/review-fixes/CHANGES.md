@@ -1341,3 +1341,15 @@ footprint and board unchanged; default and PCBWay BOMs keep KGM03DR50J475MH.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D72: JLC variant swaps R12 to 0201WMF3571TEE
+
+R12 (3.57kΩ) uses RC0201FR-073K57L, which JLC stocks only 17 of (build needs 20). Added a JLC variant override on
+the R12 instance in `power_n_comms.kicad_sch`: MPN `0201WMF3571TEE`, Manufacturer `UniOhm`, JLCPCB `C784149`
+(3.57k ±1% ±200ppm/°C 50 mW 0201 thick film, same footprint). Symbol fields, footprint and board unchanged;
+default and PCBWay BOMs keep RC0201FR-073K57L.
+
+![](d72_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

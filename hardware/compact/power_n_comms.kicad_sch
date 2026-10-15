@@ -8054,6 +8054,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
 					(reference "R12")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "0201WMF3571TEE")
+						)
+						(field
+							(name "Manufacturer")
+							(value "UniOhm")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C784149")
+						)
+					)
 				)
 			)
 		)
