@@ -1317,3 +1317,15 @@ were added to the symbol and footprint (parity). Default and JLC BOMs are unchan
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D70: JLC variant marks D5 (TVS5200) DNP
+
+D5 (TVS5200VEBR, TI VEB0006A DFN1616) is not stocked at JLC parts. Added a JLC variant override `(dnp yes)` on the
+D5 instance in `power_n_comms.kicad_sch`, so the JLC BOM/CPL leave it out and it gets hand-fitted after assembly
+(DFN with center pad: hot air or stencil). Symbol fields, footprint and board unchanged; default and PCBWay BOMs
+still fit D5.
+
+![](d70_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

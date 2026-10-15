@@ -10874,6 +10874,10 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
 					(reference "D5")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(dnp yes)
+					)
 				)
 			)
 		)
