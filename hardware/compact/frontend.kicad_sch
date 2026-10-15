@@ -1808,6 +1808,17 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "R5")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "SR120620F0M30SZ")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C5119461")
+						)
+					)
 				)
 			)
 		)
@@ -2002,6 +2013,17 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "R4")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "SR120620F0M30SZ")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C5119461")
+						)
+					)
 				)
 			)
 		)
@@ -3408,6 +3430,17 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "R3")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "SR120620F0M30SZ")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C5119461")
+						)
+					)
 				)
 			)
 		)

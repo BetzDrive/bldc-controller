@@ -1251,3 +1251,18 @@ Digikey field still names the original part in the JLC BOM. Board file untouched
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D65: JLC variant for R3-R5 shunts
+
+R3-R5 (0.3 mOhm 1206 phase current shunts, `HCS1206FTL300`, Frontend sheet) are not carried by JLC. Added `JLC`
+variant overrides on the R3-R5 instances in `frontend.kicad_sch`: MPN `SR120620F0M30SZ`, JLCPCB `C5119461` (the
+only 0.3 mOhm 1206 shunt at JLC; 2 W, 1%, stock 1911). Differences: TCR ±300 vs ±200 ppm/°C (more shunt gain
+drift with temperature), not stated AEC-Q200, and its recommended land pattern has not been checked against the
+trimmed `compact:R_Shunt_1206_3216Metric_Trim` footprint. The symbols' own fields, value and footprint stay
+unchanged, so the default BOM and other houses keep the Stackpole part. The Digikey field still names the original
+part in the JLC BOM. Board file untouched.
+
+![](d65_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
