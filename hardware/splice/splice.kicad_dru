@@ -1,0 +1,10 @@
+(version 1)
+
+# Target fab: JLCPCB standard 2-layer, 1.6 mm, 1 oz.
+
+# Q1 (CSD19537Q3) uses TI's recommended land pattern: 0.15 mm between the gate pad and the next source pad
+# (0.14 mm in the stock VSON footprint after pad rounding). Gate-to-source is at most 12 V (LM5050 gate clamp),
+# so the 48 V POWER netclass clearance (0.2 mm) does not apply between Q1's own pads.
+(rule "Q1 gate-source pads (TI land pattern)"
+	(constraint clearance (min 0.12mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('Q1') && B.memberOfFootprint('Q1')"))
