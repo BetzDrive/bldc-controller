@@ -10844,7 +10844,18 @@
 				)
 			)
 		)
-		(property "MPN" "TVS5200VEBR"
+	
+		(property "Sourcing" ""
+			(at 120.65 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)	(property "MPN" "TVS5200VEBR"
 			(at 120.65 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -10891,7 +10902,10 @@
 					(unit 1)
 					(variant
 						(name "JLC")
-						(dnp yes)
+						(field
+							(name "Sourcing")
+							(value "global")
+						)
 					)
 				)
 			)

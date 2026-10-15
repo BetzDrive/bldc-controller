@@ -1353,3 +1353,23 @@ default and PCBWay BOMs keep RC0201FR-073K57L.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D73: JLC buys Q1-Q6 and D5 via Global Sourcing; Q1-Q6 back to the original IQE022
+
+JLC's own stock can't cover either line: 6 IQE022N06LM5CGSC and 30 IQE031N08LM6CGSC against 60 FETs, and no
+TVS5200VEBR at all. JLC Global Sourcing buys parts from distributors (DigiKey: 2,420 IQE022, 2,186 TVS5200) into
+the private parts library and places them, so the original parts can be used:
+
+- Q1-Q6: JLC variant override from D64 (IQE031N08LM6CGSC, 80 V, 3.15 mΩ) removed, so JLC uses the original
+  IQE022N06LM5CGSC (60 V, 2.2 mΩ max). The JLC override is now `Sourcing = global`.
+- D5: D70's JLC DNP removed; JLC override `Sourcing = global`. It is placed by JLC instead of hand-soldered.
+- `Sourcing` field (empty, hidden) added to the Q1-Q6 and D5 symbols and footprints: KiCad applies a variant
+  override only to a field the symbol has, and parity needs it on the footprint too.
+
+pcb-studio treats `Sourcing = global` lines as bought by JLC from DigiKey/Mouser: checked against distributor stock,
+kept in the JLC BOM (matched by MPN to My Parts) and placement, and listed in the order package to buy first.
+JLC will not combine its own stock with private stock for one part, so all 60 FETs come through Global Sourcing.
+
+![](d73_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). JLCPCB HDI passes.

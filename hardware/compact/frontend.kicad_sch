@@ -1642,7 +1642,18 @@
 				)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 83.82 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 83.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -1681,16 +1692,8 @@
 					(variant
 						(name "JLC")
 						(field
-							(name "MPN")
-							(value "IQE031N08LM6CGSCATMA1")
-						)
-						(field
-							(name "JLCPCB")
-							(value "C50397433")
-						)
-						(field
-							(name "Manufacturer")
-							(value "Infineon")
+							(name "Sourcing")
+							(value "global")
 						)
 					)
 				)
@@ -2184,7 +2187,18 @@
 				)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 210.82 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 210.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2223,16 +2237,8 @@
 					(variant
 						(name "JLC")
 						(field
-							(name "MPN")
-							(value "IQE031N08LM6CGSCATMA1")
-						)
-						(field
-							(name "JLCPCB")
-							(value "C50397433")
-						)
-						(field
-							(name "Manufacturer")
-							(value "Infineon")
+							(name "Sourcing")
+							(value "global")
 						)
 					)
 				)
@@ -2787,7 +2793,18 @@
 				)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 147.32 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 147.32 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2826,16 +2843,8 @@
 					(variant
 						(name "JLC")
 						(field
-							(name "MPN")
-							(value "IQE031N08LM6CGSCATMA1")
-						)
-						(field
-							(name "JLCPCB")
-							(value "C50397433")
-						)
-						(field
-							(name "Manufacturer")
-							(value "Infineon")
+							(name "Sourcing")
+							(value "global")
 						)
 					)
 				)
@@ -2920,7 +2929,18 @@
 				)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 210.82 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 210.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -2959,16 +2979,8 @@
 					(variant
 						(name "JLC")
 						(field
-							(name "MPN")
-							(value "IQE031N08LM6CGSCATMA1")
-						)
-						(field
-							(name "JLCPCB")
-							(value "C50397433")
-						)
-						(field
-							(name "Manufacturer")
-							(value "Infineon")
+							(name "Sourcing")
+							(value "global")
 						)
 					)
 				)
@@ -3053,7 +3065,18 @@
 				)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 147.32 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 147.32 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3092,16 +3115,8 @@
 					(variant
 						(name "JLC")
 						(field
-							(name "MPN")
-							(value "IQE031N08LM6CGSCATMA1")
-						)
-						(field
-							(name "JLCPCB")
-							(value "C50397433")
-						)
-						(field
-							(name "Manufacturer")
-							(value "Infineon")
+							(name "Sourcing")
+							(value "global")
 						)
 					)
 				)
@@ -3186,7 +3201,18 @@
 				)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 83.82 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 83.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3225,16 +3251,8 @@
 					(variant
 						(name "JLC")
 						(field
-							(name "MPN")
-							(value "IQE031N08LM6CGSCATMA1")
-						)
-						(field
-							(name "JLCPCB")
-							(value "C50397433")
-						)
-						(field
-							(name "Manufacturer")
-							(value "Infineon")
+							(name "Sourcing")
+							(value "global")
 						)
 					)
 				)

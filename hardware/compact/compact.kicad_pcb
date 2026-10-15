@@ -5619,7 +5619,20 @@
 				)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "824054d0-62d0-461d-aed2-c0817c673a89")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7201,7 +7214,20 @@
 				)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce481cfd-ab04-430c-b44f-ad129e78bc89")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10695,7 +10721,20 @@
 				)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a46718c2-5f42-4cfd-8f60-2f9ff88b4c11")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14532,7 +14571,20 @@
 				)
 			)
 		)
-		(property "MPN" "TVS5200VEBR"
+	
+		(property "Sourcing" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d33a294e-1e03-414f-9987-8527246c49fa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)	(property "MPN" "TVS5200VEBR"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19418,7 +19470,20 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "da0a319e-8e11-4a25-a716-ba84da5fa2b9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -25589,7 +25654,20 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "498a6405-357a-4182-bb9d-a308ad5d521e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26637,7 +26715,20 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "IQE022N06LM5CGSCATMA1"
+	
+		(property "Sourcing" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e1d8d383-1906-4980-928c-d8784a748e70")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
