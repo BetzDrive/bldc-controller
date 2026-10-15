@@ -1,0 +1,7 @@
+.pcb-studio/
+*-backups/
+fp-info-cache
+*.lck
+~*
+*.kicad_prl
+*.drc.json

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "splice")(type "KiCad")(uri "${KIPRJMOD}/splice.pretty")(options "")(descr "Splice board footprints (USB4110 with hole-clearance trim)"))
+)
