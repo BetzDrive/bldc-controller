@@ -24431,6 +24431,34 @@
 				(justify mirror)
 			)
 		)
+		(property "Manufacturer" "Raspberry Pi"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2f5cf8bf-320b-4e97-b80a-6d6bdbe05dc4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "MPN Aliases" "RP2354A"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "27fa738d-e856-4205-a9a1-6bcf6991814f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
 		(path "/f37e0b1d-64c0-4036-b697-b27592d94f21")
 		(sheetname "/")
 		(sheetfile "compact.kicad_sch")

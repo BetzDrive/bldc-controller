@@ -1278,3 +1278,15 @@ listing does not state the stepping; confirm A4 with JLC if firmware depends on 
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D67: U3 Manufacturer and MPN alias
+
+U3 (`SC1511(13)-A4`) BOM check failed on the name only: JLC lists C41378174 under the silicon name RP2354A. Added
+Manufacturer `Raspberry Pi` and MPN Aliases `RP2354A` to the symbol in `compact.kicad_sch` and to the U3 footprint
+properties in `compact.kicad_pcb` (keeps parity). Applies to every house. MPN, JLCPCB, Digikey, Mouser, value and
+footprint unchanged. Placement and routing untouched.
+
+![](d67_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
