@@ -868,6 +868,10 @@
       {
         "name": "JLC",
         "description": "JLCPCB assembly"
+      },
+      {
+        "name": "PCBWay",
+        "description": "PCBWay assembly"
       }
     ]
   },

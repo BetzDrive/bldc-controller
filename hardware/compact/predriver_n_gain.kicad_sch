@@ -7344,6 +7344,25 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/a7acd38b-0eb2-478f-bbba-b6bdecb2558e"
 					(reference "C41")
 					(unit 1)
+					(variant
+						(name "PCBWay")
+						(field
+							(name "MPN")
+							(value "ZRB18AR6YA106ME01L")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Murata")
+						)
+						(field
+							(name "Mouser")
+							(value "81-ZRB18AR6YA106ME1L")
+						)
+						(field
+							(name "Digikey")
+							(value "490-ZRB18AR6YA106ME01LCT-ND")
+						)
+					)
 				)
 			)
 		)

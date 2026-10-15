@@ -1290,3 +1290,17 @@ footprint unchanged. Placement and routing untouched.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D68: PCBWay variant swaps C41 to ZRB18AR6YA106ME01L
+
+C41 (GVDD decoupling, 10uF 35V X5R 0603) default part GRM188R6YA106MA73D has no DigiKey/Mouser stock. Declared
+design variant `PCBWay` in `compact.kicad_pro` and added PCBWay overrides on the C41 instance in
+`predriver_n_gain.kicad_sch`: MPN `ZRB18AR6YA106ME01L`, Manufacturer `Murata`, Mouser `81-ZRB18AR6YA106ME1L`,
+Digikey `490-ZRB18AR6YA106ME01LCT-ND`. Same C/V/dielectric/tolerance/0603 size; ZRB interposer body may be taller
+(~1.0 vs 0.8 mm, unverified against datasheet). Symbol fields, value, footprint and board unchanged; default and JLC
+BOMs keep the GRM188 part.
+
+![](d68_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
