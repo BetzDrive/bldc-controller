@@ -1304,3 +1304,16 @@ BOMs keep the GRM188 part.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D69: PCBWay variant swaps R74 to RC0201FR-0715K8L
+
+R74 (15.8k 1% 0201) default part RC-01W1582FT (FOJAN) is JLC-only, with no DigiKey/Mouser stock. Added PCBWay
+overrides on the R74 instance in `power_n_comms.kicad_sch`: MPN `RC0201FR-0715K8L`, Manufacturer `Yageo`, Digikey
+`YAG2422CT-ND`, Mouser `603-RC0201FR-0715K8L`. Same value, tolerance, power and 0201 package (drop-in). R74 had no
+`Manufacturer`/`Mouser` properties, and KiCad ignores variant overrides of missing fields, so empty hidden placeholders
+were added to the symbol and footprint (parity). Default and JLC BOMs are unchanged (RC-01W1582FT / C43523077).
+
+![](d69_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

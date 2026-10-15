@@ -10231,6 +10231,28 @@
 				)
 			)
 		)
+		(property "Manufacturer" ""
+			(at 153.67 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" ""
+			(at 153.67 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "MPN" "RC-01W1582FT"
 			(at 153.67 73.66 0)
 			(hide yes)
@@ -10264,6 +10286,25 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/eb6d5f24-6dfb-4f4a-9042-9506ff3dbf25"
 					(reference "R74")
 					(unit 1)
+					(variant
+						(name "PCBWay")
+						(field
+							(name "MPN")
+							(value "RC0201FR-0715K8L")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Yageo")
+						)
+						(field
+							(name "Digikey")
+							(value "YAG2422CT-ND")
+						)
+						(field
+							(name "Mouser")
+							(value "603-RC0201FR-0715K8L")
+						)
+					)
 				)
 			)
 		)
