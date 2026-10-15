@@ -12454,6 +12454,17 @@
 				)
 			)
 		)
+		(property "Mouser" "358-SC151113"
+			(at 128.27 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "55"
 			(uuid "b2fb5904-54c1-42d7-b8e9-ec830ec3bb45")
 		)

@@ -1266,3 +1266,15 @@ part in the JLC BOM. Board file untouched.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D66: U3 Mouser field
+
+U3 (RP2354A, `SC1511(13)-A4`) had no Mouser field. Added Mouser `358-SC151113` to the symbol in `compact.kicad_sch`
+and to the U3 footprint properties in `compact.kicad_pcb` (keeps parity). MPN, JLCPCB `C41378174`, Digikey, value
+and footprint unchanged: `SC1511(13)-A4` is the RP2354A A4 reel ordering code and C41378174 is the same chip (JLC
+listing does not state the stepping; confirm A4 with JLC if firmware depends on it). Placement and routing untouched.
+
+![](d66_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
