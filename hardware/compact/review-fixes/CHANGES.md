@@ -1235,3 +1235,19 @@ placement and copper are unchanged. `export/bom.csv` was not regenerated.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D64: JLC variant for Q1-Q6
+
+Q1-Q6 (`IQE022N06LM5CGSCATMA1`, phase-bridge FETs, Frontend sheet) have too little JLC stock (47 for 60 needed).
+Declared KiCad design variant `JLC` (JLCPCB assembly) in `compact.kicad_pro` and added per-instance overrides for
+Q1-Q6 in `frontend.kicad_sch`: MPN `IQE031N08LM6CGSCATMA1`, JLCPCB `C50397433`, Manufacturer Infineon. Same
+PG-WHTFN-9-1 centre-gate source-down package; 80 V instead of 60 V, logic level, R_DS(on) ~3.1 vs 2.2 mOhm (~40%
+more conduction loss), OptiMOS 6 die so gate charge differs (check DRV8328 dead time/slew). JLC stock 70; order
+promptly. The symbols' own fields, value and footprint stay unchanged, so the default BOM and other houses keep
+the IQE022N06LM5CG. The symbols have no Manufacturer field, so KiCad's JLC BOM does not show that override; the
+Digikey field still names the original part in the JLC BOM. Board file untouched.
+
+![](d64_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.

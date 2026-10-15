@@ -864,7 +864,12 @@
       }
     ],
     "used_designators": "",
-    "variants": []
+    "variants": [
+      {
+        "name": "JLC",
+        "description": "JLCPCB assembly"
+      }
+    ]
   },
   "sheets": [
     [

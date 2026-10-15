@@ -1678,6 +1678,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "Q1")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "IQE031N08LM6CGSCATMA1")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C50397433")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Infineon")
+						)
+					)
 				)
 			)
 		)
@@ -2183,6 +2198,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "Q6")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "IQE031N08LM6CGSCATMA1")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C50397433")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Infineon")
+						)
+					)
 				)
 			)
 		)
@@ -2771,6 +2801,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "Q4")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "IQE031N08LM6CGSCATMA1")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C50397433")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Infineon")
+						)
+					)
 				)
 			)
 		)
@@ -2889,6 +2934,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "Q5")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "IQE031N08LM6CGSCATMA1")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C50397433")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Infineon")
+						)
+					)
 				)
 			)
 		)
@@ -3007,6 +3067,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "Q3")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "IQE031N08LM6CGSCATMA1")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C50397433")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Infineon")
+						)
+					)
 				)
 			)
 		)
@@ -3125,6 +3200,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/0b596f9c-5f68-4cab-ac7f-b24d0c17e1e5"
 					(reference "Q2")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "IQE031N08LM6CGSCATMA1")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C50397433")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Infineon")
+						)
+					)
 				)
 			)
 		)
