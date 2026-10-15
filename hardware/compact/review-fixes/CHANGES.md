@@ -1373,3 +1373,14 @@ JLC will not combine its own stock with private stock for one part, so all 60 FE
 ![](d73_report.png)
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). JLCPCB HDI passes.
+
+## D74: JLC buys L1 via Global Sourcing
+
+Live JLC stock for L1 (AOTA-B201610S3R3-101-T, 3.3 µH buck inductor) dropped to 4 against 10 needed; the Sep 26
+parts snapshot had hidden it. Same route as D73: hidden empty `Sourcing` field on the L1 symbol (`compact.kicad_sch`)
+and footprint, JLC variant override `Sourcing = global`. JLC buys it from distributors (DigiKey ~26k) and places it.
+Part, footprint and default/PCBWay BOMs unchanged.
+
+![](d74_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. JLCPCB HDI passes.

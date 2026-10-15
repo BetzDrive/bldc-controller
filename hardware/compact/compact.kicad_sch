@@ -7672,7 +7672,18 @@
 				)
 			)
 		)
-		(property "MPN" "AOTA-B201610S3R3-101-T"
+	
+		(property "Sourcing" ""
+			(at 73.66 81.28 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)	(property "MPN" "AOTA-B201610S3R3-101-T"
 			(at 73.66 81.28 90)
 			(hide yes)
 			(show_name no)
@@ -7705,6 +7716,13 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
 					(reference "L1")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "Sourcing")
+							(value "global")
+						)
+					)
 				)
 			)
 		)
