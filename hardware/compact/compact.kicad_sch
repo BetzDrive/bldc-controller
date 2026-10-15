@@ -7386,6 +7386,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
 					(reference "C3")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "JDK063BBJ475MV-AT")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Taiyo Yuden")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C2880368")
+						)
+					)
 				)
 			)
 		)
@@ -8962,6 +8977,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
 					(reference "C7")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "JDK063BBJ475MV-AT")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Taiyo Yuden")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C2880368")
+						)
+					)
 				)
 			)
 		)
@@ -9680,6 +9710,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
 					(reference "C12")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "JDK063BBJ475MV-AT")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Taiyo Yuden")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C2880368")
+						)
+					)
 				)
 			)
 		)
@@ -11565,6 +11610,21 @@
 				(path "/e6b12564-5bf5-4258-847e-ba85e2f87db5"
 					(reference "C6")
 					(unit 1)
+					(variant
+						(name "JLC")
+						(field
+							(name "MPN")
+							(value "JDK063BBJ475MV-AT")
+						)
+						(field
+							(name "Manufacturer")
+							(value "Taiyo Yuden")
+						)
+						(field
+							(name "JLCPCB")
+							(value "C2880368")
+						)
+					)
 				)
 			)
 		)

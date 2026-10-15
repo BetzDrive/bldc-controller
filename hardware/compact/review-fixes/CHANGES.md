@@ -1329,3 +1329,15 @@ still fit D5.
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
 unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
+
+## D71: JLC variant swaps C3/C6/C7/C12 to JDK063BBJ475MV-AT
+
+C3, C7 (+1V1), C6 (VREG_AVDD) and C12 (VDDA) use KGM03DR50J475MH, which the JLC BOM repair replaced. Added JLC
+variant overrides on those four instances in `compact.kicad_sch`: MPN `JDK063BBJ475MV-AT`, Manufacturer
+`Taiyo Yuden`, JLCPCB `C2880368` (4.7uF 6.3V X5R ±20% 0201, same footprint; all rails ≤3.3 V). Symbol fields,
+footprint and board unchanged; default and PCBWay BOMs keep KGM03DR50J475MH.
+
+![](d71_report.png)
+
+DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes (1 vendor exception, valid). Vendor counts
+unchanged: JLCPCB HDI passes, JLCPCB standard 43, PCBWay HDI 9, PCBWay standard 251.
