@@ -2,7 +2,7 @@
 
 Status: **proposal for owner approval.** No schematic or PCB has been drawn. Version 1 (`DESIGN.md`, `splice.kicad_*`) stays in place until this is approved.
 
-Stock figures are live from `pcbstudio parts` on 2026-10-15. Anything marked *(unverified)* comes from memory, a distributor listing, or a block diagram rather than a datasheet table.
+Stock figures are live from `pcbstudio parts` on 2026-10-15; the regen-clamp parts (§4.11) were checked on 2026-10-18. Anything marked *(unverified)* comes from memory, a distributor listing, or a block diagram rather than a datasheet table.
 
 ---
 
@@ -17,6 +17,9 @@ From the owner (quoted):
 5. **Headers.** *"Please also add a uart interface via headers."* (This proposal adds SWD for the splice MCU too.)
 6. **Kept from v1.** *"I do, however, want to be able to flash a board with only a USB plugged in."*
 7. **Safety.** No state may put 48 V on a laptop. Mis-plugs (laptop in BOARD or POWER IN, 48 V source in HOST) must be handled, or at least not destroy anything. The PC's 5 V and the 48 V never meet.
+8. **Regen clamp.** *"I didn't see the splice board with regen clamp attachment point"* and *"Can you make it an xt30? For pretty high current dissipation"*.
+   - Because of requirement 2, the ideal diode blocks regen from the supply by design. Motor regen and DC-link pumping therefore have to be dumped on purpose.
+   - The fix is a hardware brake chopper on the motor-side bus (VBUS_BOARD), with an **XT30** attachment point for an off-board brake resistor (§4.11).
 
 **What v1 has that still applies:** the three-port layout (HOST / POWER IN / BOARD) on USB4110-GF-A receptacles; separate 5.1 kΩ Rd per CC pin on HOST; a 100 V Schottky (PMEG10010ELR) as the barrier between the laptop's 5 V and the bus; an LM5050-1 ideal diode on the 48 V path; laptop and supply grounds tied (with the ground-loop caveat).
 
@@ -24,9 +27,9 @@ From the owner (quoted):
 - J1 is a USB4110-GF-A. CC1 and CC2 each have a 5.1 kΩ Rd; there is no PD.
 - D+/D- go to the RP2354's native USB (Full-Speed). SBU1/SBU2 carry DISCO_BUS.
 - It boots from about 5 V on VBUS (TPSM365R6, EN = VIN).
-- About 40 µF of MLCC bulk capacitance.
-- 60 V FETs (IQE022N06LM5).
-- TVS5200 flat-clamp on VBUS, DNP in the JLC variant.
+- About 40 µF nominal DC link of 100 V MLCC. Its effective capacitance at 48 V bias is much lower *(DC-bias derating, not quantified)*.
+- 60 V FETs (IQE022N06LM5CGSC), with about 58.5 V breakdown at -25 °C.
+- TVS5200 flat-clamp on VBUS (54 V min breakdown, about 60 V clamp). It is **fitted** and bought through JLC Global Sourcing since D73 (commit c6c9ed5).
 
 ---
 
@@ -44,6 +47,8 @@ The 48 V path to the motor board runs through:
 The output is **cold by default**: two independent MCU signals must both say "on", and a hardware UVLO keeps it off below about 40 V.
 
 The laptop 5 V reaches the motor board only through a **TPS2553** current-limited switch (default off) plus the v1 100 V Schottky. A **LMR38020** buck (4.2-80 V in) makes 3.3 V from whichever source is present, laptop 5 V or PD VBUS, so the MCU runs from either.
+
+A **self-powered hardware brake chopper** sits on VBUS_BOARD, downstream of the ideal diode. A TLV1805 comparator with hysteresis drives a UCC27517 gate driver and a 100 V FET. It turns on at 53.0 V and releases at 51.5 V, dumping regen into an **off-board brake resistor on an XT30** (about 10 Ω). The chopper is armed whenever VBUS_BOARD is above about 14 V, whatever the firmware is doing or whether the output is on. A hardware duty/energy limiter and a series fuse stop a stuck chopper from cooking the resistor. The MCU only gets telemetry, a time-limited self-test pulse and a latch reset.
 
 ---
 
@@ -79,6 +84,20 @@ The laptop 5 V reaches the motor board only through a **TPS2553** current-limite
   VBUS_PWR --> TPD4S480 VBUS -> VBUS_LV (x0.42 in EPR) -> TPS26750 VBUS                               |
                        |                                                                              |
   J4 UART (JST-SH 4p: 3V3, TX, RX, GND)   J5 SWD (Pi 3-pin JST-SH)   BOOTSEL + RUN buttons   3 LEDs   |
+                       |                                                                              |
+                       |  REGEN CLAMP on VBUS_BOARD (self-powered, no firmware needed):               |
+                       |   VBUS_BOARD --[F1 5 A slow 125 V]--+--> J6 XT30PW-F pin "+"   ==> R_brake    |
+                       |                                     |      (off-board, ~10 R)       (wire-  |
+                       |                       D6 PMEG10030 -+  (flyback, K at "+")         wound)   |
+                       |                                     |                                        |
+                       |   J6 pin "-" (BRAKE_DRN) -----------+--[Q4 CSD19537Q3 D]  S -> GND           |
+                       |   VBUS_BOARD -> TPS7A4001 -> +12V_BRK (gate rail; UCC27517 UVLO holds off)   |
+                       |   VBUS_BOARD -> 0.1 % divider + RC (~3 us) -> TLV1805 (+ TLV431B ref,        |
+                       |        hysteresis: ON 53.0 V / OFF 51.5 V) -> UCC27517 IN+ -> Q4 gate        |
+                       |   duty integrator (tau ~2 s) -> latch -> UCC27517 IN- (inhibit)               |
+                       |        + 2N7002 pulls TPS48111 INP low (output off) ; BRK_FAULT -> MCU        |
+                       |   MCU: BRK_ACTIVE (in), BRK_FAULT (in), BRK_TEST (AC-coupled <= 2 ms pulse),  |
+                       |        BRK_RST (AC-coupled edge)                                             |
                        +------------------------------------------------------------------------------+
 ```
 
@@ -86,6 +105,7 @@ The laptop 5 V reaches the motor board only through a **TPS2553** current-limite
 - **HOST:** data plus 5 V.
 - **POWER IN:** VBUS, CC and GND. D+/D- and SBU are not connected.
 - **BOARD:** VBUS, CC, D+/D- and SBU.
+- **BRAKE (J6, XT30):** brake resistor only. Pin "+" = VBUS_BOARD through F1; pin "-" = chopper FET drain. **Pin "-" is not ground.**
 
 The PC's 5 V reaches VBUS_BOARD only forward through D1 (100 V reverse). The 48 V reaches it only through Q1 + Q3. Nothing connects VBUS_HOST to VBUS_PWR except the two Schottky anodes feeding the buck: D4 and D5 are both reverse-blocking toward their sources.
 
@@ -185,7 +205,9 @@ The TI **TVS5200** fits this job:
 - TI's datasheet names *"48V USB Type-C EPR"* and protecting the TPD4S480 as its application;
 - the motor board already uses it.
 
-**Stock:** DigiKey **2,182**; **not at JLC, Mouser 0**. Consign it, or fit the SMAJ51A (JLC C134994, 4,660) and accept the higher clamp. **Owner decision, Q4.**
+**Stock:** DigiKey **2,182**; Mouser 0; not in JLC's own stock. It can be bought through **JLC Global Sourcing**, as the motor board already does since D73 (c6c9ed5). The alternative is the SMAJ51A (JLC C134994, 4,660) with its higher clamp. **Owner decision, Q4.**
+
+**Interaction with the regen clamp (§4.11):** the brake chopper turns on at 53.0 V (53.5 V worst case), below the TVS5200's 54 V minimum breakdown. The chopper handles sustained regen, and the TVS on both boards only handles fast transients the chopper (about 3.5 µs response) cannot follow. With the SMAJ51A the ordering still holds (breakdown 56.7 V min), but its clamp is higher.
 
 PD itself keeps transients low:
 - a PD source puts out only vSafe5V at plug-in;
@@ -255,7 +277,7 @@ Datasheet: https://www.ti.com/lit/ds/symlink/ina237.pdf
 | LEDs | 3 |
 | spare | 4 |
 
-  This is tight but it fits. RP2354B (QFN-80, 48 GPIO, 8 ADC; JLC 3,249) is the fallback if the schematic grows.
+  This is tight but it fits. **The regen clamp (§4.11) adds 5 more pins** (BRK_ACTIVE, BRK_FAULT, BRK_DRN, BRK_TEST, BRK_RST). With the OUTPUT ON LED driven from hardware, that leaves 0 spare. RP2354B (QFN-80, 48 GPIO, 8 ADC; JLC 3,249) is the fallback if the schematic grows.
 - Pico-PIO-USB: https://github.com/sekigon-gonnoc/Pico-PIO-USB
 - E9 fix in A4: https://www.cnx-software.com/2025/07/29/raspberry-pi-rp2350-a4-stepping-fixes-e9-gpio-erratum-9-glitching-bugs-introduces-2mb-flash-variants/
 
@@ -367,6 +389,160 @@ The splice can power-cycle the motor board (TPS2553 EN) to help.
   - status/fault (yellow).
 - **ESD:** TPD2E2U06 on HOST D+/D- (JLC C1972959 5,926, DK 74,309). The TPD4S480s cover CC/SBU on POWER IN and BOARD.
 
+### 4.11 Regen clamp: hardware brake chopper + XT30 brake-resistor port
+
+**Why it is needed.**
+- v2's ideal diode (Q3 / LM5050) blocks regen from reaching the supply, as requirement 2 asks.
+- In v1, regen could at least pump into the supply's output capacitors. Now every joule of deceleration lands on the motor-side bus: the motor board's DC link plus the splice's VBUS_BOARD node.
+- That DC link is about 40 µF nominal of 100 V MLCC. At 48 V bias it is much less.
+- From 48 V, absorbing E joules raises the bus to √(48² + 2E/C). With C = 20 µF effective *(assumed)*, 2 mJ already reaches about 50 V and about 11 mJ reaches 58.5 V, the cold breakdown of the motor board's IQE022N06LM5CGSC.
+- A 240 W-class deceleration is joules, not millijoules. Without a dump path, the bus walks into the motor board's TVS5200 (54 V min breakdown, about 60 V clamp, 30 A only for 8/20 µs), which is not a continuous absorber.
+
+**Where it sits.** On **VBUS_BOARD**, the node feeding the BOARD port, downstream of the hot-swap and ideal diode, so it sees the motor bus through the C-to-C cable.
+- Brake current never flows through the 5 mΩ input shunt, so the INA237 does not see it directly (see telemetry below).
+- If VBUS_PWR ever exceeds the chopper threshold (a faulty source above 53 V), the chopper would load the supply through Q3. Firmware and the TPS26750 OVP catch this; see the fault rules.
+
+**Topology:** low-side switch with an off-board resistor.
+
+```
+VBUS_BOARD ──F1 (5 A slow-blow)──┬── J6 XT30 "+" ──────┐
+                                 │                      R_brake (off-board, ~10 Ω, wirewound OK)
+                     D6 (K) ─────┘                      │
+                     D6 (A) ─────┬── J6 XT30 "−" ──────┘   (BRAKE_DRN)
+                                 └── Q4 drain;  Q4 source ── GND (Kelvin to the bus GND return)
+```
+
+#### Control (no firmware in the loop)
+
+- **Gate rail, +12V_BRK:** a TPS7A4001 (100 V-input LDO, 50 mA) powered from VBUS_BOARD itself.
+  - The chopper is therefore **self-powered and armed whenever VBUS_BOARD is above about 14 V**. That covers output on, output off with a back-driven motor pumping the bus through its FET body diodes, and even a fully unpowered splice (no laptop, no PD).
+  - At 5 V (laptop-only flashing) the rail is under the UCC27517 UVLO (about 4.2 V), so the gate is held low.
+  - Load is about 1 mA (comparators, reference, gate charge 16 nC × about 15 kHz), so 36 mW in the LDO at 48 V.
+- **Sense:** VBUS_BOARD goes through a 0.1 % divider and an RC filter (τ about 3 µs, to reject cable ringing) into a **TLV1805** (3.3-40 V, push-pull, 250 ns). The reference is a **TLV431B** (1.24 V, ±0.5 %). Hysteresis comes from output-to-input positive feedback.
+- **Driver:** a **UCC27517** (4 A/4 A, SOT-23-5).
+  - IN+ is the comparator output, OR'ed with the time-limited MCU test pulse.
+  - **IN− is the inhibit from the duty limiter.**
+  - It drives Q4 with Rg about 4.7 Ω for edges around 20 ns.
+- **Thresholds: ON 53.0 V, OFF 51.5 V** (1.5 V hysteresis, about ±1 % total tolerance).
+  - **Floor:** the 48 V EPR contract tolerance is ±5 %, so 50.4 V maximum. The OFF threshold minimum (about 51.0 V) stays above that, so a healthy supply never makes the chopper load it.
+  - **Ceiling:** the ON threshold maximum (about 53.5 V) stays below the TVS5200 minimum breakdown (54 V at 1 mA). The TVS on both boards then only sees fast transients the chopper cannot follow.
+  - **Worst-case motor-bus peak:** about 53.5 V + filter and driver delay overshoot (5 A into about 20 µF over about 3.5 µs ≈ 0.9 V) + cable drop (about 0.1 Ω × 5 A ≈ 0.5 V) ≈ **55 V**. That is 3.5 V under the 58.5 V cold FET breakdown.
+  - The owner's suggested "start about 53-54 V, release about 52 V" is met. I chose the low end so the TVS5200 (54 V min) never shares steady-state duty.
+- **Switching frequency:** hysteretic, so it self-sets. Example: 5.3 A brake current against 2 A regen into about 50 µF total gives about 25 µs on and 37 µs off, about 15 kHz *(estimate)*.
+- **Cable LC:** the chopper is at the splice end and most of the bus capacitance is at the motor end, with the cable inductance (about 0.5-1 µH per metre *(unverified)*) between them. Mitigations:
+  - local VBUS_BOARD ceramics (2 × 2.2 µF 100 V);
+  - a footprint for a damped bulk capacitor (22-47 µF, 100 V aluminium electrolytic or polymer; height to be checked in phase 2);
+  - the sense RC;
+  - keeping the splice-to-motor cable short.
+
+  Simulate in phase 2.
+
+#### Brake resistor sizing (off-board)
+
+- To absorb P<sub>regen</sub> at the **lowest** ON threshold (52.5 V) with 15-20 % margin: R ≤ 52.5² / (1.2 × 240 W) ≈ **9.6 Ω**.
+- **Recommend 10 Ω** (276 W at 52.5 V, peak 5.3 A) or **8.2 Ω** for more margin (336 W, 6.5 A). **Do not go below about 6.8 Ω** (7.8 A peak, which stresses F1, Q4 and the cable).
+- **Power rating** is set by **energy and duty**, not by the peak:
+  - one 240 W deceleration of 0.5 s is 120 J;
+  - a short-burst bench resistor can be a 10 Ω 50 W aluminium-housed wirewound (e.g. Arcol HS50 class *(unverified part)*) bolted to a plate;
+  - continuous regen (e.g. lowering a load) needs a resistor rated for the full 240-300 W.
+
+  The duty limiter below should be set to match whatever resistor the owner fits.
+- **Wiring:** 16-18 AWG silicone, the standard XT30 lead.
+- **Inductive (wirewound) resistors are fine.** D6 (PMEG10030ELP, 100 V 3 A, SOD-128) freewheels the resistor's inductance at turn-off.
+  - With L about 5 µH and R = 10 Ω, τ = 0.5 µs, so the average diode current is about 40 mA and the dissipation is tens of mW.
+  - Q4 sees about bus + 0.8 V at turn-off.
+
+#### Q4 and parts dissipation at full brake current (5.3 A, 10 Ω)
+
+- **Q4 = CSD19537Q3** (100 V, 12.1 mΩ at 25 °C, about 20 mΩ hot), the same part as Q1/Q3.
+  - Conduction loss: 5.3² × 0.02 = **0.56 W at 100 % duty**.
+  - Switching loss: about 0.5 × 53 V × 5.3 A × 40 ns × 15 kHz ≈ **0.1 W**.
+  - That is below 0.7 W, in the same thermal class as Q1/Q3, with a copper pour on L1/L3.
+- F1 dissipates about 0.4 W at 5 A (13.6 mΩ).
+- D6 is negligible.
+
+#### Stuck-chopper and resistor protection (layered)
+
+1. **Hardware duty/energy limiter.** An RC integrator (τ ≈ 2 s) on the gate-drive signal feeds a second TLV1805 set to trip at 50 % average duty. That is about 140 W into 10 Ω, or 1.4 s of continuous 100 % on-time, or about 1.8 s of a full 240 W brake.
+   - Once tripped, it **latches** (positive feedback) and does three things:
+     - pulls UCC27517 IN− (chopper inhibited);
+     - pulls TPS48111 INP low through a 2N7002, so the 48 V output turns off and the source stops feeding the bus;
+     - asserts BRK_FAULT to the MCU.
+   - It is reset only by an AC-coupled MCU edge (BRK_RST; a stuck pin cannot hold it reset) or by the 12 V rail collapsing.
+   - τ and the threshold are two resistors, set from the owner's resistor energy rating (Q13).
+2. **Drain sense** (BRAKE_DRN through a divider to a GPIO, plus a 100 kΩ pull-up from "+"). This detects two failures:
+   - gate off but drain low → **Q4 shorted**;
+   - gate on but drain high → **resistor missing or F1 open**.
+
+   The MCU then turns the output off and refuses `output on`.
+3. **F1 = 0452005.MRL** (Littelfuse Nano2 452, 5 A slow-blow, 2410, 125 V). This is the last resort for a shorted Q4 while a source is still feeding the bus.
+   - It is sized to pass legitimate bursts (≤ 5.3 A, duty-limited to about 2 s).
+   - It will **not** open quickly at 5.3 A, so layers 1-2 are the real protection.
+   - Coordinate the fuse I²t against the duty limiter in phase 2.
+4. **Firmware:** if BRK_ACTIVE is set while the INA237 shows forward supply current of about V/R, VIN itself is above the threshold (a faulty source). Firmware turns the output off and hard-resets the PD contract.
+
+**What happens after a duty fault:** the output is cut, so the motor board loses supply and stops commanding regen. Any remaining back-driven energy goes into the motor board's TVS5200. That is a last-ditch path, acceptable for a fault state.
+
+#### MCU interface (telemetry only, plus a time-limited self-test)
+
+| Signal | Direction | Purpose |
+|---|---|---|
+| BRK_ACTIVE | in (divider from the 12 V domain) | PIO/PWM-input measures duty and count. Firmware estimates brake energy as ∫ V<sub>BUS</sub>²/R · duty. |
+| BRK_FAULT | in | Duty-limiter latch state. |
+| BRK_DRN | in | Drain sense (see above). |
+| BRK_TEST | out, **AC-coupled one-shot ≤ 2 ms** | Self-test. With the output on at 48 V, pulse Q4 on. The INA237 sees about 4.8 A from the supply and VBUS_BOARD dips, which confirms Q4, F1 and the resistor value (R = V/ΔI). A stuck-high pin cannot hold Q4 on. |
+| BRK_RST | out, AC-coupled edge | Clears the duty-limiter latch. |
+
+**There is no persistent MCU disable.** The chopper cannot be disarmed by firmware; only the hardware duty limiter can inhibit it. (The owner's "MCU disable only for a self-test" is met by the pulse-limited BRK_TEST; a test of the duty limiter itself is done by sustained BRK_TEST pulses at high duty.)
+
+**GPIO budget:** this adds 5 pins. RP2354A had 4 spare; driving the OUTPUT ON LED from hardware frees one more, leaving **0 spare**. Moving to **RP2354B** (QFN-80, JLC 3,249) is now the likely outcome in phase 2.
+
+#### Attachment point: Amass XT30, right-angle female (owner decision)
+
+- **Part: XT30PW-F** (right-angle PCB, female). JLC **C2913282** (XT30PW-F20.G.Y, **17,681**, $0.34); alternative C30170176 (XT30PW-F30.G.Y, 6,755). Not at DigiKey or Mouser.
+  - **Rated 15 A continuous, 30 A peak, 500 V DC** (JLC listing and distributor pages *(Amass datasheet not read)*).
+  - The chopper's peak is 5.3 A (10 Ω) to 6.5 A (8.2 Ω), and its RMS is ≤ 5 A, so the margin is more than 2×.
+- **Why right-angle (PW) and not vertical (UPB-F, C108769, 42,850):**
+  - the cable exits the board edge like the three USB-C ports;
+  - it keeps the board low for an enclosure;
+  - it does not load the board vertically when the lead is pulled.
+
+  The vertical UPB uses less edge length but stands about 10 mm or more tall *(dimensions unverified)*. Owner can choose (Q12).
+- **Why female on the board:** RC convention puts the **female (shrouded contacts) on the energised source side**, so live metal cannot be touched or shorted. The splice end of the brake lead is energised (pin "+" sits at bus voltage whenever VBUS_BOARD is up). The resistor lead therefore carries the male XT30 (XT30U-M, JLC C99101).
+- **Polarity:** the resistor is non-polar but the XT30 is keyed.
+  - **Pin "+" = VBUS_BOARD (through F1).**
+  - **Pin "−" = BRAKE_DRN (Q4 drain), NOT ground.**
+
+  A standard red/black XT30 lead then maps red to bus+. Silkscreen "BRAKE R ONLY / − ≠ GND". Which housing side is "+" is to be checked against the Amass drawing *(unverified)*.
+- **Mis-plug hazard (new):** XT30 is a common battery connector.
+  - A battery plugged into J6 feeds VBUS_BOARD through Q4's body diode, bypassing the hot-swap path but not the ideal diode toward the supply.
+  - When the chopper fires, it shorts the battery through Q4, and F1 opens.
+  - The laptop is still protected (D1 and the 100 V Schottkys).
+  - This is non-destructive for the splice, assuming F1 opens before Q4 is damaged; to be checked in phase 2. Label it, and see Q14.
+
+#### Size impact
+
+Added parts:
+- Q4 3.3 × 3.3;
+- D6 SOD-128;
+- F1 2410;
+- TPS7A4001 MSOP-8;
+- UCC27517 SOT-23-5;
+- 2 × TLV1805 SOT-23-6;
+- TLV431B, 2N7002;
+- about 20 passives;
+- optional bulk capacitor.
+
+That is about 12 × 10 mm, plus the XT30PW-F at the board edge (about 10 × 16 mm *(unverified)*). The new board estimate is about **55 × 34 mm, 4 layers** (§8).
+
+**Datasheets:**
+- TLV1805: https://www.ti.com/lit/ds/symlink/tlv1805.pdf
+- UCC27517: https://www.ti.com/lit/ds/symlink/ucc27517.pdf
+- TPS7A4001: https://www.ti.com/lit/ds/symlink/tps7a4001.pdf
+- TLV431: https://www.ti.com/lit/ds/symlink/tlv431.pdf
+- TVS5200 (54 V V<sub>BR</sub> min, 60 V clamp max): https://www.ti.com/lit/ds/symlink/tvs5200.pdf
+- XT30PW-F distributor page: https://www.tme.eu/en/details/xt30pw-f/dc-power-connectors/amass/
+
 ---
 
 ## 5. Part table (live stock, 2026-10-15)
@@ -382,7 +558,7 @@ The splice can power-cycle the motor board (TPS2553 EN) to help.
 | Pre-charge FET | AP5N10S (or BSS123) | SOT-23 | C2849571, 90,171, $0.05 | – |
 | Shunt 5 mΩ 1 % 3 W | RLP25FEGMR005 | 2512 | C393074, 218,901, $0.07 | – |
 | Power monitor | INA237AIDGSR | VSSOP-10 | C2864837, 3,841, $1.94 | 13,869 / 12,517 |
-| Surge clamp (POWER IN) | TVS5200VEBR | DFN1616-6 | **not stocked** | 2,182 / 0 |
+| Surge clamp (POWER IN) | TVS5200VEBR | DFN1616-6 | not stocked; via JLC Global Sourcing (as the motor board) | 2,182 / 0 |
 | *Alt clamp* | SMAJ51A-13-F | SMA | C134994, 4,660, $0.18 | 10,449 / 11,795 |
 | MCU | RP2354A | QFN-60 7×7 | C41378174, 11,375, $1.28 | not listed |
 | Crystal 12 MHz | ABM8-272-T3 | 3225 | C20625731, 6,233, $0.62 | 27,653 / 10,381 |
@@ -396,10 +572,22 @@ The splice can power-cycle the motor board (TPS2553 EN) to help.
 | UART header | SM04B-SRSS-TB(LF)(SN) | JST-SH 4p | C160404, 62,785, $0.21 | 117,921 (SM04B-SRSS-TB) |
 | SWD header | SM03B-SRSS-TB(LF)(SN) | JST-SH 3p | C160403, **5** | 20,738 |
 | Buttons (×2) | HX 3x4x2-2P-1.6N | SMD 3×4 | C49234124, 199,224 | – |
+| **Regen clamp (§4.11)** | | | | |
+| Brake-resistor port | XT30PW-F20.G.Y (Amass, right-angle female) | THT, right angle | C2913282, 17,681, $0.34 (alt C30170176, 6,755) | – / – |
+| *Alt vertical port* | XT30UPB-F30.G.Y | THT, vertical | C108769, 42,850, $0.23 | – / – |
+| Mating lead plug (on resistor) | XT30U-M | cable | C99101, 50,097, $0.23 | – / – |
+| Brake FET Q4 | CSD19537Q3 | VSON 3.3×3.3 | C478469, 2,954, $0.84 (3 per board total) | 65,671 / 0 |
+| Flyback diode D6 | PMEG10030ELPX (100 V 3 A) | SOD-128 | C5260346, 44,594, $0.23 | 111,508 / 155,867 |
+| Brake fuse F1 | 0452005.MRL (Nano2 5 A slow, 125 V) | 2410 | C66503, 17,147, $0.30 | 34,638 / 87,471 |
+| Comparator (×2: threshold, duty limiter) | TLV1805DBVR | SOT-23-6 | C702104, 5,498, $0.77 | 8,176 / 19,240 |
+| Gate driver | UCC27517DBVR | SOT-23-5 | C99395, 42,909, $0.32 | 1,276 / 29,678 |
+| Reference 1.24 V ±0.5 % | TLV431BIDBZR | SOT-23-3 | C398375, 14,822, $0.48 | 18,806 / 6,499 |
+| 12 V gate-rail LDO (100 V in) | TPS7A4001DGNR | MSOP-8-EP | C55006, 4,376, $2.20 (also C5144144, 2,772, $1.11) | 0 / 0 |
+| Fault-to-INP pull-down | 2N7002 | SOT-23 | C8545, 2,595,346 (basic) | – |
 
 Not yet selected: passives, LEDs, the buck inductor and the bulk input capacitance (phase 2).
 
-Rough BOM about $25-30 at qty 1. The connectors, TPS26750, TPS48111, 2 × TPD4S480 and INA237 dominate.
+The regen clamp adds about $6, the XT30 included. Rough BOM about $30-35 at qty 1. The connectors, TPS26750, TPS48111, 2 × TPD4S480 and INA237 dominate.
 
 ---
 
@@ -407,16 +595,16 @@ Rough BOM about $25-30 at qty 1. The connectors, TPS26750, TPS48111, 2 × TPD4S4
 
 Hardware enforces the "never" items. The MCU enforces policy. The PC commands transitions.
 
-| State | Entered when | VBUS_BOARD | 5 V switch (TPS2553) | 48 V path (Q1/Q2/Q3) | PD (TPS26750) | MCU | Who leaves the state |
-|---|---|---|---|---|---|---|---|
-| **S0 No power** | nothing attached | 0 V | off (unpowered) | off (Q1 off, Q3 body diode blocks) | unpowered; TPD4S480 dead-battery Rd present | off | hardware: a source appears |
-| **S1 USB only** | HOST VBUS, no POWER IN | off by default; 5 V on command | **off**; PC may turn on after the BOARD CC check | off (no VIN) | idle | on (from laptop 5 V via D4) | PC: `board5v on/off`, `bypass` |
-| **S2 PD attached, 5 V** | EPR source plugged, vSafe5V | as S1 (5 V only from laptop, if commanded) | as S1 | off. Hardware UVLO (about 40 V) holds the TPS48111 off | **SafeMode: Rd only, no PD traffic, no sink path** | on (from either source) | PC: `pd negotiate` → MCU loads the config |
-| **S3 PD negotiating** | config loaded | as S2 | as S2 | off | negotiates SPR, enters EPR, requests 48 V / 5 A | waits for the IRQ, checks the contract (48 V EPR, ≥ 5 A, or a lower agreed limit) | TPS26750: contract or failure. Failure → S2 + report |
-| **S4 48 V ready, output off** | explicit EPR 48 V contract, VIN about 48 V | **off (cold)** | **forced off** by the MCU before leaving S3 (D1 also blocks in hardware) | off: INP = 0, INP_G = 0, LM5050 OFF = high. EN/UVLO is released only now | EPR keep-alive autonomous | monitors VIN, contract, CC | PC: `output on`, gated by the checks below |
-| **S5 Pre-charge** | `output on` and the checks pass | rising through Rpre | off | Q2 on, Q1 off, Q3 enabled | contract held | watches VBUS_BOARD (INA237); timeout about 50 ms | MCU: V<sub>OUT</sub> ≥ V<sub>IN</sub> - 1 V → S6; timeout → S7 |
-| **S6 Output on** | pre-charge done | about 48 V, up to 5 A | off | Q1 on, Q2 off, Q3 ideal diode | contract held | logs V, I, P, temperature; enforces I ≤ contract; heartbeat to PC | PC `output off` → S4. Any fault → S7 |
-| **S7 Fault (latched)** | TPS48111 FLT_I (OCP/SCP latch), INA237 ALERT (over/under-current, OV), LM5050 reverse event (seen as negative current), PD Hard Reset / detach / VIN < UVLO, BOARD CC detach, pre-charge timeout, TPS2553 FAULT | off (hardware cut first, then the MCU confirms) | off | off: hardware cut first, then the MCU drives INP/INP_G low and OFF high | may renegotiate or drop to 5 V | reports the cause to the PC and the LED | PC `fault clear` → S4 (if the contract is still valid) or S2 |
+| State | Entered when | VBUS_BOARD | 5 V switch (TPS2553) | 48 V path (Q1/Q2/Q3) | PD (TPS26750) | MCU | Who leaves the state | Brake chopper (§4.11) |
+|---|---|---|---|---|---|---|---|---|
+| **S0 No power** | nothing attached | 0 V | off (unpowered) | off (Q1 off, Q3 body diode blocks) | unpowered; TPD4S480 dead-battery Rd present | off | hardware: a source appears | armed if the motor side holds VBUS_BOARD > about 14 V (self-powered); otherwise unpowered |
+| **S1 USB only** | HOST VBUS, no POWER IN | off by default; 5 V on command | **off**; PC may turn on after the BOARD CC check | off (no VIN) | idle | on (from laptop 5 V via D4) | PC: `board5v on/off`, `bypass` | disarmed: at 5 V the 12 V rail is under the UVLO, so the gate is held low |
+| **S2 PD attached, 5 V** | EPR source plugged, vSafe5V | as S1 (5 V only from laptop, if commanded) | as S1 | off. Hardware UVLO (about 40 V) holds the TPS48111 off | **SafeMode: Rd only, no PD traffic, no sink path** | on (from either source) | PC: `pd negotiate` → MCU loads the config | as S1, or armed by motor-side energy alone |
+| **S3 PD negotiating** | config loaded | as S2 | as S2 | off | negotiates SPR, enters EPR, requests 48 V / 5 A | waits for the IRQ, checks the contract (48 V EPR, ≥ 5 A, or a lower agreed limit) | TPS26750: contract or failure. Failure → S2 + report | as S2 |
+| **S4 48 V ready, output off** | explicit EPR 48 V contract, VIN about 48 V | **off (cold)** | **forced off** by the MCU before leaving S3 (D1 also blocks in hardware) | off: INP = 0, INP_G = 0, LM5050 OFF = high. EN/UVLO is released only now | EPR keep-alive autonomous | monitors VIN, contract, CC | PC: `output on`, gated by the checks below | armed whenever the motor side is above about 14 V (e.g. back-driven motor); idle otherwise |
+| **S5 Pre-charge** | `output on` and the checks pass | rising through Rpre | off | Q2 on, Q1 off, Q3 enabled | contract held | watches VBUS_BOARD (INA237); timeout about 50 ms | MCU: V<sub>OUT</sub> ≥ V<sub>IN</sub> - 1 V → S6; timeout → S7 | armed (VBUS_BOARD rising); ON at 53.0 V, not reached |
+| **S6 Output on** | pre-charge done | about 48 V, up to 5 A | off | Q1 on, Q2 off, Q3 ideal diode | contract held | logs V, I, P, temperature; enforces I ≤ contract; heartbeat to PC | PC `output off` → S4. Any fault → S7 | **armed**: dumps regen above 53.0 V. The MCU logs duty and energy; BRK_TEST self-test allowed here only |
+| **S7 Fault (latched)** | TPS48111 FLT_I (OCP/SCP latch), INA237 ALERT (over/under-current, OV), LM5050 reverse event (seen as negative current), PD Hard Reset / detach / VIN < UVLO, BOARD CC detach, pre-charge timeout, TPS2553 FAULT, **brake duty-limiter latch (BRK_FAULT, also cuts INP in hardware)**, brake drain-sense mismatch (Q4 short / resistor open), BRK_ACTIVE with forward supply current (source above 53 V) | off (hardware cut first, then the MCU confirms) | off | off: hardware cut first, then the MCU drives INP/INP_G low and OFF high | may renegotiate or drop to 5 V | reports the cause to the PC and the LED | PC `fault clear` → S4 (if the contract is still valid) or S2 | still armed, unless the fault *is* the duty-limiter latch (then inhibited until BRK_RST) |
 
 **Checks before `output on`, all in firmware:**
 1. The contract is EPR 48 V and VIN is within 44-52 V.
@@ -424,6 +612,7 @@ Hardware enforces the "never" items. The MCU enforces policy. The PC commands tr
 3. The downstream device enumerated on the PIO host as an expected motor-board VID/PID, or the PC sends an explicit override.
 4. The TPS2553 is off.
 5. No latched faults.
+6. The brake chopper is healthy: BRK_FAULT clear, and drain sense shows "+" present with Q4 off (resistor connected, F1 intact). The first `output on` after power-up also runs a BRK_TEST pulse in S6 and checks R ≈ V/ΔI. Running without a brake resistor needs an explicit PC override (Q15).
 
 **What hardware guarantees whatever firmware does:**
 - The output stays off below about 40 V VIN (TPS48111 UVLO).
@@ -432,6 +621,7 @@ Hardware enforces the "never" items. The MCU enforces policy. The PC commands tr
 - Fast INA237 ALERT cut (ALERT is wired onto INP).
 - 48 V never reaches HOST VBUS: D1 and D4 are 100 V blocking, and no other path exists.
 - LM5050 off by default (pull-up).
+- **Regen clamp:** VBUS_BOARD is chopped into the brake resistor above 53.0 V (released at 51.5 V) by a self-powered comparator with no firmware involvement. A hardware duty limiter latches it off, and cuts the 48 V output, before the resistor overheats.
 
 **Mis-plug cases:**
 
@@ -442,6 +632,7 @@ Hardware enforces the "never" items. The MCU enforces policy. The PC commands tr
 | PD/EPR source in **HOST** | It sees Rd, gives vSafe5V only, and never 48 V because HOST has no PD. **Safe.** |
 | PD/EPR source in **BOARD** | It sees our Rp, so both ends are sources and it outputs nothing. **Safe.** |
 | **Non-PD, always-on 48 V supply** (v1-style brick) in **HOST** | It would exceed the TPS2553's 7 V abs and destroy it. D4, the buck and the MCU survive (80 V parts). An OVP front end (LM74502 + 2 FETs, 65 V; JLC 7,538) would make this non-destructive. **Owner decision, Q9.** |
+| **Battery (or any source) in the XT30 brake port** | It feeds VBUS_BOARD through Q4's body diode, bypassing the hot-swap; the ideal diode still protects the supply. The laptop is protected by D1/D4. If the battery is above 53 V, or when BRK_TEST fires, Q4 shorts it and F1 opens. Non-destructive for the splice if F1 clears before Q4's limits *(phase-2 check)*. Mitigated by the female-on-board convention and the "BRAKE R ONLY" silkscreen; see Q14. |
 | Non-PD 48 V in **POWER IN** | No contract, so the MCU never loads EPR. VIN about 48 V would pass the UVLO, though, so firmware check 1 (an EPR contract is required) is what stops the output. Survivable: the TPD4S480/TPS26750 are rated for 48 V on VBUS when VPWR is up. |
 
 ---
@@ -463,11 +654,20 @@ Hardware enforces the "never" items. The MCU enforces policy. The PC commands tr
    - mutual exclusion of 5 V and 48 V;
    - latch faults and report them;
    - drive the LEDs.
-5. **Telemetry:** INA237 configuration (ALERT limits: I > contract or 5.5 A; I < -0.2 A; V<sub>BUS</sub> > 53 V), plus V/I/P/energy/temperature streaming to the PC.
+5. **Telemetry:** INA237 configuration (ALERT limits: I > contract or 5.5 A; I < -0.2 A; V<sub>BUS</sub> > **56 V**, which is above the chopper's worst-case peak of about 55 V, so a working chopper never trips it and the alert means the clamp has failed), plus V/I/P/energy/temperature streaming to the PC.
 6. **Mux control:** bypass with timeout, button exit and HOST-detach exit.
 7. **DISCO_BUS:** be the head of the chain on BOARD SBU1/SBU2 (protocol to be defined by the owner).
 8. **UART:** console mirror and/or a command channel when no PC is connected (see Q1).
 9. **Host CC monitoring:** the laptop's current advertisement, to limit `board5v`.
+10. **Regen clamp supervision.** The clamp itself needs no firmware. Firmware only:
+    - measures BRK_ACTIVE duty and count (PIO), and integrates brake energy ≈ Σ V<sub>BUS</sub>² / R · t<sub>on</sub>;
+    - streams it to the PC, and warns before the hardware duty limiter would trip;
+    - runs the BRK_TEST self-test (≤ 2 ms hardware-limited pulse) at the first `output on`, and measures R = V/ΔI with the INA237;
+    - checks drain sense for a shorted Q4 or a missing resistor or open F1;
+    - turns the output off and hard-resets PD when BRK_ACTIVE coincides with forward supply current (source above 53 V);
+    - reports BRK_FAULT and clears it with an AC-coupled BRK_RST edge only on PC command.
+
+    It has no way to disarm the chopper.
 
 ---
 
@@ -483,9 +683,11 @@ Hardware enforces the "never" items. The MCU enforces policy. The PC commands tr
 - 2512 shunt;
 - INA237 3 × 5;
 - LMR38020 5 × 6 plus a 4 × 4 inductor;
-- 2 muxes, TPS2553, 3 Schottkys, TVS, crystal, 2 JST-SH, 2 buttons.
+- 2 muxes, TPS2553, 3 Schottkys, TVS, crystal, 2 JST-SH, 2 buttons;
+- **regen clamp:** Q4, D6, F1 (2410), TPS7A4001, UCC27517, 2 × TLV1805, TLV431B, 2N7002, about 20 passives (about 12 × 10 mm), plus the **XT30PW-F** on a board edge (about 10 × 16 mm *(unverified)*) and an optional damped bulk capacitor;
+- if the GPIO count forces RP2354B: 10 × 10 instead of 7 × 7.
 
-**Estimate: about 45 × 32 mm, 4 layers, 1.6 mm, 1 oz outer.**
+**Estimate: about 55 × 34 mm, 4 layers, 1.6 mm, 1 oz outer** (was 45 × 32 mm before the regen clamp). The XT30 goes on the edge opposite or beside BOARD, so the brake current loop (VBUS_BOARD → F1 → J6 → resistor → J6 → Q4 → GND) stays short and on the L1/L3 pours.
 - L1: signals and 5 A pours.
 - L2: solid GND.
 - L3: 48 V / VBUS_BOARD pours and 3V3.
@@ -498,7 +700,8 @@ The 2-layer v1 (28 × 24 mm) cannot hold this. A 2-layer v2 might fit at about 5
 **Heat at 5 A** (about 1.2 W total, spread out):
 - shunt 0.13 W;
 - Q1 + Q3 0.6-1.0 W;
-- connectors.
+- connectors;
+- during braking, Q4 up to about 0.7 W and F1 about 0.4 W (intermittent, duty-limited). The resistor's own heat is off-board.
 
 ---
 
@@ -507,13 +710,26 @@ The 2-layer v1 (28 × 24 mm) cannot hold this. A 2-layer v2 might fit at about 5
 1. **TPS26750 JLC stock is 148.** Consign from DigiKey (6,184), or switch to the HUSB238A, which carries the undocumented-register risk and an unspecified 48 V VBUS clamp.
 2. **TPS26750 config workflow.** It needs TI's Application Customization Tool and Host Interface TRM (patch-bundle load over I2Ct). Firmware effort is moderate and documented, but not yet read in detail.
 3. **EPR ecosystem.** The supply must offer a 48 V EPR PDO, and the cable must be a 240 W EPR e-marked cable. Otherwise the contract stays at SPR (≤ 20 V) or 28/36 V EPR, and the UVLO (about 40 V) keeps the output off by design.
-4. **Regen.** The ideal diode now stops regen from reaching the supply, so the **motor board's DC link absorbs all regen**. Its 60 V FETs and about 40 µF ceramic bulk need firmware regen limiting or a brake/clamp. Its TVS5200 is **DNP in the JLC variant**: fit it.
-5. **Clamp vs ratings.** The SMAJ51A (82 V) exceeds the TPD4S480 (63 V) and the motor FETs (60 V). The TVS5200 fixes this but is not at JLC.
-6. **Pre-charge resistor and FET pulse ratings, and the pre-charge-into-short timeout.** To be sized in phase 2.
-7. **Pico-PIO-USB on RP2350:** timing at the chosen clk_sys, a dedicated core, maturity of TinyUSB dual-role. Bring it up early on a Pico 2 + motor board.
-8. **5 V brown-out margin.** The motor board sees about 4.4-4.6 V from a laptop (same as v1, unverified).
-9. **Ground loop.** Laptop GND and supply GND are tied (as in v1). Use a floating-output EPR supply; most USB-C bricks are floating *(unverified for the chosen unit)*.
-10. **Board size** grows from 28 × 24 mm 2L to about 45 × 32 mm 4L.
+4. **Regen.** The ideal diode stops regen from reaching the supply, so it must be dumped in the splice's brake chopper (§4.11). The motor board's TVS5200 is fitted since D73 (c6c9ed5) and is the last-ditch transient clamp.
+   - **Remaining risks:**
+     - margin: about 55 V worst-case peak vs 58.5 V FET breakdown;
+     - LC ringing between the splice-side chopper and the motor-side capacitors over the cable;
+     - running with no resistor plugged in (drain sense plus the `output on` check catch it);
+     - a resistor sized too small for the owner's regen energy (the duty limiter latches off and cuts the output).
+   - Motor firmware should still limit regen current where it can.
+5. **Clamp vs ratings.** The SMAJ51A (82 V) exceeds the TPD4S480 (63 V) and the motor FETs (60 V). The TVS5200 fixes this; it is not in JLC's own stock but comes through JLC Global Sourcing (as on the motor board).
+6. **Brake chopper details to close in phase 2:**
+   - sense-filter vs overshoot trade-off;
+   - fuse I²t vs the duty limiter;
+   - drain-sense thresholds;
+   - XT30PW-F footprint, dimensions and pin polarity against the Amass drawing;
+   - a damped bulk-capacitor option for the cable LC.
+7. **XT30 is a common battery connector.** A battery mis-plugged into the brake port back-feeds VBUS_BOARD through Q4's body diode, and F1 opens when Q4 fires.
+8. **Pre-charge resistor and FET pulse ratings, and the pre-charge-into-short timeout.** To be sized in phase 2.
+9. **Pico-PIO-USB on RP2350:** timing at the chosen clk_sys, a dedicated core, maturity of TinyUSB dual-role. Bring it up early on a Pico 2 + motor board.
+10. **5 V brown-out margin.** The motor board sees about 4.4-4.6 V from a laptop (same as v1, unverified).
+11. **Ground loop.** Laptop GND and supply GND are tied (as in v1). Use a floating-output EPR supply; most USB-C bricks are floating *(unverified for the chosen unit)*.
+12. **Board size** grows from 28 × 24 mm 2L to about 55 × 34 mm 4L (regen clamp and XT30 included). The GPIO budget is now exhausted on RP2354A, so RP2354B (10 × 10 mm) is likely.
 
 ---
 
@@ -522,14 +738,19 @@ The 2-layer v1 (28 × 24 mm) cannot hold this. A 2-layer v2 might fit at about 5
 1. **Standalone operation.** Should the 48 V output ever be enabled without a PC, for example via a stored "auto-on" setting or a UART command? And if the PC disconnects while the output is on, should the output turn **off** (safe default proposed) or stay on?
 2. **Allowed contracts.** Output only on a 48 V EPR contract (UVLO about 40 V, proposed), or also 28/36 V EPR or 20 V SPR (lower UVLO, and the motor board must accept them)?
 3. **PD controller.** TPS26750 + TPD4S480 (recommended: documented and certified, but consign from DigiKey) or HUSB238A (cheap and at JLC, but an undocumented register map and its 48 V clamp circuit is unspecified)?
-4. **Surge clamp.** TVS5200 (≤ 60 V clamp, DigiKey only, consign) or SMAJ51A (JLC, 82 V clamp)?
+4. **Surge clamp.** TVS5200 (≤ 60 V clamp, through JLC Global Sourcing like the motor board) or SMAJ51A (JLC stock, 82 V clamp)? Recommended: TVS5200, which also keeps the clamp ordering below 60 V with the brake chopper.
 5. **Bypass exit.** Is a MODE button + HOST unplug + optional timeout enough?
 6. **UART header.** JST-SH 4-pin (3V3/TX/RX/GND, 3.3 V logic) or 2.54 mm 1×4? Is SWD as a Raspberry Pi 3-pin JST-SH OK (consigned), or should it be bare pads?
 7. **DISCO_BUS.** What are the electrical spec (levels, speed, open-drain?) and the splice's role (chain head? pass-through to POWER IN SBU)? This proposal routes BOARD SBU1/SBU2 through a TPD4S480 to MCU GPIOs.
-8. **Mechanics.** About 45 × 32 mm, 4-layer acceptable? Mounting holes or enclosure?
+8. **Mechanics.** About 55 × 34 mm, 4-layer acceptable (regen clamp and XT30 included)? Mounting holes or enclosure? Which edge should the XT30 go on?
 9. **Always-on 48 V bricks.** Will any non-PD 48 V supply ever be plugged in? If yes, add HOST-side OVP (LM74502 + FETs) so a mis-plug into HOST is non-destructive.
 10. **Motor-board identity gate.** Gate 48 V on the motor board's USB VID/PID (or a handshake over USB or DISCO_BUS)? Which VID/PID or product string should the splice expect?
 11. **Laptop power budget.** Is drawing up to about 1 A from the laptop acceptable (MCU plus motor board), or should the splice cap it at 500 mA unless the laptop advertises 1.5 A / 3 A?
+12. **XT30 orientation.** Right-angle XT30PW-F (proposed: cable exits the edge, low profile) or vertical XT30UPB-F (less edge, taller)? Board-side female is proposed, per the "energised side is female" convention.
+13. **Brake resistor and duty limit.** Which resistor will you fit? 10 Ω is proposed (8.2 Ω for more margin; not below 6.8 Ω). What power and energy rating? The worst case to plan for: a full 240 W deceleration lasting how many seconds, and how often? That sets the duty-limiter trip point, proposed at 50 % average duty with τ ≈ 2 s (about 1.8 s of a full 240 W brake).
+14. **Brake-port mis-plug.** Is the battery-in-XT30 hazard acceptable with silkscreen plus F1? Or should the port carry a different keyed connector or an added series blocking element (costs about 0.5 V and heat at 5 A)?
+15. **Running with no brake resistor.** Should `output on` be refused when drain sense shows no resistor (proposed), or allowed with a PC override for bench use with a light, non-regenerating load?
+16. **Thresholds.** Brake ON 53.0 V / OFF 51.5 V proposed (above the 50.4 V contract maximum, below the TVS5200's 54 V). OK, or do you want them closer to the 53-54 / 52 V suggested in review?
 
 ---
 
@@ -553,4 +774,9 @@ The 2-layer v1 (28 × 24 mm) cannot hold this. A 2-layer v2 might fit at about 5
 - Diodes AP33772S (28 V EPR max): https://www.diodes.com/part/view/AP33772S
 - Pico-PIO-USB: https://github.com/sekigon-gonnoc/Pico-PIO-USB
 - TinyUSB RP2350 host discussion: https://github.com/hathach/tinyusb/discussions/3329
+- TI TLV1805: https://www.ti.com/lit/ds/symlink/tlv1805.pdf
+- TI UCC27517: https://www.ti.com/lit/ds/symlink/ucc27517.pdf
+- TI TPS7A4001: https://www.ti.com/lit/ds/symlink/tps7a4001.pdf
+- TI TLV431: https://www.ti.com/lit/ds/symlink/tlv431.pdf
+- Amass XT30PW-F (15 A continuous / 30 A peak, 500 V DC, distributor page): https://www.tme.eu/en/details/xt30pw-f/dc-power-connectors/amass/, https://www.electrokit.com/en/xt30-power-connector-angled-2-pin-1530a-pcb-female
 - RP2350 A4 / E9 fix: https://www.cnx-software.com/2025/07/29/raspberry-pi-rp2350-a4-stepping-fixes-e9-gpio-erratum-9-glitching-bugs-introduces-2mb-flash-variants/
