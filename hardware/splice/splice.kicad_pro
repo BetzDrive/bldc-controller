@@ -76,9 +76,9 @@
           "width": 0.0
         },
         {
-          "gap": 0.2,
-          "via_gap": 0.2,
-          "width": 0.3
+          "gap": 0.15,
+          "via_gap": 0.15,
+          "width": 0.25
         }
       ],
       "drc_exclusions": [],
@@ -164,10 +164,10 @@
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.12,
-        "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.2,
+        "min_through_hole_diameter": 0.25,
+        "min_track_width": 0.15,
         "min_via_annular_width": 0.1,
-        "min_via_diameter": 0.5,
+        "min_via_diameter": 0.45,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
       },
@@ -217,11 +217,12 @@
       ],
       "track_widths": [
         0.0,
+        0.15,
         0.2,
+        0.25,
         0.3,
         0.5,
-        1.0,
-        1.5
+        1.0
       ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
@@ -253,6 +254,10 @@
         {
           "diameter": 0.0,
           "drill": 0.0
+        },
+        {
+          "diameter": 0.45,
+          "drill": 0.25
         },
         {
           "diameter": 0.5,
@@ -530,9 +535,9 @@
       {
         "bus_width": 12,
         "clearance": 0.15,
-        "diff_pair_gap": 0.2,
-        "diff_pair_via_gap": 0.2,
-        "diff_pair_width": 0.3,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.15,
+        "diff_pair_width": 0.25,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.15,
@@ -548,26 +553,9 @@
       },
       {
         "clearance": 0.2,
-        "diff_pair_gap": 0.2,
-        "diff_pair_via_gap": 0.2,
-        "diff_pair_width": 0.3,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.15,
-        "name": "POWER",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
-        "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3
-      },
-      {
-        "clearance": 0.2,
-        "diff_pair_gap": 0.2,
-        "diff_pair_via_gap": 0.2,
-        "diff_pair_width": 0.3,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.15,
+        "diff_pair_width": 0.25,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.15,
@@ -575,9 +563,26 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
+        "track_width": 0.25,
         "tuning_profile": "",
         "via_diameter": 0.5,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.2,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.15,
+        "diff_pair_width": 0.25,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.15,
+        "name": "HV",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
         "via_drill": 0.3
       }
     ],
@@ -589,23 +594,179 @@
     "netclass_patterns": [
       {
         "netclass": "USB",
-        "pattern": "/USB_D*"
+        "pattern": "HOST_DP"
       },
       {
-        "netclass": "POWER",
-        "pattern": "/VIN_48V"
+        "netclass": "USB",
+        "pattern": "HOST_DN"
       },
       {
-        "netclass": "POWER",
-        "pattern": "/VBUS_BOARD"
+        "netclass": "USB",
+        "pattern": "BOARD_DP"
       },
       {
-        "netclass": "POWER",
-        "pattern": "/VBUS_HOST"
+        "netclass": "USB",
+        "pattern": "BOARD_DN"
       },
       {
-        "netclass": "POWER",
-        "pattern": "GND"
+        "netclass": "USB",
+        "pattern": "BYP_DP"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "BYP_DN"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "MCU_DP_M"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "MCU_DN_M"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DP"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "USB_DN"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "PIO_DP_M"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "PIO_DN_M"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "PIO_DP"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "PIO_DN"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "VBUS_PWR"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_SNS"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_X"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_PRE"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "VBUS_BOARD"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "BRK_P"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "BRK_N"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_VS"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_CSP"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_ISCP"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "INA_INP"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "INA_INN"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "VIN_BUCK"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "BUCK_SW"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "BUCK_BOOT"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "PD_VBUS_F"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "PD_VBUS_LV"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "TPD1_VBIAS"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "TPD2_VBIAS"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "BRK_DIV_M"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_G1"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_G2"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_G3"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_BST"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_LMVS"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_GPRE"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "HS_PU"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "BRK_DRN"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "VBUS_HOST"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "V5_SW"
       }
     ]
   },
@@ -843,16 +1004,45 @@
       {
         "filename": "splice.kicad_sch",
         "name": "splice",
-        "uuid": "5519778e-32ad-51e1-b755-39d83a0867b3"
+        "uuid": "67b1d3c7-1b14-5670-9b86-654f55f1c981"
       }
     ],
     "used_designators": "",
-    "variants": []
+    "variants": [
+      {
+        "name": "JLC",
+        "description": "JLC assembly"
+      }
+    ]
   },
   "sheets": [
     [
-      "5519778e-32ad-51e1-b755-39d83a0867b3",
+      "67b1d3c7-1b14-5670-9b86-654f55f1c981",
       "Root"
+    ],
+    [
+      "d9a647c1-2f41-57c8-b5b9-462f85c5ba30",
+      "ports"
+    ],
+    [
+      "e6d5647f-c34e-57df-bc7e-6ddcfdf536e6",
+      "pd"
+    ],
+    [
+      "bcb183ec-d033-57c7-8dc4-47cb8e4992eb",
+      "power"
+    ],
+    [
+      "2858dc3f-e476-5d53-a3b1-96f5c1c8acfc",
+      "supply"
+    ],
+    [
+      "769eb669-dfb5-5fdf-a063-164c18ff7c70",
+      "mcu"
+    ],
+    [
+      "83217b30-9219-567c-8fd0-99311853ca99",
+      "brake"
     ]
   ],
   "text_variables": {},
