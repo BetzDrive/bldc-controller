@@ -5215,8 +5215,8 @@
 		(layer "Edge.Cuts")
 		(uuid "df856139-c5f8-4c62-9944-ef4e0aff3521")
 	)
-	(gr_text "BOARD"
-		(at 117.6 119 0)
+	(gr_text "TO BOARD"
+		(at 107.1 115.08 0)
 		(layer "F.SilkS")
 		(uuid "8cd904df-9e3c-4231-940f-2c862039b5d3")
 		(effects
@@ -5227,7 +5227,7 @@
 		)
 	)
 	(gr_text "48V IN"
-		(at 121.3 109 0)
+		(at 121.0 108.92 0)
 		(layer "F.SilkS")
 		(uuid "420e1491-9c9b-49f6-ad15-b7b84f95b142")
 		(effects
@@ -5237,7 +5237,7 @@
 			)
 		)
 	)
-	(gr_text "48V"
+	(gr_text "PWR"
 		(at 125.4 115.4 0)
 		(layer "F.SilkS")
 		(uuid "a2204692-587d-4639-bcfa-ecf82014ec8c")
@@ -5248,8 +5248,8 @@
 			)
 		)
 	)
-	(gr_text "HOST"
-		(at 101.2 111.3 90)
+	(gr_text "HOST USB"
+		(at 105.85 108.92 0)
 		(layer "F.SilkS")
 		(uuid "b0efafda-0416-4dac-8365-2b04531d3ad8")
 		(effects
