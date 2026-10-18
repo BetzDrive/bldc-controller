@@ -210,15 +210,15 @@
 		(uuid "699ede3f-3647-4372-aab9-e44041c975fb")
 	)
 	(embedded_fonts no)
-	(model "${KICAD7_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0805_2012Metric.step"
+	(model "${KIPRJMOD}/../libs/compact.3dshapes/L_Abracon_AOTA-B201610.step"
 		(offset
-			(xyz 0 0.675 0.5)
+			(xyz 0 0 0)
 		)
 		(scale
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz -90 -0 -0)
+			(xyz 0 0 0)
 		)
 	)
 )
