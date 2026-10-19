@@ -2412,7 +2412,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://gct.co/files/drawings/usb4110.pdf"
 			(at 22.86 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4971,7 +4971,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf"
 			(at 195.58 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5302,7 +5302,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ts3usb221.pdf"
 			(at 238.76 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6735,7 +6735,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ts3usb221.pdf"
 			(at 327.66 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9002,7 +9002,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://gct.co/files/drawings/usb4110.pdf"
 			(at 104.14 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10070,7 +10070,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd2e2u06.pdf"
 			(at 167.64 91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10401,7 +10401,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd4s480.pdf"
 			(at 220.98 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13330,7 +13330,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
 			(at 45.72 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)

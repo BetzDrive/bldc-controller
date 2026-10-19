@@ -2643,7 +2643,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://gct.co/files/drawings/usb4110.pdf"
 			(at 22.86 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3531,7 +3531,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tvs5200.pdf"
 			(at 83.82 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4825,7 +4825,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd4s480.pdf"
 			(at 154.94 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6582,7 +6582,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps26750.pdf"
 			(at 269.24 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)

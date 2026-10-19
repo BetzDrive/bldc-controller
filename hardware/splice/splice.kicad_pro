@@ -552,7 +552,7 @@
         "wire_width": 6
       },
       {
-        "clearance": 0.2,
+        "clearance": 0.15,
         "diff_pair_gap": 0.15,
         "diff_pair_via_gap": 0.15,
         "diff_pair_width": 0.25,
@@ -767,6 +767,14 @@
       {
         "netclass": "HV",
         "pattern": "V5_SW"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "SNS_P"
+      },
+      {
+        "netclass": "HV",
+        "pattern": "SNS_N"
       }
     ]
   },

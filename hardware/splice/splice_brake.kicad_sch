@@ -2847,7 +2847,7 @@
 						)
 					)
 				)
-				(pin no_connect line
+				(pin passive line
 					(at -7.62 0 0)
 					(length 2.54)
 					(name "NC"
@@ -2865,7 +2865,7 @@
 						)
 					)
 				)
-				(pin no_connect line
+				(pin passive line
 					(at -7.62 -2.54 0)
 					(length 2.54)
 					(name "NC"
@@ -2883,7 +2883,7 @@
 						)
 					)
 				)
-				(pin no_connect line
+				(pin passive line
 					(at -7.62 -5.08 0)
 					(length 2.54)
 					(name "NC"
@@ -3879,7 +3879,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/csd19537q3.pdf"
 			(at 149.86 50.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4858,7 +4858,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a4001.pdf"
 			(at 205.74 40.64 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5050,17 +5050,161 @@
 			)
 		)
 	)
-	(no_connect
-		(at 198.12 40.64)
-		(uuid "d54cc264-803c-51ae-b431-f7b8a29c2611")
+	(wire
+		(pts
+			(xy 198.12 40.64)
+			(xy 195.58 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8acf056a-6f4e-58df-bc7d-d796b4516f00")
 	)
-	(no_connect
-		(at 198.12 43.18)
-		(uuid "859f326a-a437-5aca-bb9e-92b7db0c98d6")
+	(symbol
+		(lib_id "power:GND")
+		(at 195.58 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cea49867-994d-5710-aed2-0e14bf11b492")
+		(property "Reference" "#PWR206"
+			(at 195.58 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 195.58 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 195.58 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 195.58 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 195.58 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ffcc0c63-4807-5be0-94a2-ad0594532340")
+		)
+		(instances
+			(project "splice"
+				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
+					(reference "#PWR206")
+					(unit 1)
+				)
+			)
+		)
 	)
-	(no_connect
-		(at 198.12 45.72)
-		(uuid "a53691cf-d984-5e0a-a6c4-2e0517219c3d")
+	(wire
+		(pts
+			(xy 198.12 43.18)
+			(xy 195.58 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81f92eae-c0d3-5437-afe8-424ea16ad965")
+	)
+	(global_label "VBUS_BOARD"
+		(shape passive)
+		(at 195.58 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f8ba24be-2039-585b-91db-4384297570df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 195.58 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 198.12 45.72)
+			(xy 195.58 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d15541c-bf8c-52c0-af76-62da2f3c7ce0")
+	)
+	(global_label "VBUS_BOARD"
+		(shape passive)
+		(at 195.58 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "82c62d19-cc2b-51b8-baf0-ff2c483bed8f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 195.58 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 	)
 	(wire
 		(pts
@@ -5151,8 +5295,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cea49867-994d-5710-aed2-0e14bf11b492")
-		(property "Reference" "#PWR206"
+		(uuid "7f1e5564-527d-5f50-9cfd-529a402d9a96")
+		(property "Reference" "#PWR207"
 			(at 204.47 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5207,12 +5351,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ffcc0c63-4807-5be0-94a2-ad0594532340")
+			(uuid "7018c297-9c5f-5015-8dbc-2a9efd5f865f")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR206")
+					(reference "#PWR207")
 					(unit 1)
 				)
 			)
@@ -5239,8 +5383,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7f1e5564-527d-5f50-9cfd-529a402d9a96")
-		(property "Reference" "#PWR207"
+		(uuid "1db9fb59-dece-5e77-aa57-3cd4db752e99")
+		(property "Reference" "#PWR208"
 			(at 207.01 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5295,12 +5439,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7018c297-9c5f-5015-8dbc-2a9efd5f865f")
+			(uuid "85e56ef3-3e84-5466-8e75-58f30e9379d6")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR207")
+					(reference "#PWR208")
 					(unit 1)
 				)
 			)
@@ -5519,8 +5663,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1db9fb59-dece-5e77-aa57-3cd4db752e99")
-		(property "Reference" "#PWR208"
+		(uuid "6a086bc6-0da8-5a81-beae-3ec31142b4b0")
+		(property "Reference" "#PWR209"
 			(at 241.3 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5575,12 +5719,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "85e56ef3-3e84-5466-8e75-58f30e9379d6")
+			(uuid "a3223db9-ac36-5037-b69c-db4d77b6aa1e")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR208")
+					(reference "#PWR209")
 					(unit 1)
 				)
 			)
@@ -5788,8 +5932,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6a086bc6-0da8-5a81-beae-3ec31142b4b0")
-		(property "Reference" "#PWR209"
+		(uuid "e0389d2b-cd96-5c03-99d3-8c8f536c029a")
+		(property "Reference" "#PWR210"
 			(at 251.46 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5844,12 +5988,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a3223db9-ac36-5037-b69c-db4d77b6aa1e")
+			(uuid "ec878b3f-0b53-58fb-bd68-668f54a91f8d")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR209")
+					(reference "#PWR210")
 					(unit 1)
 				)
 			)
@@ -6268,8 +6412,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e0389d2b-cd96-5c03-99d3-8c8f536c029a")
-		(property "Reference" "#PWR210"
+		(uuid "7a9e111a-0e49-5ad8-9472-964d3476347b")
+		(property "Reference" "#PWR211"
 			(at 271.78 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6324,12 +6468,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ec878b3f-0b53-58fb-bd68-668f54a91f8d")
+			(uuid "43bd54df-d15f-5951-bd5b-a0df3e3ebf8b")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR210")
+					(reference "#PWR211")
 					(unit 1)
 				)
 			)
@@ -6390,7 +6534,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv1805.pdf"
 			(at 309.88 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6594,8 +6738,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7a9e111a-0e49-5ad8-9472-964d3476347b")
-		(property "Reference" "#PWR211"
+		(uuid "2f2f4b6d-3e23-589d-900c-d4269627a948")
+		(property "Reference" "#PWR212"
 			(at 299.72 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6650,12 +6794,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "43bd54df-d15f-5951-bd5b-a0df3e3ebf8b")
+			(uuid "0f8e4345-d65c-5efe-8ea5-791dd08e5e8e")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR211")
+					(reference "#PWR212")
 					(unit 1)
 				)
 			)
@@ -6750,8 +6894,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2f2f4b6d-3e23-589d-900c-d4269627a948")
-		(property "Reference" "#PWR212"
+		(uuid "dd08e5ec-5015-5573-8ce2-cc27d23c6409")
+		(property "Reference" "#PWR213"
 			(at 309.88 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6806,12 +6950,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0f8e4345-d65c-5efe-8ea5-791dd08e5e8e")
+			(uuid "bf4e801b-9618-5863-bace-f65c0675fb96")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR212")
+					(reference "#PWR213")
 					(unit 1)
 				)
 			)
@@ -7030,8 +7174,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dd08e5ec-5015-5573-8ce2-cc27d23c6409")
-		(property "Reference" "#PWR213"
+		(uuid "4a5ce90d-9948-5260-8612-0fd8e1ffd91f")
+		(property "Reference" "#PWR214"
 			(at 340.36 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7086,12 +7230,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bf4e801b-9618-5863-bace-f65c0675fb96")
+			(uuid "cc11409d-ae91-5367-a2d7-58400d5fda90")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR213")
+					(reference "#PWR214")
 					(unit 1)
 				)
 			)
@@ -7723,8 +7867,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4a5ce90d-9948-5260-8612-0fd8e1ffd91f")
-		(property "Reference" "#PWR214"
+		(uuid "99a9d801-63fa-52c6-841a-9d75f3928c8e")
+		(property "Reference" "#PWR215"
 			(at 370.84 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7779,12 +7923,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "cc11409d-ae91-5367-a2d7-58400d5fda90")
+			(uuid "f3052e3c-b95d-5b5d-b270-db4981be4144")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR214")
+					(reference "#PWR215")
 					(unit 1)
 				)
 			)
@@ -7812,7 +7956,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220pF"
+		(property "Value" "150pF"
 			(at 381.635 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7845,7 +7989,7 @@
 				)
 			)
 		)
-		(property "Description" "Capacitor 220pF 50V C0G 0402"
+		(property "Description" "Capacitor 150pF 50V NP0 0402"
 			(at 381 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7856,7 +8000,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H221JA01D"
+		(property "MPN" "CC0402JRNPO9BN151"
 			(at 381 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7867,7 +8011,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "YAGEO"
 			(at 381 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7878,7 +8022,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" "C71693"
+		(property "JLCPCB" "C106998"
 			(at 381 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7889,7 +8033,7 @@
 				)
 			)
 		)
-		(property "Digikey" "490-1293-1-ND"
+		(property "Digikey" "311-1025-1-ND"
 			(at 381 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7900,7 +8044,7 @@
 				)
 			)
 		)
-		(property "Mouser" "81-GRM1555C1H221JA01"
+		(property "Mouser" "603-CC402JRNPO9BN151"
 			(at 381 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7992,8 +8136,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "99a9d801-63fa-52c6-841a-9d75f3928c8e")
-		(property "Reference" "#PWR215"
+		(uuid "77a8b635-3758-5b96-b360-aed0d76011ca")
+		(property "Reference" "#PWR216"
 			(at 381 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8048,18 +8192,18 @@
 			)
 		)
 		(pin "1"
-			(uuid "f3052e3c-b95d-5b5d-b270-db4981be4144")
+			(uuid "bf38bcee-d747-591b-83f7-13e61867936d")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR215")
+					(reference "#PWR216")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(text "tau ~5 us"
+	(text "tau 3.4 us"
 		(exclude_from_sim no)
 		(at 379 69.69 0)
 		(effects
@@ -8068,7 +8212,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "27de9d4b-7778-563c-9bcf-4d256d97f507")
+		(uuid "58621ab6-abc1-586a-90a8-4b2d1d355a75")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -8336,7 +8480,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm4040-n.pdf"
 			(at 43.18 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8497,8 +8641,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "77a8b635-3758-5b96-b360-aed0d76011ca")
-		(property "Reference" "#PWR216"
+		(uuid "a9b4d0f7-fd26-507c-b458-fb20cfb1a1a6")
+		(property "Reference" "#PWR217"
 			(at 36.83 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8553,12 +8697,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bf38bcee-d747-591b-83f7-13e61867936d")
+			(uuid "04b6d013-044e-5efe-b2e1-2054046ddeab")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR216")
+					(reference "#PWR217")
 					(unit 1)
 				)
 			)
@@ -8836,7 +8980,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "http://www.diodes.com/_files/datasheets/ds11005.pdf"
 			(at 104.14 88.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9255,8 +9399,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a9b4d0f7-fd26-507c-b458-fb20cfb1a1a6")
-		(property "Reference" "#PWR217"
+		(uuid "7dda79b2-bc04-58ab-9e91-a100fa399b6f")
+		(property "Reference" "#PWR218"
 			(at 137.16 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9311,12 +9455,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "04b6d013-044e-5efe-b2e1-2054046ddeab")
+			(uuid "b940ac9d-ff66-50e4-a3f5-1dcea8a6d136")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR217")
+					(reference "#PWR218")
 					(unit 1)
 				)
 			)
@@ -9748,8 +9892,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7dda79b2-bc04-58ab-9e91-a100fa399b6f")
-		(property "Reference" "#PWR218"
+		(uuid "ec8d7273-976b-52ca-8f38-ac44d90d8a05")
+		(property "Reference" "#PWR219"
 			(at 182.88 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9804,12 +9948,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b940ac9d-ff66-50e4-a3f5-1dcea8a6d136")
+			(uuid "49124386-f824-5b2d-a0c3-c3344fab82cd")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR218")
+					(reference "#PWR219")
 					(unit 1)
 				)
 			)
@@ -9859,7 +10003,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ucc27517.pdf"
 			(at 213.36 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10128,8 +10272,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ec8d7273-976b-52ca-8f38-ac44d90d8a05")
-		(property "Reference" "#PWR219"
+		(uuid "da793578-824c-5759-a253-de3a8213141b")
+		(property "Reference" "#PWR220"
 			(at 213.36 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10184,12 +10328,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "49124386-f824-5b2d-a0c3-c3344fab82cd")
+			(uuid "a12ccb74-3bf3-56f9-880d-1d18cc90fe21")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR219")
+					(reference "#PWR220")
 					(unit 1)
 				)
 			)
@@ -10397,8 +10541,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "da793578-824c-5759-a253-de3a8213141b")
-		(property "Reference" "#PWR220"
+		(uuid "5b2988ba-1eff-585a-88b4-b33b7d63ac0c")
+		(property "Reference" "#PWR221"
 			(at 246.38 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10453,12 +10597,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a12ccb74-3bf3-56f9-880d-1d18cc90fe21")
+			(uuid "f1c8b4f5-3fce-573e-94ba-659553c9a839")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR220")
+					(reference "#PWR221")
 					(unit 1)
 				)
 			)
@@ -10666,8 +10810,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5b2988ba-1eff-585a-88b4-b33b7d63ac0c")
-		(property "Reference" "#PWR221"
+		(uuid "beb77935-fbc3-5a59-b708-9491ae0088f6")
+		(property "Reference" "#PWR222"
 			(at 256.54 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10722,12 +10866,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1c8b4f5-3fce-573e-94ba-659553c9a839")
+			(uuid "9057c9e3-eab5-58ed-b35f-166f6740b455")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR221")
+					(reference "#PWR222")
 					(unit 1)
 				)
 			)
@@ -10777,7 +10921,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv1805.pdf"
 			(at 289.56 111.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11083,8 +11227,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "beb77935-fbc3-5a59-b708-9491ae0088f6")
-		(property "Reference" "#PWR222"
+		(uuid "1479c27d-c44f-5ba1-9a17-4c1c0f593dcb")
+		(property "Reference" "#PWR223"
 			(at 289.56 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11139,12 +11283,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9057c9e3-eab5-58ed-b35f-166f6740b455")
+			(uuid "912f01fe-a98b-57ee-9e14-fb9b3bedf748")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR222")
+					(reference "#PWR223")
 					(unit 1)
 				)
 			)
@@ -11363,8 +11507,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1479c27d-c44f-5ba1-9a17-4c1c0f593dcb")
-		(property "Reference" "#PWR223"
+		(uuid "a15ea6fa-161e-56eb-9f8e-cce37f04e342")
+		(property "Reference" "#PWR224"
 			(at 320.04 121.92 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11419,12 +11563,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "912f01fe-a98b-57ee-9e14-fb9b3bedf748")
+			(uuid "381cc39d-b3fc-5827-9f98-2bd8a4cccdc3")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR223")
+					(reference "#PWR224")
 					(unit 1)
 				)
 			)
@@ -11845,8 +11989,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a15ea6fa-161e-56eb-9f8e-cce37f04e342")
-		(property "Reference" "#PWR224"
+		(uuid "1033bd88-0e62-5f60-9c49-fffcbc529e3a")
+		(property "Reference" "#PWR225"
 			(at 340.36 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11901,12 +12045,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "381cc39d-b3fc-5827-9f98-2bd8a4cccdc3")
+			(uuid "429fb984-680d-5ec7-948b-5c454f69be2f")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR224")
+					(reference "#PWR225")
 					(unit 1)
 				)
 			)
@@ -12995,8 +13139,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1033bd88-0e62-5f60-9c49-fffcbc529e3a")
-		(property "Reference" "#PWR225"
+		(uuid "060b2143-5b3b-595f-b83c-7868e4e67b88")
+		(property "Reference" "#PWR226"
 			(at 91.44 175.26 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13051,12 +13195,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "429fb984-680d-5ec7-948b-5c454f69be2f")
+			(uuid "c8ecd0c7-66c0-560d-89c4-cca07c9eac9d")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR225")
+					(reference "#PWR226")
 					(unit 1)
 				)
 			)
@@ -13690,8 +13834,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "060b2143-5b3b-595f-b83c-7868e4e67b88")
-		(property "Reference" "#PWR226"
+		(uuid "9de3447d-d05e-5931-b25f-0e71324c4b7c")
+		(property "Reference" "#PWR227"
 			(at 121.92 177.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13746,12 +13890,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c8ecd0c7-66c0-560d-89c4-cca07c9eac9d")
+			(uuid "35406d71-cc2d-56b2-8faa-e30ee8848f29")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR226")
+					(reference "#PWR227")
 					(unit 1)
 				)
 			)
@@ -14170,8 +14314,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9de3447d-d05e-5931-b25f-0e71324c4b7c")
-		(property "Reference" "#PWR227"
+		(uuid "b719ca1a-8ef0-5196-9b22-9176ae8802e8")
+		(property "Reference" "#PWR228"
 			(at 139.7 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14226,12 +14370,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "35406d71-cc2d-56b2-8faa-e30ee8848f29")
+			(uuid "5bcc1fb6-6c23-5065-ba9d-3dd908b280ea")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR227")
+					(reference "#PWR228")
 					(unit 1)
 				)
 			)
@@ -14652,8 +14796,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b719ca1a-8ef0-5196-9b22-9176ae8802e8")
-		(property "Reference" "#PWR228"
+		(uuid "8902a14e-8943-57a0-abcf-c76e59b5ddcd")
+		(property "Reference" "#PWR229"
 			(at 160.02 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14708,12 +14852,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5bcc1fb6-6c23-5065-ba9d-3dd908b280ea")
+			(uuid "8ffc7a81-b105-59b8-9f7d-ee7859154ffb")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR228")
+					(reference "#PWR229")
 					(unit 1)
 				)
 			)
@@ -14763,7 +14907,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/NDS7002A-D.PDF"
 			(at 193.04 165.1 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14924,8 +15068,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8902a14e-8943-57a0-abcf-c76e59b5ddcd")
-		(property "Reference" "#PWR229"
+		(uuid "8c79d27e-8092-50f0-a395-346c954eb76b")
+		(property "Reference" "#PWR230"
 			(at 195.58 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14980,12 +15124,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8ffc7a81-b105-59b8-9f7d-ee7859154ffb")
+			(uuid "f1893882-b353-5fe7-b528-e9f3472d87e4")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR229")
+					(reference "#PWR230")
 					(unit 1)
 				)
 			)
@@ -15449,8 +15593,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8c79d27e-8092-50f0-a395-346c954eb76b")
-		(property "Reference" "#PWR230"
+		(uuid "ada31cd8-2b09-5864-9c36-63c147d9a201")
+		(property "Reference" "#PWR231"
 			(at 220.98 180.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15505,12 +15649,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1893882-b353-5fe7-b528-e9f3472d87e4")
+			(uuid "e70bb127-6d5b-58a4-8b28-9118d6333088")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR230")
+					(reference "#PWR231")
 					(unit 1)
 				)
 			)
@@ -15929,8 +16073,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ada31cd8-2b09-5864-9c36-63c147d9a201")
-		(property "Reference" "#PWR231"
+		(uuid "a88745a7-28a0-5f44-b289-dd94161c190e")
+		(property "Reference" "#PWR232"
 			(at 238.76 177.8 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15985,12 +16129,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e70bb127-6d5b-58a4-8b28-9118d6333088")
+			(uuid "9a03a8c3-5c3b-50b9-a70d-6192df9fa3e4")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR231")
+					(reference "#PWR232")
 					(unit 1)
 				)
 			)
@@ -16375,8 +16519,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a88745a7-28a0-5f44-b289-dd94161c190e")
-		(property "Reference" "#PWR232"
+		(uuid "dbed4a4a-e086-5cf2-bd82-b831aa7078e0")
+		(property "Reference" "#PWR233"
 			(at 262.89 153.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16431,12 +16575,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9a03a8c3-5c3b-50b9-a70d-6192df9fa3e4")
+			(uuid "3ebd93ef-7926-5904-8d1d-54770c8b9b46")
 		)
 		(instances
 			(project "splice"
 				(path "/67b1d3c7-1b14-5670-9b86-654f55f1c981/83217b30-9219-567c-8fd0-99311853ca99"
-					(reference "#PWR232")
+					(reference "#PWR233")
 					(unit 1)
 				)
 			)

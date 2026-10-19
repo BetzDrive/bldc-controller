@@ -1,10 +1,18 @@
 (version 1)
 
-# Target fab: JLCPCB standard 2-layer, 1.6 mm, 1 oz.
+# Target fab: JLCPCB standard 4-layer, 1.6 mm (JLC04161H-7628), 1 oz outer.
 
-# Q1 (CSD19537Q3) uses TI's recommended land pattern: 0.15 mm between the gate pad and the next source pad
-# (0.14 mm in the stock VSON footprint after pad rounding). Gate-to-source is at most 12 V (LM5050 gate clamp),
-# so the 48 V POWER netclass clearance (0.2 mm) does not apply between Q1's own pads.
-(rule "Q1 gate-source pads (TI land pattern)"
+# Q1/Q3/Q4 (CSD19537Q3) use TI's land pattern: the gate pad sits 0.14 mm from the next source pad after footprint
+# rounding. Gate-to-source is at most 13 V (TPS48111 charge pump / LM5050 / 12 V gate driver), so neither the 48 V
+# HV clearance (0.2 mm) nor the 0.15 mm default applies between a FET's own pads. Not a vendor exception: JLC's
+# minimum is 0.09 mm.
+(rule "CSD19537Q3 own pads (TI land pattern)"
 	(constraint clearance (min 0.12mm))
-	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('Q1') && B.memberOfFootprint('Q1')"))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('Q1') && B.memberOfFootprint('Q1')) || (A.memberOfFootprint('Q3') && B.memberOfFootprint('Q3')) || (A.memberOfFootprint('Q4') && B.memberOfFootprint('Q4')))"))
+
+# Fine-pitch ICs whose own pins carry 48 V nets next to low-voltage pins: the package land pattern sets the gap
+# (0.15-0.2 mm at 0.4/0.5 mm pitch), which is above IPC-2221 B4 (coated, 31-100 V: 0.13 mm). Pin-to-pin inside
+# one package only; everything else keeps the 0.2 mm HV clearance. Not a vendor exception (JLC minimum 0.09 mm).
+(rule "HV fine-pitch IC own pads"
+	(constraint clearance (min 0.14mm))
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.memberOfFootprint('U9') && B.memberOfFootprint('U9')) || (A.memberOfFootprint('U7') && B.memberOfFootprint('U7')) || (A.memberOfFootprint('U5') && B.memberOfFootprint('U5')) || (A.memberOfFootprint('U3') && B.memberOfFootprint('U3')) || (A.memberOfFootprint('U6') && B.memberOfFootprint('U6')) || (A.memberOfFootprint('U12') && B.memberOfFootprint('U12')) || (A.memberOfFootprint('U10') && B.memberOfFootprint('U10')))"))

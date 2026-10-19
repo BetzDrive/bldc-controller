@@ -3175,7 +3175,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -7.62 0 0)
 				(length 2.54)
 				(name "NC"
@@ -3193,7 +3193,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -7.62 -2.54 0)
 				(length 2.54)
 				(name "NC"
@@ -3211,7 +3211,7 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin passive line
 				(at -7.62 -5.08 0)
 				(length 2.54)
 				(name "NC"

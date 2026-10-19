@@ -3157,7 +3157,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf"
 			(at 55.88 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3168,7 +3168,7 @@
 				)
 			)
 		)
-		(property "Description" "RP2354A MCU, 2 MB flash in package, QFN-60 7x7"
+		(property "Description" "RP2354A MCU, 2 MB flash in package, QFN-60 7x7 (distributor part SC1511(13)-A4)"
 			(at 55.88 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3212,7 +3212,7 @@
 				)
 			)
 		)
-		(property "Digikey" ""
+		(property "Digikey" "2648-SC1511(13)-A4CT-ND"
 			(at 55.88 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3223,7 +3223,7 @@
 				)
 			)
 		)
-		(property "Mouser" ""
+		(property "Mouser" "358-SC151113"
 			(at 55.88 93.98 0)
 			(show_name no)
 			(do_not_autoplace no)
