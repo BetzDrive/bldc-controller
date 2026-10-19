@@ -64,19 +64,6 @@
 		)
 		(layer "F.SilkS")
 	)
-	(fp_poly
-		(pts
-			(xy -0.72 -0.94)
-			(xy -0.86 -1.13)
-			(xy -0.58 -1.13)
-		)
-		(stroke
-			(width 0.12)
-			(type solid)
-		)
-		(fill yes)
-		(layer "F.SilkS")
-	)
 	(fp_line
 		(start -1.2 -0.83)
 		(end -0.75 -0.83)

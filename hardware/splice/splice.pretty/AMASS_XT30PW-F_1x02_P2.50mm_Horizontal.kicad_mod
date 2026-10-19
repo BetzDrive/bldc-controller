@@ -299,28 +299,6 @@
 		(layer "F.Fab")
 		(uuid "2a11b3b7-160e-43cf-b16e-b917319b7259")
 	)
-	(fp_text user "-"
-		(at -3 0 0)
-		(layer "F.SilkS")
-		(uuid "ef49ac44-adbc-43a3-9e44-ca0b9001e8e1")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.15)
-			)
-		)
-	)
-	(fp_text user "+"
-		(at 8 0 0)
-		(layer "F.SilkS")
-		(uuid "9c8150b4-0a6b-452b-896d-b8f5112545cf")
-		(effects
-			(font
-				(size 1.5 1.5)
-				(thickness 0.15)
-			)
-		)
-	)
 	(fp_text user "${REFERENCE}"
 		(at 2.5 -3 0)
 		(layer "F.Fab")
