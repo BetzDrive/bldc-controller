@@ -1,211 +1,201 @@
-# Splice board: USB 2.0 + 48 V power splitter
+# Splice board v2: USB-C PD 48 V splice with brake chopper
 
-## Requirements
+Status (2026-10-18): **schematic complete, layout partially routed.** v1 (2-layer, 28 × 24 mm, plain 48 V input) is in git history (b4218b1 and earlier). The architecture and every decision behind this board are in `ARCHITECTURE_v2.md`; the owner accepted all defaults (§10, "owner: defaults, 2026-10-18").
 
-Owner: *"a splicing board which splits USB 2 and power input. I do, however, want to be able to flash a board with only a USB plugged in"*.
+## Ports
 
-The board has three ports:
+| Port | Ref | Connector | Carries |
+|---|---|---|---|
+| **HOST USB** | J1 | USB4110-GF-A | Laptop USB 2.0 + 5 V (sink, 5.1 k Rd per CC) |
+| **PWR IN - PD ONLY** | J2 | USB4110-GF-A | USB PD 3.1 EPR source, 48 V / 5 A contract only |
+| **TO BOARD** | J3 | USB4110-GF-A | Motor board: VBUS_BOARD, D+/D-, CC (Rp 36 k), SBU (DISCO_BUS) |
+| **BRAKE R** | J6 | Amass XT30PW-F (female, right angle) | Off-board brake resistor, ~10 Ω. Pin 1 "+" = VBUS_BOARD via F1, pin 2 "-" = chopper drain, **not GND** |
+| UART | J4 | JST-SH 4 (SM04B-SRSS-TB) | 1 3V3, 2 TX, 3 RX, 4 GND (100 Ω series) |
+| SWD | TP1-TP5 | 1 mm pads | C = SWCLK, D = SWDIO, R = RUN, G = GND, V = 3V3 |
 
-| Port | Connector | Carries |
-|---|---|---|
-| **HOST** (J1) | USB-C receptacle | Laptop USB 2.0 data plus its 5 V |
-| **POWER IN** (J2) | USB-C receptacle | 48 V supply, VBUS + GND only, up to 5 A (240 W) |
-| **BOARD** (J3) | USB-C receptacle | To the motor board J1 over a C-to-C cable: VBUS, GND, D+/D-, SBU |
+Buttons: SW1 BOOT (QSPI_SS), SW2 MODE (leave bypass / acknowledge). LEDs: D10 green (contract, MCU), D11 yellow (status, MCU), D12 red (bus above ~14 V, hardware).
 
-Hard requirements:
-- 48 V must never reach the laptop.
-- With only HOST connected, the motor board gets about 5 V and USB data, so it can be flashed.
-- POWER IN to BOARD VBUS carries 5 A at 48 V.
+## What is on the board (as built)
 
-**Assumption (owner to confirm):** the 48 V supply arrives on a USB-C cable as plain VBUS/GND. It has no PD and needs no CC handshake. The owner standardised on USB-C cables (see `hardware/compact`).
+- **PD sink:** TPD4S480 #1 (U5) + TPS26750 (U6) strapped to SafeMode, I2C 0x20; the MCU loads the config on PC command. TVS5200 (D7) on VBUS_PWR.
+- **48 V path:** 5 mΩ shunt R26 with Kelvin net ties NT1/NT2 → Q1 (TPS48111 U7 main switch, OCP 6.07 A, SCP ~9 A, latch-off, UVLO 40.3 V/37.9 V) → Q3 (LM5050-1 U8 ideal diode) → VBUS_BOARD. Pre-charge Q2 (DMN10H220L) + R39 100 Ω 2 W anti-surge. EN/UVLO is held low by Q5 until the MCU releases it; INA237 (U9, 0x40) ALERT and the brake duty fault (Q6) pull INP low in hardware.
+- **USB data:** RP2354A (U11) native USB = device to HOST through TS3USB221 U1; Pico-PIO-USB host on GPIO16/17 to BOARD through TS3USB221 U2 (15 k pull-downs); one SEL line (GPIO5, default low = normal) flips both muxes to the bypass pair for flashing the motor board with stock picotool. ESD: TPD2E2U06 on HOST (D2) and BOARD (D3).
+- **BOARD CC/SBU:** TPD4S480 #2 (U3), RPD_G grounded (no Rd), VBUS pin grounded (24 V abs max unpowered); Rp 36 k to 3V3 per CC, CC to ADC (GPIO26/27); SBU1/2 through 1 k to GPIO8/9.
+- **Laptop 5 V to BOARD:** TPS2553 (U4, ILIM 66.5 k: 351/397/449 mA) + PMEG10010 D1 (100 V barrier), 22 k bleed on its output.
+- **3.3 V:** D4/D5 diode-OR (laptop 5 V or PD VBUS) into LMR38020 (U10, 400 kHz, FPWM, 10 µH, 3 × 22 µF).
+- **Brake chopper:** TPS7A4001 12 V rail from VBUS_BOARD; TLV1805 U13 + LM4040A-2.5 U14, divider 180 k + 301 k / 24.0 k (0.1 %), hysteresis 4.87 M, 150 pF → ON 53.0 V / OFF 51.5 V; UCC27517 U15 → Q4 CSD19537Q3 via 4.7 Ω; duty limiter U16 (1 M / 2.2 µF, 50 %, latching, reset by AC-coupled BRK_RST on SHDN); BRK_TEST AC-coupled (≤ 1.1 ms) through BAT54C; D6 PMEG10030 freewheel; F1 0452007 7 A slow; drain sense 180 k / 10 k.
 
-## Block diagram
+## GPIO map (RP2354A)
 
-```
- HOST J1 (laptop)                                         BOARD J3 (motor board J1)
-   VBUS_HOST --+--[D1 PMEG10010ELR 100 V Schottky]-->--+----- VBUS_BOARD (4 contacts)
-               +--R3 47k-- GND                          |
-   CC1 --R1 5.1k-- GND   (laptop sees a sink, turns 5 V on; its CC stops here)
-   CC2 --R2 5.1k-- GND                                  |       CC1/CC2: open
-   D+ / D- ===== 0.3/0.2 mm pair, ~10 mm ================|====== D+ / D-
-                                                        |       SBU1 -> TP1, SBU2 -> TP2
- POWER IN J2 (48 V)                                     |
-   VIN_48V --+--[Q1 CSD19537Q3, S->D]-------------------+
-             |      ^ gate: U1 LM5050-1 (IN=VIN, OUT=VBUS_BOARD, VS=VIN via R4/C2)
-             +-- D2 SMAJ51A TVS, C1 1 uF 100 V, R5 47k + D3 red LED ("48 V present")
-   CC/D+/D-/SBU: not connected
-```
+| GPIO | Net |
+|---|---|
+| GPIO0 | UART_TX |
+| GPIO1 | UART_RX |
+| GPIO2 | LED_GRN |
+| GPIO3 | LED_YEL |
+| GPIO4 | MODE_BTN |
+| GPIO5 | USB_SEL |
+| GPIO6 | BOARD5V_EN |
+| GPIO7 | FAULT_N |
+| GPIO8 | SBU1_MCU |
+| GPIO9 | SBU2_MCU |
+| GPIO10 | BRK_RST |
+| GPIO11 | spare |
+| GPIO12 | BRK_ACTIVE |
+| GPIO13 | BRK_FAULT |
+| GPIO14 | BRK_DRN |
+| GPIO15 | BRK_TEST |
+| GPIO16 | PIO_DP |
+| GPIO17 | PIO_DN |
+| GPIO18 | ORING_OFF |
+| GPIO19 | PD_IRQ_N |
+| GPIO20 | I2C_SDA |
+| GPIO21 | I2C_SCL |
+| GPIO22 | MCU_INP |
+| GPIO23 | HS_INPG |
+| GPIO24 | HS_DIS |
+| GPIO25 | HS_FLT_N |
+| GPIO26 | BOARD_CC1 |
+| GPIO27 | BOARD_CC2 |
+| GPIO28 | ADC_HCC1 |
+| GPIO29 | ADC_HCC2 |
 
-## Design decisions
+FAULT_N is a wired-OR of TPS2553 FAULT and TPD4S480 #2 FLT. The INA237 ALERT is not on a GPIO (it cuts INP directly; firmware reads DIAG_ALRT over I2C). GPIO11 is spare.
 
-### 1. The laptop's 5 V path: a Schottky diode (D1)
+## Decisions (beyond ARCHITECTURE_v2.md)
 
-D1 is a PMEG10010ELR: 100 V, 1 A, SOD-123W.
-- **Blocking:** with 48 V on the bus, D1 is reverse-biased by about 43 V. Nothing else connects the laptop's VBUS to the bus. The diode is rated 100 V, and the TVS clamp is 82 V worst case.
-- **Leakage:** about 150 nA at 100 V and 25 °C, the low-leakage "ELR" grade (JLC listing). R3 (47 kΩ) holds the HOST VBUS near 0 V when no laptop drives it. Leakage × R3 is about 7 mV, well below vSafe0V (0.8 V), so a laptop never sees a pre-charged VBUS. R3 draws 0.1 mA at 5 V.
-- **Drop and loss when flashing:** about 0.45–0.6 V at 0.2–0.5 A *(from memory; the JLC listing gives 770 mV max at 1 A)*. That is about 0.3 W at 0.5 A, within the SOD-123W rating. The motor board then sees about 4.4–4.6 V.
+1. **Board 70 × 46 mm, 4 layers** (target was ~55 × 34). 199 parts with three USB-C, an XT30 and 0402 passives did not fit 55 × 34 with HV clearances; see deviations.
+2. **Stackup:** F.Cu signals + 48 V pours, In1 solid GND (no signals), In2 power regions (+3V3, VBUS_PWR, HS_SNS, HS_X, VBUS_BOARD band), B.Cu signals + a VBUS_BOARD strap from the right-edge column to J3.
+3. **Net classes:** HV (48 V nets) 0.2 mm clearance, 0.3 mm tracks; USB 0.25 mm / 0.15 mm gap (≈ 91 Ω differential over In1, 2D field solve, JLC 7628 prepreg 0.21 mm — not a fab-verified stackup); Default 0.15 / 0.2.
+4. **Project rules (`splice.kicad_dru`, not vendor exceptions):** CSD19537Q3 own pads 0.12 mm (TI land pattern, Vgs ≤ 13 V); fine-pitch ICs carrying 48 V nets (U3, U5, U6, U7, U9, U10, U12) own pads 0.14 mm (package pitch; IPC-2221 B4 0.13 mm at 31-100 V).
+5. **Reference** LM4040A-2.5 instead of TLV431B, **F1 7 A** instead of 5 A, **pre-charge** single 100 Ω anti-surge 2512 + DMN10H220L instead of 100 Ω + BSS123 (SOA). Calculations in ARCHITECTURE_v2.md §9.6 / §9.8.
+6. **Removed:** R37/R38 gate placeholders (TPS4811 allows direct PU/PD and G), the 22 µF bulk electrolytic (no room near J3/chopper).
+7. **3D models:** stock KiCad STEP files copied to `splice.pretty/3d`; parts with no upstream model use box models from datasheet dimensions (`splice.pretty/3d/make_boxes_step.py`): TPS48111 DGX, TPD4S480 RUK, TS3USB221 RSE, Nano2 2410 fuse, XT30PW-F, HX tactile switch. RP2354A uses the RP2350 QFN-60 model.
 
-### 2. The 48 V path: an ideal diode (U1 + Q1), not a direct link or a Schottky
+## BOM (live stock 2026-10-18; JLC via pcb-studio's DB + live overlay, DigiKey/Mouser via their APIs)
 
-**Do we need reverse blocking? Yes.** With only HOST connected, BOARD VBUS is at 5 V. A direct link would back-feed 5 V into the POWER IN cable and the unpowered supply: unknown load, and inrush into its output capacitors.
+| Refs | Qty | Value | MPN | Mfr | JLC | JLC stock | JLC type | DigiKey | Mouser | Sourcing |
+|---|---|---|---|---|---|---|---|---|---|---|
+| D1, D4, D5 | 3 | PMEG10010ELR | PMEG10010ELRX | Nexperia | C179426 | 22637 | ext | 71779 | 333350 |  |
+| D10 | 1 | Green | LTST-C190KGKT | Lite-On | C125094 | 233519 | ext | 1456967 | 1484184 |  |
+| D11 | 1 | Yellow | LTST-C190KSKT | Lite-On | C125095 | 86224 | ext | 198498 | 272240 |  |
+| D12 | 1 | Red | LTST-C190KRKT | Lite-On | C94869 | 253139 | ext | 1053228 | 1553658 |  |
+| D2, D3 | 2 | TPD2E2U06 | TPD2E2U06DRLR | Texas Instruments | C1972959 | 5628 | ext | 74139 | 40730 |  |
+| D6 | 1 | PMEG10030ELP | PMEG10030ELPX | Nexperia | C5260346 | 44604 | ext | 111508 | 155867 |  |
+| D7 | 1 | TVS5200 | TVS5200VEBR | Texas Instruments |  |  | ext | 2182 | 0 | global |
+| D8 | 1 | BAT54C | BAT54C,215 | Nexperia | C37704 | 294385 | ext | 49329 | 0 |  |
+| D9 | 1 | BAS16 | BAS16,215 | Nexperia | C79997 | 328302 | ext | 185958 | 764881 |  |
+| F1 | 1 | 7A slow | 0452007.MRL | Littelfuse | C72975 | 0 | ext | 15148 | 11578 | global |
+| FB1 | 1 | 120R@100MHz | BLM18PG121SN1D | Murata | C14709 | 2701897 | basic | 1886824 | 1484197 |  |
+| J1, J2, J3 | 3 | USB4110-GF-A | USB4110-GF-A | GCT | C5143397 | 4533 | ext | 132371 | 236056 |  |
+| J4 | 1 | UART | SM04B-SRSS-TB(LF)(SN) | JST | C160404 | 60068 | ext | – | 38390 |  |
+| J6 | 1 | XT30PW-F | XT30PW-F20.G.Y | Amass | C2913282 | 17315 | ext | – | – |  |
+| L1 | 1 | 10uH | FNR4030S100MT | Changjiang | C167879 | 95410 | ext | – | – |  |
+| L2 | 1 | 3.3uH | AOTA-B201610S3R3-101-T | Abracon | C42411119 | 3 | ext | 16314 | 9010 | global |
+| Q1, Q3, Q4 | 3 | CSD19537Q3 | CSD19537Q3 | Texas Instruments | C478469 | 2339 | ext | 65365 | 0 |  |
+| Q2 | 1 | DMN10H220L | DMN10H220L-7 | Diodes Incorporated | C102615 | 16697 | ext | 0 | 0 |  |
+| Q5, Q6 | 2 | 2N7002 | 2N7002 | Jiangsu Changjing | C8545 | 2597654 | basic | – | 465354 |  |
+| U1, U2 | 2 | TS3USB221 | TS3USB221ERSER | Texas Instruments | C129313 | 6902 | ext | 20759 | 5775 |  |
+| U10 | 1 | LMR38020F | LMR38020FDDAR | Texas Instruments | C5149193 | 20389 | ext | 0 | 46 |  |
+| U11 | 1 | RP2354A | RP2354A | Raspberry Pi | C41378174 | 10815 | ext | – | – |  |
+| U12 | 1 | TPS7A4001 | TPS7A4001DGNR | Texas Instruments | C55006 | 4376 | ext | 0 | 0 |  |
+| U13, U16 | 2 | TLV1805 | TLV1805DBVR | Texas Instruments | C702104 | 5498 | ext | 8176 | 19240 |  |
+| U14 | 1 | LM4040A-2.5 | LM4040AIM3X-2.5/NOPB | Texas Instruments | C111866 | 24420 | ext | 20128 | 14781 |  |
+| U15 | 1 | UCC27517 | UCC27517DBVR | Texas Instruments | C99395 | 42877 | ext | 1276 | 29678 |  |
+| U3, U5 | 2 | TPD4S480 | TPD4S480RUKR | Texas Instruments | C43131250 | 2862 | ext | 4522 | 8057 |  |
+| U4 | 1 | TPS2553 | TPS2553DBVR | Texas Instruments | C55266 | 53155 | ext | 2398 | 0 |  |
+| U6 | 1 | TPS26750 | TPS26750SRSMR | Texas Instruments | C42166327 | 144 | ext | 6184 | 1001 | global |
+| U7 | 1 | TPS48111 | TPS48111LQDGXRQ1 | Texas Instruments | C17558994 | 6572 | ext | 7019 | 9982 |  |
+| U8 | 1 | LM5050-1 | LM5050MKX-1/NOPB | Texas Instruments | C473393 | 19791 | ext | 0 | 0 |  |
+| U9 | 1 | INA237 | INA237AIDGSR | Texas Instruments | C2864837 | 3756 | ext | 13591 | 12493 |  |
+| C1, C5, C10, C59 | 4 | 1uF | CL05A105KA5NQNC | Samsung Electro-Mechanics | C52923 | 9015317 | basic | 1989673 | 120365 |  |
+| C13, C14 | 2 | 220pF | GRM1555C1H221JA01D | Murata | C71693 | 1234103 | ext | 747103 | 272943 |  |
+| C15, C16, C17, C46 | 4 | 10uF | CL10A106MA8NRNC | Samsung Electro-Mechanics | C96446 | 4541947 | basic | 0 | 2562 |  |
+| C18, C54 | 2 | 1uF 100V | HMK212BC7105KGHTE | Taiyo Yuden | C385977 | 311297 | ext | 105 | 583 |  |
+| C19 | 1 | 1nF | 0402B102K500NT | FH (Guangdong Fenghua) | C1523 | 2946020 | basic | – | – |  |
+| C2, C3, C6, C11, C12, C20, C24, C25, C32, C36, C37, C38, C39, C40, C41, C42, C43, C44, C50, C51, C56, C60, C61 | 23 | 100nF | CL05B104KB54PNC | Samsung Electro-Mechanics | C307331 | 23929873 | basic | 502766 | 478361 |  |
+| C21, C63, C64 | 3 | 10nF | CL05B103KB5NNNC | Samsung Electro-Mechanics | C15195 | 6119622 | basic | 4278462 | 1379434 |  |
+| C22 | 1 | 220nF | GRM155R61H224KE01D | Murata | C5159775 | 323343 | ext | 236781 | 69772 |  |
+| C33, C34, C35 | 3 | 22uF | CL21A226MAQNNNE | Samsung Electro-Mechanics | C45783 | 3755817 | basic | – | – |  |
+| C4, C8, C9, C23, C31 | 5 | 100nF 100V | CL10B104KC8NNNC | Samsung Electro-Mechanics | C15725 | 103106 | ext | 0 | 17854 |  |
+| C45, C47, C48, C49 | 4 | 4.7uF | CL05A475MP5NRNC | Samsung Electro-Mechanics | C23733 | 2091456 | basic | 0 | 0 |  |
+| C52, C53 | 2 | 15pF | 0402CG150J500NT | FH (Guangdong Fenghua) | C1548 | 1182431 | basic | – | – |  |
+| C55 | 1 | 10uF 25V | CL31B106KAHNNNE | Samsung Electro-Mechanics | C14860 | 955159 | ext | 0 | 0 |  |
+| C57 | 1 | 150pF | CC0402JRNPO9BN151 | YAGEO | C106998 | 711521 | ext | 1660000 | 162898 |  |
+| C58 | 1 | 22nF | 0402B223K500NT | FH (Guangdong Fenghua) | C1532 | 703770 | basic | – | – |  |
+| C62 | 1 | 2.2uF | GRM188Z71E225KE43D | Murata | C415535 | 190935 | ext | 167950 | 131333 |  |
+| C7, C26, C27, C29, C30 | 5 | 2.2uF 100V | CC1206KKX7R0BB225 | YAGEO | C577211 | 1141782 | ext | 85966 | 146050 |  |
+| R1, R2 | 2 | 5.1k | 0402WGF5101TCE | UNI-ROYAL | C25905 | 5086847 | basic | – | 0 |  |
+| R10, R11, R65 | 3 | 15k | 0402WGF1502TCE | UNI-ROYAL | C25756 | 1991019 | basic | – | 170000 |  |
+| R12, R18, R31, R34, R46, R66, R67, R71, R72, R74, R75, R77, R78 | 13 | 100k | 0402WGF1003TCE | UNI-ROYAL | C25741 | 9369030 | basic | – | 0 |  |
+| R13, R14 | 2 | 36k | FRC0402F3602TS | FOJAN | C2930004 | 1027351 | ext | – | – |  |
+| R15, R16, R35, R49, R50, R53, R54 | 7 | 1k | 0402WGF1001TCE | UNI-ROYAL | C11702 | 21685320 | basic | – | 0 |  |
+| R17 | 1 | 66.5k | 0402WGF6652TCE | UNI-ROYAL | C29381 | 65197 | ext | – | 0 |  |
+| R19 | 1 | 22k | 0402WGF2202TCE | UNI-ROYAL | C25768 | 1519833 | basic | – | 60000 |  |
+| R26 | 1 | 5m | RLP25FEGMR005 | TA-I Tech | C393074 | 218596 | ext | – | – |  |
+| R27, R28, R41, R55, R56 | 5 | 100 | 0402WGF1000TCE | UNI-ROYAL | C25076 | 7988980 | basic | – | 10000 |  |
+| R29 | 1 | 2.43k | RC0402FR-072K43L | YAGEO | C477649 | 18763 | ext | 57486 | 41810 |  |
+| R3, R4, R20, R21, R22, R23, R24, R25, R36, R42, R58, R60, R81, R82 | 14 | 10k | 0402WGF1002TCE | UNI-ROYAL | C25744 | 21186244 | basic | – | 0 |  |
+| R30 | 1 | 39.2k | 0402WGF3922TCE | UNI-ROYAL | C57106 | 44568 | ext | – | 0 |  |
+| R32 | 1 | 2M | 0603WAF2004T5E | UNI-ROYAL | C22976 | 1067964 | basic | – | 70000 |  |
+| R33 | 1 | 60.4k | 0402WGF6042TCE | UNI-ROYAL | C25911 | 435666 | ext | – | 0 |  |
+| R39 | 1 | 100 | AS122WJ0101T4E | UNI-ROYAL | C2765606 | 7489 | ext | – | 0 |  |
+| R43, R44 | 2 | 10 | 0402WGF100JTCE | UNI-ROYAL | C25077 | 3868112 | basic | – | 200000 |  |
+| R45 | 1 | 64.9k | 0402WGF6492TCE | UNI-ROYAL | C26984 | 36347 | ext | – | 10000 |  |
+| R47 | 1 | 43.2k | 0402WGF4322TCE | UNI-ROYAL | C25894 | 36733 | ext | – | 0 |  |
+| R48 | 1 | 33 | 0402WGF330JTCE | UNI-ROYAL | C25105 | 2549373 | basic | – | 0 |  |
+| R5 | 1 | 47k | 0402WGF4702TCE | UNI-ROYAL | C25792 | 7055631 | basic | – | 150000 |  |
+| R51, R52 | 2 | 2.2k | 0402WGF2201TCE | UNI-ROYAL | C25879 | 4383894 | basic | – | 0 |  |
+| R57 | 1 | 4.7 | FRC0402F4R70TS | FOJAN | C2909356 | 1347744 | ext | – | – |  |
+| R59 | 1 | 93.1k | RC0402FR-0793K1L | YAGEO | C185386 | 72325 | ext | 96291 | 1470578 |  |
+| R6, R7, R8, R9 | 4 | 27 | RC0402FR-0727RL | YAGEO | C138021 | 58176 | ext | 523239 | 517222 |  |
+| R61 | 1 | 180k 0.1% | RT0603BRE07180KL | YAGEO | C136958 | 13500 | ext | 0 | 0 |  |
+| R62 | 1 | 301k 0.1% | RT0603BRD07301KL | YAGEO | C861309 | 8664 | ext | 545 | 6305 |  |
+| R63 | 1 | 24k 0.1% | RT0603BRD0724KL | YAGEO | C326729 | 55485 | ext | 24181 | 29144 |  |
+| R64 | 1 | 4.87M | FRC0402F4874TS | FOJAN | C2933101 | 7065 | ext | – | – |  |
+| R68, R69 | 2 | 1M | 0402WGF1004TCE | UNI-ROYAL | C26083 | 2880397 | basic | – | 80000 |  |
+| R70 | 1 | 470k | RC0402FR-07470KL | YAGEO | C137976 | 891922 | ext | 379034 | 329082 |  |
+| R73 | 1 | 4.7k | 0402WGF4701TCE | UNI-ROYAL | C25900 | 16020652 | basic | – | 30000 |  |
+| R76, R79 | 2 | 33k | 0402WGF3302TCE | UNI-ROYAL | C25779 | 2692228 | basic | – | 0 |  |
+| R80 | 1 | 180k | 0603WAF1803T5E | UNI-ROYAL | C22827 | 172179 | ext | – | 55000 |  |
+| SW1, SW2 | 2 | SW_Push | HX 3x4x2-2P-1.6N | HANXIA | C49234124 | 197170 | ext | – | – |  |
+| Y1 | 1 | 12MHz | ABM8-272-T3 | Abracon | C20625731 | 6186 | ext | 27483 | 10349 |  |
 
-There is a second reason. The three receptacles are identical, so if a laptop is plugged into POWER IN while 48 V comes in another way, a direct link puts 48 V on the laptop's VBUS. The ideal diode blocks BOARD→POWER IN in both cases. With no Rd on J2's CC pins, a compliant laptop on J2 also never turns its own 5 V on.
+lines 84 parts 188
 
-**Why not a Schottky?** A 5 A Schottky drops about 0.6–0.7 V, so it would dissipate 3.0–3.5 W. That needs an SMC package and a large copper area on a 28 mm board: too hot and too big.
+**Global Sourcing (JLC variant, `Sourcing` = global):** TPS26750 (JLC 144), TVS5200 (not at JLC), 0452007.MRL (JLC 0), AOTA-B201610S3R3 (JLC 3). Thin JLC stock to watch: ABM8-272-T3 6,186; TPD2E2U06 5,628; TLV1805 5,498; INA237 3,756; TPD4S480 2,862 (2 per board); CSD19537Q3 2,339 (3 per board).
 
-**Ideal diode losses:** CSD19537Q3 has R<sub>DS(on)</sub> of 12.1 mΩ typical at V<sub>GS</sub> = 10 V (TI datasheet, read); the LM5050 drives about 12 V. That gives:
-- about 0.30 W at 5 A and 25 °C, roughly 0.5 W hot (×1.7);
-- a drop of about 60 mV.
+## Verification
 
-TI's guideline (22 mV/I ≤ R<sub>DS(on)</sub> ≤ 100 mV/I) gives 4.4–20 mΩ at 5 A, which this part meets. The 100 V FET rating covers the 82 V TVS clamp.
+- **ERC:** 0 errors / 0 warnings (kicad-cli 10).
+- **DRC (`python3 -m pcbstudio drc`, commit 88a4de9):** project rules **0 violations / 41 unconnected / 0 parity**; JLCPCB standard PASS; JLCPCB HDI PASS; PCBWay advanced PASS; PCBWay standard fails on via annular ring (0.1 mm; not targeted). `pcbstudio check`: 0 vendor exceptions.
+- **3D:** KiCad renders checked top and bottom; port labels legible and in front of each connector.
+- **Not routed (41 open items, 35 nets):** PD_VBUS_LV, +3V3, PWR_CC1_C, HS_X, VBUS_BOARD, USB_DP, MCU_DN_M, TPD1/TPD2_VBIAS, SNS_N, PIO_DP, PD_VBUS_F, PD_IRQ_N, PD_I2CC_SDA, PD_FLT, INA_INN, HS_ISCP, HS_INPG, HS_INP, HS_GPRE, HS_CSP, HS_BST, HOST_DP, HOST_DN, FAULT_N, BRK_TEST, BRK_INH, BRK_G, BRK_FAULT, BRK_DRN, BOARD_SBU1, BOARD_DP, BOARD_DN, BOARD_CC1_C, BOARD_CC1. The hot-swap controller (U7) and PD controller (U5/U6) clusters are the congested areas; routes that broke clearance were removed, not waived.
+- **Track style:** 1,518 segments, 0 off-45/90 segments; 130 short jogs and 9 acute pad entries remain from the autorouter (audit script), to clean when the open nets are finished.
 
-**LM5050-1 (TI datasheet, read):**
-- Ratings: 5–75 V operating, 100 V absolute maximum on IN/OUT/VS/GATE. Reverse turn-off threshold is -28 mV, and turn-off takes about 25 ns plus gate discharge time.
-- **VS comes from VIN** through 100 Ω / 100 nF (TI's suggested filter values). It does not come from OUT. In HOST-only mode the IC is therefore fully unpowered and Q1 cannot be driven on. With VS powered from OUT it would run at 4.4 V, below its 5 V minimum, with unspecified behaviour. The datasheet also says 3.5 mA would leak in that state.
-- OFF is tied to GND.
+## Deviations from ARCHITECTURE_v2.md
 
-**Behaviour change for the owner:** the ideal diode also stops regenerative current from flowing back into the 48 V supply. Most supplies can't sink current anyway, but any regen energy now stays on the motor board's DC link.
-
-### 3. TVS on the 48 V input (D2)
-
-D2 is an SMAJ51A: 51 V standoff, 56.7 V minimum breakdown, 82.4 V clamp at 4.9 A, 400 W. It sits on VIN, ahead of the ideal diode, so motor-board regen (which the diode blocks) never drives it into conduction. It clamps cable hot-plug ringing on the input. Because it is unidirectional, it also clamps negative spikes to about -1 V, which does the job of the input Schottky in TI's Figure 24.
-
-C1 (1 µF / 100 V X7S) is the LM5050 input capacitor (TI's CIN). C3 (1 µF) is at the OUT side.
-
-### 4. CC handling
-
-- **HOST:** two separate 5.1 kΩ Rd resistors, R1 on CC1 and R2 on CC2. This is correct for any cable, including e-marked ones; a shared Rd misbehaves with e-marked cables, the Raspberry Pi 4 bug. The laptop enables 5 V whenever HOST is plugged in, and the laptop's CC never leaves this board.
-- **BOARD:** CC1/CC2 are left open. The motor board has no CC logic, only R14 (Rd), so presenting nothing is the simplest correct choice. No 48 V path can reach CC or the data pins on any port.
-- **POWER IN:** CC is not connected (no Rd), so compliant USB sources never turn on into J2.
-
-### 5. USB data
-
-- D+/D- go straight through from J1 to J3. J3 sits 0.5 mm offset under J1, so the pair runs straight down, about 10 mm.
-- The pair is 0.3 mm wide with a 0.2 mm gap, equal to the 0.5 mm pad pitch, and has a GND pour 0.2 mm away on top with a solid GND plane on the bottom.
-- Impedance is about **93 Ω differential**. This comes from a 2D finite-difference field solve: 1.51 mm FR4 at ε<sub>r</sub> 4.5, soldermask approximated, grid-extrapolated. It is an estimate, not a fab-verified stackup.
-- The RP2354 is USB Full-Speed (12 Mbps), so at this length impedance is not critical.
-
-**How each receptacle ties its flipped contacts:**
-- DN uses a U-trace under the connector body (B7↔A7, in front of the pads).
-- DP joins behind the pads at J3. At J1 it joins through one short via hop (B6→A6, 2 mm on the bottom).
-
-A topological note: two identical receptacles facing each other on the same side always need one D+/D- crossover, and this hop is that crossover.
-
-### 6. SBU / DISCO_BUS
-
-BOARD SBU1 (A8) and SBU2 (B8) go to test pads TP1/TP2, and TP3 is GND. There is no upstream chain on this board (open question).
-
-I did **not** add the optional 0 Ω link to J2's SBU pins. Routing it means cutting through the 5 A VIN pour between J2's VBUS pads, and putting DISCO_BUS next to 48 V. The test pads let the owner wire it by hand.
-
-### 7. Copper for 5 A (1 oz outer layers, IPC-2221)
-
-**Required width** for 5 A on an outer 1 oz layer: 1.83 mm (20 °C rise) or 2.8 mm (10 °C rise).
-
-**VIN:**
-- Top pour, about 2 mm tall and 13 mm long, from both J2 VBUS pads (2 contacts each) to Q1's three source pins.
-
-**VBUS_BOARD:**
-- The top pour from the Q1 drain is ≥ 2.8 mm wide at its narrowest (under U1).
-- It feeds J3's right VBUS pad directly.
-- J3's left VBUS pad is fed through a **1.65 mm bottom strap** with 3 + 3 vias (0.3/0.6 mm). That pad carries 2.5 A, so about 0.8 A per via; the strap needs 1.07 mm at 10 °C. All 4 VBUS contacts of J2 and J3 are used.
-
-**GND return:**
-- The bottom GND plane is solid except for four short slots: the HOST VBUS tie (5 × 0.4 mm), the DP hop (2 × 0.2 mm), the LM5050 sense hops (2 × 2.5 mm) and the J3 strap.
-- J2 and J3 GND pads tie to their shell pads, with 6–8 stitching vias at each connector and about 35 in total.
-
-**HOST VBUS:**
-- Both pads are tied by a 0.4 mm bottom trace, for 1 A or less.
-
-### 8. Connector
-
-- **Part:** GCT USB4110-GF-A, the same part as the motor board. The JLC listing gives 48 V / 5 A ratings *(not checked against the GCT drawing)*. Its pad A4/B9 covers two VBUS contacts, and so do the other VBUS and GND pads.
-- **Footprint:** `splice.pretty/GCT_USB4110GFA_HoleClr` is the shared footprint with the A1/B12 and B1/A12 GND pads **trimmed 0.05 mm** at the peg-hole end, from 1.15 to 1.10 mm long. This raises pad-to-NPTH clearance from 0.175 mm to 0.225 mm, so JLC's 0.2 mm limit passes **without a vendor exception**. The trim is inside the land's toe, at the end nearest the body.
-- **Alternatives considered:** I checked every stock KiCad USB-C footprint. The compliant 16-pin options (for example HRO TYPE-C-31-M-12) are rated 20 V, so they are unusable at 48 V.
-
-### 9. Board
-
-- 28 × 24 mm, 2 layers, 1.6 mm, 1 oz, 1 mm corner radius, JLC standard process.
-- Minimums used: 0.2 mm tracks, 0.3 mm drills, 0.5–0.6 mm vias. Clearances are 0.15 mm (default), 0.2 mm (USB, POWER) and 0.3 mm to the edge.
-- Routing is 45°/90° only (audited).
-- All parts are on top, so JLC assembly is one-sided. Reference designators are on F.Fab only; silkscreen shows the port names on both sides.
-- No mounting holes (open question).
-
-**Project rule `splice.kicad_dru`:** Q1's own pads may be 0.12 mm apart. This is TI's land pattern: 0.15 mm gate-to-source, 0.14 mm after footprint rounding. V<sub>GS</sub> is 12 V or less, so the 48 V POWER clearance doesn't apply. It is not a vendor exception: JLC's minimum is 0.09 mm.
-
-## BOM (JLC stock as of 2026-10-15, from `pcbstudio parts`)
-
-| Ref | Part | MPN | Mfr | JLC | JLC stock |
-|---|---|---|---|---|---|
-| J1-J3 | USB-C 2.0 receptacle, 5 A | USB4110-GF-A | GCT | C5143397 | 4,779 |
-| U1 | Ideal-diode controller | LM5050MKX-1/NOPB | TI | C473393 | 20,021 |
-| Q1 | 100 V 12 mΩ N-FET, SON 3.3 × 3.3 | CSD19537Q3 | TI | C478469 | 2,966 |
-| D1 | 100 V 1 A Schottky, SOD-123W | PMEG10010ELRX | Nexperia | C179426 | 22,791 |
-| D2 | TVS 51 V, SMA | SMAJ51A-13-F | Diodes Inc | C134994 | 4,660 |
-| D3 | LED red 0603 | LTST-C190KRKT | Lite-On | C94869 | 275,642 |
-| R1, R2 | 5.1 k 1 % 0402 | RC0402FR-075K1L | YAGEO | C105872 | 2.35 M |
-| R3 | 47 k 1 % 0402 | RC0402FR-0747KL | YAGEO | C93943 | 5.5 M |
-| R4 | 100 Ω 1 % 0402 | RC0402FR-07100RL | YAGEO | C106232 | 9.2 M |
-| R5 | 47 k 1 % 0603 (75 V) | RC0603FR-0747KL | YAGEO | C105579 | 160,829 |
-| C1, C3 | 1 µF 100 V X7S 0805 | GCM21BC72A105KE36L | Murata | C126585 | 24,212 |
-| C2 | 100 nF 100 V X7R 0603 | GRM188R72A104KA35D | Murata | C77058 | 48,414 |
-| TP1-TP3 | 1 mm test pads | (no part) | | | |
-
-- DigiKey and Mouser numbers are in the symbol fields.
-- DigiKey and Mouser showed **0 stock for LM5050MKX-1/NOPB** (JLC has 20 k).
-- Parts cost is about $8 per board at JLC qty-1 prices. Most of it is the three connectors (3 × $1.48) and Q1 ($0.84).
-
-## Verification done
-
-- **ERC:** 0 errors, 0 warnings.
-- **KiCad 10 DRC with schematic parity** on the real project: **0 violations / 0 unconnected / 0 parity**.
-- **`pcbstudio drc`:**
-  - JLCPCB standard: **PASS** (0 / 0 / 0). JLCPCB HDI and PCBWay HDI also pass.
-  - Project rules: 3 × `lib_footprint_issues` (see open question 1).
-  - PCBWay standard: fails on via annular ring (0.1 mm; PCBWay wants 0.15 mm). Not targeted.
-- **`pcbstudio check`:** exit 0, with no vendor exceptions.
-- **Track audit:** every segment is at 0/45/90°.
-- **Visual review:** net-coloured plots of both layers, a KiCad 3D render, and a `pcbstudio review` of HEAD.
+- Board 70 × 46 mm instead of ~55 × 34 mm.
+- Bulk VBUS_BOARD capacitor not fitted.
+- TLV431B → LM4040A-2.5; F1 5 A → 7 A; BSS123 → DMN10H220L; R<sub>pre</sub> single 100 Ω anti-surge.
+- RP2354A kept (the proposal expected RP2354B): merging fault flags and leaving INA237 ALERT off the GPIOs leaves one spare GPIO.
+- SWD on pads (owner default), no Pi 3-pin connector.
 
 ## Not verified
 
-- **From memory or listings, not datasheets:**
-  - USB4110 48 V / 5 A rating and its per-contact current;
-  - PMEG10010ELR forward voltage at 0.2–0.5 A;
-  - SMAJ51A ratings (taken from the JLC/DigiKey listing text);
-  - the GCT datasheet URL.
-
-  The LM5050-1 and CSD19537Q3 values above were read from the TI datasheets.
-- **Motor board brown-out margin:** whether the motor board starts reliably from about 4.3–4.6 V on VBUS (laptop 4.75–5.25 V minus D1). Its TPSM365R6 makes 3.8 V, then an LDO makes 3.3 V, so the buck will run close to dropout. Bench-check this with the actual laptop.
-- **LM5050 leakage with VS unpowered:** how much current the OUT pin draws in HOST-only mode. The datasheet only specifies the case where VS is powered.
-- **Impedance:** solver estimate only, no JLC impedance-controlled stackup.
-- **Thermals:** no simulation. Q1 dissipates about 0.3–0.5 W into the drain pour.
-- **Hot-plug overshoot:** not measured.
-- **Missing 3D models:** Q1, D1 and D2 have no 3D models in the stock libraries.
+- XT30PW-F polarity: the Amass drawing does not mark it; KiCad's stock footprint labelled the square pad "-". Here pad 1 (square) is "+". Check against the owner's resistor lead.
+- TPS26750 behaviour before the config is loaded (CC termination hold time, source tolerance), unused PP5V handling, TPD4S480 #2 unused EPR pins tied as described.
+- Anti-surge 2512 single-pulse rating at 10-50 ms; CSD19537Q3 SOA beyond 10 ms (fuse clearing on a battery short).
+- USB impedance (solver estimate), thermal behaviour at 5 A and during braking, cable-LC ringing without bulk capacitance, motor-board brown-out at ~4.4 V.
 
 ## Open questions for the owner
 
-1. **pcb-studio snapshot vs project-local footprint library.** `pcbstudio drc` copies only top-level project files, not `splice.pretty/`, so its project-rules run reports *"footprint library 'splice' is not enabled"* for J1-J3 (3 warnings). KiCad on the real project reports 0. I tried `.kicad_pro` DRC exclusions, but kicad-cli does not apply them to this check type. Options:
-   - (a) move `GCT_USB4110GFA_HoleClr` into `hardware/libs/` (I was not allowed to write outside `hardware/splice`);
-   - (b) let pcb-studio snapshot `*.pretty` dirs;
-   - (c) use the untrimmed shared footprint plus a JLC vendor exception like the one already approved in `compact.kicad_dru` (needs your approval for this board);
-   - (d) set `lib_footprint_issues` to ignore in this project.
-2. **SBU / DISCO_BUS.** What should the chain do at the splice? Right now SBU only goes to TP1/TP2. A 0 Ω link to J2's SBU pins (for an upstream bus from the supply side) would need a re-route through the VIN pour.
-3. **48 V supply connector.** Is it really a USB-C cable, with no CC handshake? If the supply waits for an Rd before enabling, J2 needs two 5.1 kΩ resistors to GND. Without them, nothing comes out of the supply.
-4. **Mis-plug hazards that remain.** All three ports are identical USB-C receptacles; only the silkscreen (`HOST`, `48V IN`, `BOARD` on both sides) tells them apart.
-   - A **laptop in BOARD (J3)** sees 48 V on its VBUS, because BOARD VBUS is always live. A "cold socket" (enable Q1 only when the motor board's Rd is seen on J3 CC, using the LM5050 OFF pin) would fix it, but needs a small detector circuit and a bias rail.
-   - **48 V into HOST (J1)** feeds the motor board through D1 (1 A), which fails under motor load. A 60 V PTC would protect it.
-   - Want either added?
-5. **Hot-plug on the motor board.** Plugging a live splice into the motor board (or the 48 V cable into the splice) rings into the motor board's ceramics. D2 clamps at about 60–80 V, which is above its 60 V FETs. The motor board's TVS5200 is DNP in the JLC variant. Consider fitting it, or adding bulk electrolytic damping (no room on this board as laid out).
-6. **Ground loop.** Laptop GND and 48 V supply GND are joined here. Use a floating-output 48 V supply, so motor return current can't flow through the laptop's USB ground.
-7. **USB ESD.** There is no ESD array on D+/D- here; it relies on the motor board's protection. Add one (for example a USBLC6-2) if the splice will be handled a lot.
-8. **Enclosure and mounting.** There are no mounting holes. M2 holes would need about 3 mm more board in one direction.
+1. Accept 70 × 46 mm, or trade features (e.g. drop the bypass muxes, move UART/SWD to B side) to shrink?
+2. Brake resistor lead polarity: is pad 1 "+" acceptable (KiCad's footprint labels it "-")?
+3. Bulk capacitor: fit a 22 µF 100 V electrolytic (needs ~10 × 7 mm near J3), or rely on the motor board's DC link?
+4. DISCO_BUS electrical spec (levels, speed, open drain?) for SBU1/SBU2.
+5. Finishing the 41 open connections: continue with scripted routing in this layout, or allow the board to grow 4-6 mm to relieve the hot-swap/PD clusters?
 
 ## Files
 
-- `splice.kicad_pro`: net classes POWER/USB/Default.
-- `splice.kicad_sch`, `splice.kicad_pcb`.
-- `splice.kicad_dru`: the Q1 rule.
-- `splice.pretty/`: the trimmed USB4110 footprint.
-- `sym-lib-table`: uses `../libs/USB4110_GF_A`. `fp-lib-table`: uses `splice.pretty`.
-
-The schematic and board were generated by script; the scripts are not committed. Edit them in KiCad from here on.
+`splice.kicad_sch` (+ `splice_ports/pd/power/supply/mcu/brake.kicad_sch`), `splice.kicad_pcb`, `splice.kicad_pro`, `splice.kicad_dru`, `splice.kicad_sym` (generated symbols), `splice.pretty/` (vendored footprints, `3d/` models and the box-model generator).
