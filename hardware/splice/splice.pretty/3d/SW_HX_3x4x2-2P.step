@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('SW_HX_3x4x2-2P, simple model from datasheet dimensions'),'2;1');
-FILE_NAME('SW_HX_3x4x2-2P.step','2026-10-18T13:12:06',(''),(''),'make_boxes_step.py','','');
+FILE_NAME('SW_HX_3x4x2-2P.step','2026-10-18T22:37:44',(''),(''),'make_boxes_step.py','','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;

@@ -1,7 +1,7 @@
 ISO-10303-21;
 HEADER;
 FILE_DESCRIPTION(('Fuse_Littelfuse_Nano2_2410, simple model from datasheet dimensions'),'2;1');
-FILE_NAME('Fuse_Littelfuse_Nano2_2410.step','2026-10-18T13:12:06',(''),(''),'make_boxes_step.py','','');
+FILE_NAME('Fuse_Littelfuse_Nano2_2410.step','2026-10-18T22:37:44',(''),(''),'make_boxes_step.py','','');
 FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
 ENDSEC;
 DATA;

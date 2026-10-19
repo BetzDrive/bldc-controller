@@ -52644,7 +52644,7 @@
 	(gr_text "C"
 		(at 106.4 135.1 0)
 		(layer "F.SilkS")
-		(uuid "0b507965-9aca-42b5-812e-22a0815bc3fb")
+		(uuid "75c9691c-9d6a-4b44-baef-d6350d6a1295")
 		(effects
 			(font
 				(size 1 1)
@@ -52655,7 +52655,7 @@
 	(gr_text "G"
 		(at 106.4 140.75 0)
 		(layer "F.SilkS")
-		(uuid "16aa0e2a-3c27-4757-9f53-02227ac156d1")
+		(uuid "d35f4c91-c9fe-4924-a5e4-3734ae07fd2b")
 		(effects
 			(font
 				(size 1 1)
@@ -52666,7 +52666,7 @@
 	(gr_text "D"
 		(at 109 135.1 0)
 		(layer "F.SilkS")
-		(uuid "3fec4682-e7e9-4e16-b680-6179f66a8103")
+		(uuid "fd09034d-cae9-4d9b-a942-fe96366a4b7d")
 		(effects
 			(font
 				(size 1 1)
@@ -52677,7 +52677,7 @@
 	(gr_text "V"
 		(at 109 140.75 0)
 		(layer "F.SilkS")
-		(uuid "92c33927-3250-4c36-b99b-3e390ebdd2b8")
+		(uuid "97a16337-0f80-499d-9ac2-164ee94a849b")
 		(effects
 			(font
 				(size 1 1)
@@ -52688,7 +52688,7 @@
 	(gr_text "R"
 		(at 111.6 135.1 0)
 		(layer "F.SilkS")
-		(uuid "665ffc2b-b53c-4363-92e0-e917c96b892c")
+		(uuid "07af66b7-c25f-46d5-8829-c03229639884")
 		(effects
 			(font
 				(size 1 1)
@@ -52699,7 +52699,7 @@
 	(gr_text "HOST USB"
 		(at 113 109.25 0)
 		(layer "F.SilkS")
-		(uuid "5c6671ec-d181-499f-a704-3b851e7d9253")
+		(uuid "07998cfc-ff56-4f1b-b2a2-09b7d4b20756")
 		(effects
 			(font
 				(size 1 1)
@@ -52710,7 +52710,7 @@
 	(gr_text "SWD"
 		(at 114.6 136.6 0)
 		(layer "F.SilkS")
-		(uuid "227eac98-d466-4768-a500-5f6ccb663d04")
+		(uuid "4cba25a6-42e7-4faa-969e-e45a5a2f8205")
 		(effects
 			(font
 				(size 1 1)
@@ -52721,7 +52721,7 @@
 	(gr_text "TO BOARD"
 		(at 141.5 136.8 0)
 		(layer "F.SilkS")
-		(uuid "1cef137a-2e1e-4487-b7ad-9d0a3a07e0fd")
+		(uuid "fa09bf03-7f2c-44af-9fb0-c448ac4b7d8b")
 		(effects
 			(font
 				(size 1 1)
@@ -52732,7 +52732,7 @@
 	(gr_text "PWR IN - PD ONLY"
 		(at 155 109.05 0)
 		(layer "F.SilkS")
-		(uuid "0fa5d909-35e7-42e2-8070-2a45df38baa1")
+		(uuid "389e2848-6b20-45f0-833a-74a4576799b1")
 		(effects
 			(font
 				(size 1 1)
@@ -52741,9 +52741,9 @@
 		)
 	)
 	(gr_text "BOOT"
-		(at 106.6 117.9 90)
+		(at 106.6 117.5 90)
 		(layer "F.SilkS")
-		(uuid "6f5239a5-6510-4ec4-94dd-406ba9672f77")
+		(uuid "243ce5bc-dfb7-4153-bc0d-3e57261c5250")
 		(effects
 			(font
 				(size 1 1)
@@ -52752,9 +52752,9 @@
 		)
 	)
 	(gr_text "MODE"
-		(at 106.6 121.6 90)
+		(at 106.6 122.2 90)
 		(layer "F.SilkS")
-		(uuid "b7dc9b26-9885-4097-83f4-ad64b4c8853e")
+		(uuid "8bf26025-1ae1-4231-ad87-0172ab529ecc")
 		(effects
 			(font
 				(size 1 1)
@@ -52765,7 +52765,7 @@
 	(gr_text "UART"
 		(at 107.3 128 90)
 		(layer "F.SilkS")
-		(uuid "1fc28348-f3b0-42ba-9942-570baa30e2ad")
+		(uuid "b5b09a70-2aac-4aa9-8fc8-3463e93899ad")
 		(effects
 			(font
 				(size 1 1)
@@ -52776,7 +52776,7 @@
 	(gr_text "BRAKE R"
 		(at 163.9 138.4 90)
 		(layer "F.SilkS")
-		(uuid "0e4ec03c-35d7-41f1-9d4d-c311783b12be")
+		(uuid "9a976295-4799-40be-baff-53425b765047")
 		(effects
 			(font
 				(size 1 1)
@@ -52787,7 +52787,7 @@
 	(gr_text "-"
 		(at 151.6 137.95 0)
 		(layer "F.SilkS")
-		(uuid "bc74f00d-e547-4292-becf-b921e33cb53a")
+		(uuid "7748ba32-39cc-4e4f-811f-24eb9c6a8c7f")
 		(effects
 			(font
 				(size 1.4 1.4)
@@ -52798,7 +52798,7 @@
 	(gr_text "+"
 		(at 162.3 137.95 0)
 		(layer "F.SilkS")
-		(uuid "71e29d1c-22c4-4288-b3bc-78574760d2cc")
+		(uuid "6ac627e1-245f-4903-8005-c7b628ca89fe")
 		(effects
 			(font
 				(size 1.4 1.4)
@@ -52809,7 +52809,7 @@
 	(gr_text "HOST USB (laptop)"
 		(at 113 109.25 0)
 		(layer "B.SilkS")
-		(uuid "a08e4f23-5f25-4574-b2b3-4fdaff657d5c")
+		(uuid "356917fe-ce27-48af-837c-20c8aa9b1b25")
 		(effects
 			(font
 				(size 1 1)
@@ -52821,7 +52821,7 @@
 	(gr_text "SPLICE v2  rev B"
 		(at 125 143.5 0)
 		(layer "B.SilkS")
-		(uuid "e7760192-7884-453f-a3ca-120c9db89916")
+		(uuid "ce783d2f-20a4-4a32-8dd2-e13e3184493b")
 		(effects
 			(font
 				(size 1 1)
@@ -52833,7 +52833,7 @@
 	(gr_text "TO BOARD"
 		(at 141.5 136.8 0)
 		(layer "B.SilkS")
-		(uuid "9bde9ac7-8388-4915-a0b3-e01d59c32948")
+		(uuid "a587ab74-473b-4550-981c-e0f039f7968d")
 		(effects
 			(font
 				(size 1 1)
@@ -52845,7 +52845,7 @@
 	(gr_text "POWER IN (PD 48V)"
 		(at 155 109.05 0)
 		(layer "B.SilkS")
-		(uuid "f9788698-7041-4b1e-978a-73f3cc9f49fb")
+		(uuid "5e932c6f-a26a-4ee2-b6de-d5996bdd3d67")
 		(effects
 			(font
 				(size 1 1)
@@ -52857,7 +52857,7 @@
 	(gr_text "BRAKE R: - IS NOT GND"
 		(at 159.6 135.55 0)
 		(layer "B.SilkS")
-		(uuid "b28391f7-7755-4117-957c-b733a08ceed4")
+		(uuid "9bc605ea-f7db-4ab7-94d5-537e09b89ff7")
 		(effects
 			(font
 				(size 1 1)

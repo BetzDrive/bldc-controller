@@ -112,6 +112,7 @@ def write(path, boxes):
     origin = st.add('AXIS2_PLACEMENT_3D(\'\',%s,%s,%s)' % (st.pt(0, 0, 0), st.dr(0, 0, 1), st.dr(1, 0, 0)))
     solids, styled = [], []
     for x0, y0, z0, x1, y1, z1, rgb in boxes:
+        y0, y1 = -y1, -y0                     # KiCad footprints are Y-down, STEP models Y-up
         s = box(st, x0, y0, z0, x1, y1, z1); solids.append(s)
         col = st.add('COLOUR_RGB(\'\',%.3f,%.3f,%.3f)' % rgb)
         fill = st.add('FILL_AREA_STYLE(\'\',(%s))' % st.add('FILL_AREA_STYLE_COLOUR(\'\',%s)' % col))
