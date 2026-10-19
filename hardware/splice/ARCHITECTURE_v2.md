@@ -1,6 +1,6 @@
 # Splice board v2: architecture proposal (phase 1)
 
-Status: **proposal for owner approval.** No schematic or PCB has been drawn. Version 1 (`DESIGN.md`, `splice.kicad_*`) stays in place until this is approved.
+Status: **approved with the defaults (owner, 2026-10-18) and built as v2.** The schematic and PCB in this directory implement it; `DESIGN.md` describes the as-built board, its BOM and the deviations from this proposal. Version 1 is in git history (commit b4218b1 and earlier).
 
 Stock figures are live from `pcbstudio parts` on 2026-10-15; the regen-clamp parts (§4.11) were checked on 2026-10-18. Anything marked *(unverified)* comes from memory, a distributor listing, or a block diagram rather than a datasheet table.
 
@@ -724,8 +724,18 @@ The 2-layer v1 (28 × 24 mm) cannot hold this. A 2-layer v2 might fit at about 5
    - drain-sense thresholds;
    - XT30PW-F footprint, dimensions and pin polarity against the Amass drawing;
    - a damped bulk-capacitor option for the cable LC.
+
+   **Closed (phase 2, 2026-10-18; as built, see DESIGN.md):**
+   - **Threshold network.** The reference is now an LM4040A-2.5 (0.1 %, JLC 24,420) instead of the TLV431B: a higher reference cuts the effect of the comparator offset and its internal 14 mV hysteresis by 2×. Divider 180 k + 301 k (0.1 %, 25 ppm, 0603) over 24.0 k (0.1 %), hysteresis 4.87 MΩ from the comparator output (0/12.09 V). Nominal ON 53.00 V / OFF 51.51 V. Spread: 52.75–53.25 V / 51.20–51.79 V at 25 °C; 52.40–53.61 V / 50.85–52.14 V over 0–70 °C (reference 0.55 %, V<sub>OS</sub> 6.5 mV, internal hysteresis 7–21 mV, rail 11.76–12.44 V). OFF stays above the 50.4 V contract maximum; ON stays below the TVS5200's 54 V. Divider load 104 µA (5.5 mW).
+   - **Sense filter vs overshoot.** Thevenin resistance at the comparator input is 22.75 kΩ; with 150 pF C0G, τ = 3.4 µs (corner 47 kHz, rejects MHz cable ringing). Filter lag on a ramp is τ·dV/dt: 5 A net regen into 20 µF effective is 0.25 V/µs, so lag ≈ 0.85 V; comparator + driver + FET edge add ≈ 0.3 µs ≈ 0.08 V. Worst-case motor-bus peak ≈ 53.61 + 0.85 + 0.08 + 0.5 (cable 0.1 Ω × 5 A) ≈ **55.0 V**, 3.5 V under the 58.5 V cold breakdown of the motor-board FETs. The TVS5200 may conduct briefly during that lag; it is rated for it (30 A 8/20 µs).
+   - **Fuse I²t vs the duty limiter.** F1 is now a **7 A** Nano2 452 (0452007.MRL, melting I²t 123.8 A²s; Global Sourcing, JLC stock 0) instead of 5 A: at a sustained 50 % duty into 10 Ω the RMS is 3.75 A, exactly the 75 % derating limit of a 5 A part and over it for an 8.2 Ω resistor. The limiter (1 MΩ, 2.2 µF ≈ 1.9 µF at bias, τ ≈ 1.9–2.2 s, trips at 50 % of the 12 V rail) trips after 1.3–1.5 s at 100 % duty, 2.1–2.4 s at 75 %, 3.4–3.9 s at 60 %. The worst legitimate burst (5.3 A for 1.5 s) is 42 A²s and 0.76 × rating: the fuse does not age. A hard short through the port (battery mis-plug) is tens of amps: the fuse opens in ≈ 20–100 ms (Littelfuse curve), with Q4 fully enhanced at ≈ 1–2 V (inside its 10 ms SOA; the 20–100 ms part is *unverified*, the CSD19537Q3 has no 100 ms SOA curve).
+   - **Drain-sense thresholds.** BRK_DRN = V<sub>drain</sub> × 10/190 (180 k 0603 / 10 k): 2.79 V at 53 V, 2.53 V at 48 V, 2.11 V at 40 V, 3.16 V at the 60 V clamp (below the 3.6 V GPIO abs max). Q4 on reads ≈ 0 V; resistor missing or F1 open reads 0 V (no pull-up from "+", which the proposal had; it would have hidden a missing resistor). Checked by firmware only when the bus is ≥ 40 V, i.e. at the end of pre-charge, before the main FET closes: gate off + drain low = resistor/F1 open or Q4 shorted → refuse `output on`.
+   - **XT30PW-F:** footprint matches the Amass drawing (see §10 Q12); polarity is not marked on the drawing (*unverified*).
+   - **Bulk capacitor:** *not fitted* (deviation, see DESIGN.md). A 22 µF 100 V electrolytic (6.3 × 7.7 mm) did not fit near the chopper/J3 without growing the board again; VBUS_BOARD has 2 × 2.2 µF 100 V at J3 plus the motor board's DC link. The cable-LC damping question stays open for a bench test.
 7. **XT30 is a common battery connector.** A battery mis-plugged into the brake port back-feeds VBUS_BOARD through Q4's body diode, and F1 opens when Q4 fires.
 8. **Pre-charge resistor and FET pulse ratings, and the pre-charge-into-short timeout.** To be sized in phase 2.
+
+   **Closed (phase 2, 2026-10-18):** R<sub>pre</sub> = one 100 Ω 2 W anti-surge 2512 (UNI-ROYAL AS122WJ0101T4E, JLC 7,489). Load 45–65 µF (motor board ≈ 20 µF effective + 22 µF bulk + 2 × 2.2 µF + 1 µF): τ = 4.5–6.5 ms, peak 0.50 A / 25 W at 50.4 V, energy in R<sub>pre</sub> ½CV² = 57–83 mJ, within 0.3 V of VIN after 23–33 ms. Firmware: abort if VBUS_BOARD < 40 % of VIN at 10 ms (a healthy load is at ≥ 78 %) or not within 0.3 V by 50 ms; a hard short then costs 25 W × 10 ms = 0.25 J in R<sub>pre</sub> (anti-surge 2512 single-pulse rating at 10 ms: *unverified*, typical ≥ 1 J). Q2 = DMN10H220L-7 (100 V, 0.22 Ω, I<sub>DM</sub> 8 A; the BSS123 proposed earlier is outside its SOA at 0.5 A): 0.06 W while conducting, ≈ 6 W for ≈ 20 µs while switching, inside its 100 µs SOA. Q1 closes only when V<sub>OUT</sub> is within 0.3 V of V<sub>IN</sub>: ≤ 6 A through ≈ 50 mΩ of loop, below the ≈ 9 A short-circuit trip. TPS48111 set-points: R<sub>SET</sub> 100 Ω, OCP 39.2 kΩ → 6.07 A, SCP 2.43 kΩ → 9.0 A (7.9–10.2 A), timer 100 nF + 100 kΩ (latch-off, ≈ 1.5 ms), C<sub>BST</sub> 220 nF.
 9. **Pico-PIO-USB on RP2350:** timing at the chosen clk_sys, a dedicated core, maturity of TinyUSB dual-role. Bring it up early on a Pico 2 + motor board.
 10. **5 V brown-out margin.** The motor board sees about 4.4-4.6 V from a laptop (same as v1, unverified).
 11. **Ground loop.** Laptop GND and supply GND are tied (as in v1). Use a floating-output EPR supply; most USB-C bricks are floating *(unverified for the chosen unit)*.
@@ -733,24 +743,40 @@ The 2-layer v1 (28 × 24 mm) cannot hold this. A 2-layer v2 might fit at about 5
 
 ---
 
-## 10. Open questions for the owner
+## 10. Open questions for the owner (answered: owner: defaults, 2026-10-18)
 
 1. **Standalone operation.** Should the 48 V output ever be enabled without a PC, for example via a stored "auto-on" setting or a UART command? And if the PC disconnects while the output is on, should the output turn **off** (safe default proposed) or stay on?
+   **Answer (owner: defaults, 2026-10-18):** no standalone output. The output only turns on by PC command and turns **off** when the PC disconnects (USB suspend/detach or heartbeat loss).
 2. **Allowed contracts.** Output only on a 48 V EPR contract (UVLO about 40 V, proposed), or also 28/36 V EPR or 20 V SPR (lower UVLO, and the motor board must accept them)?
+   **Answer (owner: defaults, 2026-10-18):** 48 V EPR contract only. TPS48111 UVLO set to 40.3 V rising / 37.9 V falling (2.00 M / 60.4 k).
 3. **PD controller.** TPS26750 + TPD4S480 (recommended: documented and certified, but consign from DigiKey) or HUSB238A (cheap and at JLC, but an undocumented register map and its 48 V clamp circuit is unspecified)?
+   **Answer (owner: defaults, 2026-10-18):** TPS26750 + TPD4S480. The TPS26750 is bought through JLC Global Sourcing (`Sourcing` = global; JLC has 144); the TPD4S480 is in JLC stock (2,862).
 4. **Surge clamp.** TVS5200 (≤ 60 V clamp, through JLC Global Sourcing like the motor board) or SMAJ51A (JLC stock, 82 V clamp)? Recommended: TVS5200, which also keeps the clamp ordering below 60 V with the brake chopper.
+   **Answer (owner: defaults, 2026-10-18):** TVS5200, through JLC Global Sourcing (`Sourcing` = global).
 5. **Bypass exit.** Is a MODE button + HOST unplug + optional timeout enough?
+   **Answer (owner: defaults, 2026-10-18):** yes: MODE button + HOST unplug + timeout all leave bypass.
 6. **UART header.** JST-SH 4-pin (3V3/TX/RX/GND, 3.3 V logic) or 2.54 mm 1×4? Is SWD as a Raspberry Pi 3-pin JST-SH OK (consigned), or should it be bare pads?
+   **Answer (owner: defaults, 2026-10-18):** UART on a JST-SH 4-pin (1 = 3V3, 2 = TX, 3 = RX, 4 = GND, 3.3 V logic, 100 Ω series). SWD on bare test pads (SWCLK, SWDIO, RUN, GND, 3V3).
 7. **DISCO_BUS.** What are the electrical spec (levels, speed, open-drain?) and the splice's role (chain head? pass-through to POWER IN SBU)? This proposal routes BOARD SBU1/SBU2 through a TPD4S480 to MCU GPIOs.
+   **Answer (owner: defaults, 2026-10-18):** BOARD SBU1/SBU2 go through TPD4S480 #2 and 1 kΩ to MCU GPIO8/GPIO9. The DISCO_BUS electrical spec is still unknown (new question in DESIGN.md).
 8. **Mechanics.** About 55 × 34 mm, 4-layer acceptable (regen clamp and XT30 included)? Mounting holes or enclosure? Which edge should the XT30 go on?
+   **Answer (owner: defaults, 2026-10-18):** about 55 × 34 mm, 4 layers, 1.6 mm, M2/M3 holes in the corners, XT30 on an edge beside or opposite BOARD. *As built the board is larger; see DESIGN.md (deviations).*
 9. **Always-on 48 V bricks.** Will any non-PD 48 V supply ever be plugged in? If yes, add HOST-side OVP (LM74502 + FETs) so a mis-plug into HOST is non-destructive.
+   **Answer (owner: defaults, 2026-10-18):** no non-PD bricks are expected. No HOST OVP front end; the silkscreen says **PD ONLY** at POWER IN.
 10. **Motor-board identity gate.** Gate 48 V on the motor board's USB VID/PID (or a handshake over USB or DISCO_BUS)? Which VID/PID or product string should the splice expect?
+   **Answer (owner: defaults, 2026-10-18):** VID/PID gating is firmware-only; no hardware.
 11. **Laptop power budget.** Is drawing up to about 1 A from the laptop acceptable (MCU plus motor board), or should the splice cap it at 500 mA unless the laptop advertises 1.5 A / 3 A?
+   **Answer (owner: defaults, 2026-10-18):** cap the laptop draw at 500 mA unless the laptop advertises 1.5 A / 3 A. TPS2553 R<sub>ILIM</sub> = 66.5 kΩ: 351 / 397 / 449 mA (min/typ/max), so worst case 449 mA to the motor board + about 45 mA for the splice ≤ 500 mA. Firmware keeps the 5 V switch off unless the HOST CC ADC reads the advertisement.
 12. **XT30 orientation.** Right-angle XT30PW-F (proposed: cable exits the edge, low profile) or vertical XT30UPB-F (less edge, taller)? Board-side female is proposed, per the "energised side is female" convention.
+   **Answer (owner: defaults, 2026-10-18):** XT30PW-F right-angle female, JLC C2913282. Footprint checked against the Amass drawing (V1.2): contacts 5.00 mm apart with Ø1.7 holes, pegs Ø1.0 11.00 mm apart and 5.00 mm in front of the contact row, 6.00 mm mating section overhanging the edge. The drawing does not mark polarity; pad 1 (square) is "+", see DESIGN.md.
 13. **Brake resistor and duty limit.** Which resistor will you fit? 10 Ω is proposed (8.2 Ω for more margin; not below 6.8 Ω). What power and energy rating? The worst case to plan for: a full 240 W deceleration lasting how many seconds, and how often? That sets the duty-limiter trip point, proposed at 50 % average duty with τ ≈ 2 s (about 1.8 s of a full 240 W brake).
+   **Answer (owner: defaults, 2026-10-18):** 10 Ω resistor assumed; duty limiter at 50 % average with τ ≈ 2 s (1 MΩ × 2.2 µF).
 14. **Brake-port mis-plug.** Is the battery-in-XT30 hazard acceptable with silkscreen plus F1? Or should the port carry a different keyed connector or an added series blocking element (costs about 0.5 V and heat at 5 A)?
+   **Answer (owner: defaults, 2026-10-18):** silkscreen "BRAKE R ONLY" plus F1 is acceptable.
 15. **Running with no brake resistor.** Should `output on` be refused when drain sense shows no resistor (proposed), or allowed with a PC override for bench use with a light, non-regenerating load?
+   **Answer (owner: defaults, 2026-10-18):** `output on` is refused without a resistor detected (drain sense during pre-charge); a PC override is allowed in firmware.
 16. **Thresholds.** Brake ON 53.0 V / OFF 51.5 V proposed (above the 50.4 V contract maximum, below the TVS5200's 54 V). OK, or do you want them closer to the 53-54 / 52 V suggested in review?
+   **Answer (owner: defaults, 2026-10-18):** brake ON 53.0 V / OFF 51.5 V.
 
 ---
 
