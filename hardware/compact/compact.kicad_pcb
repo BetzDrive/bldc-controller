@@ -26250,7 +26250,7 @@
 			(uuid "5bcab976-8502-4373-a7f0-16fd5427428b")
 		)
 		(embedded_fonts no)
-		(model "../libs/RP2350_KiCad/RP2350A-QFN60.step"
+		(model "../libs/compact.3dshapes/RP2350A-QFN60.step"
 			(offset
 				(xyz 0 0 0)
 			)
