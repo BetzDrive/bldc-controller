@@ -1532,3 +1532,20 @@ Checks (kicad-cli 10): DRC 0 errors, 0 unconnected, 0 parity, 1 old warning (U3 
 pcb-studio, run outside the sandbox: JLCPCB HDI profile passes with 0 items, project rules show only the old U3 warning,
 and the PCBWay HDI profile has 1 hole-to-hole item, as before. The change report is `d80_report.png` (compared with
 `9cd9b6b`).
+
+## D81: Fab outputs and JLC order package for the D80 board
+
+`export/` is regenerated from `20ee783`: Gerbers, drills, position files, `bom.csv` and `compact-export.zip`. The order
+files for JLC are in `export/jlc/`, built with pcb-studio's order code from the schematic's JLC variant. No board or
+schematic change.
+
+- **Coverage**: 40 BOM lines, 91 parts, 58 on top and 33 on the bottom. BOM and placement file list the same parts.
+- **Stock for 10 boards (2026-12-22)**: no shortfall. Q1-Q6 (66 with spares), L1 (12) and D5 (12) come through JLC Global
+  Sourcing and must be in My Parts before the assembly order. The encoder U6 is the thinnest JLC line, with 77 in stock.
+- **Parts cost for 10 boards**: about $354 from JLC stock and $129 from Global Sourcing. Boards and assembly are not included.
+- **Order page**: 6 layers, 1.6 mm, ENIG, HDI 1-step, epoxy-filled and capped vias, assembly on both sides, and castellated
+  holes on (six 0.6 mm half holes at the phase pads).
+- **Zone fills** are current: refilling before export gives the same Gerbers.
+- **Not confirmed**: part rotations in JLC's placement preview, and U6's exposed pad, which is not connected on this board.
+  MPS's search listings confirm U6 pins 10 and 11 for the MAQ600A itself, pins 4, 5, 7 and 12 for the MA600A, and pins 13
+  and 14 for the MA600. Compare the full pin table in the MAQ600A datasheet before ordering.
