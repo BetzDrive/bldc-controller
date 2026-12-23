@@ -31,9 +31,9 @@ SR_OD, SR_L, SR_BOSS, SR_BOSS_L = 7.9, 17.6, 3.0, 2.0    # Senring M079-12, sits
 # output angle always mean one electrical angle of the motor.
 MOD, SUN, PLANET, RING, NPL = .4, 28, 28, 84, 4
 GEAR_W, PLAY = 5.0, .04             # tooth width; play per mesh along the pitch line
-BRG_GAP = 1.0                       # between the two output bearings; more makes the output stiffer and the joint longer
+BRG = (31, 20, 5.0)                 # output bearing, OD ID W: crossed roller IKO CRBT205A, takes side load, thrust and tilt on its own
 R_CASE = 19.0                       # outside of gear case, housing foot and cover: flush from end to end
-M2_LOW, M2_TOP = (28, 145, 215, 325), (45, 135, 225, 315)       # radial screws, case to housing and case to bearing cap
+M2_LOW = (28, 145, 215, 325)        # radial screws, case to housing
 YE = 14.75                          # inner end of the Ethernet receptacle P_T1, behind J2; its plug ends flush with the case
 # ----------------------------------------------------------------------------
 Z_MOT = GAP_TOP + FLOOR             # motor back face
@@ -170,7 +170,8 @@ RATIO, ORBIT = gears.ratio, gears.centre
 Z_SUN = Z_ROT + 2.0                 # sun flange top
 Z_G0 = Z_SUN + .35; Z_G1 = Z_G0 + GEAR_W         # teeth
 Z_CAR = Z_G1 + .35; Z_CAR1 = Z_CAR + 2.5        # carrier plate
-Z_B0 = Z_CAR1 + .5; Z_B1 = Z_B0 + 8 + BRG_GAP   # two 6705 bearings
+Z_B0 = Z_CAR1 + .5; Z_B1 = Z_B0 + BRG[2]        # output bearing
+Z_NUT = Z_B1 + 2.5                  # IKO wants fixing plates at least half as thick as the bearing
 BORE = SR_OD + .7                   # sun, clear of the slip ring that turns inside it
 M3r = [polar(10, a) for a in (0, 90, 180, 270)]
 def gear(g, d):
@@ -191,36 +192,32 @@ for i, (a, t) in enumerate(zip(gears.angles, gears.phases)):
     add('gear_planet_%d' % i, wheel, '#c98b3c', at(ORBIT, a, Z_G0, t)); add('planet_bearing_%d' % i, race, '#dfe3e8', at(ORBIT, a, Z_G0)); add('planet_pin_%d' % i, pin, '#5a5f66', at(ORBIT, a, Z_G0))
 # case: one tube, open at both ends so that the teeth can be wire cut
 Z_R0 = Z_G0 - .5
-Z_TOP = Z_B0 - 1.5
 def radial(d0, d1, r0, r1, a, z):      # cone or hole along a radius
     q = cyl(d0, r0, r1) if d0 == d1 else cone(d0, d1, r0, r1, 0, 0)
     q.Placement = App.Placement(V(0, 0, z), App.Rotation(V(0, 0, 1), V(*polar(1, a), 0))); return q
-holes = [radial(2.1, 2.1, 14, 20, a, z) for q, z in ((M2_LOW, Z_LOW), (M2_TOP, Z_TOP)) for a in q] + [radial(2.1, 4.05, R_CASE - 1.25, R_CASE + .01, a, z) for q, z in ((M2_LOW, Z_LOW), (M2_TOP, Z_TOP)) for a in q]
-low = cut(cyl(2 * R_CASE, Z_C0, Z_R0), cyl(2 * R_OUT + .1, -5, Z_MOT + .3), cyl(2 * R_OUT + .7, Z_MOT + .3, 60), box(-7.5, 7.5, 12, 20, -1, Z_MOT + .2), *holes[:4], *holes[8:12])
-high = cut(cyl(2 * R_CASE, Z_R0 + ring_g.width, Z_B1), cyl(2 * R_OUT + .7, 0, 60), *holes[4:8], *holes[12:])
+holes = [q for a in M2_LOW for q in (radial(2.1, 2.1, 14, 20, a, Z_LOW), radial(2.1, 4.05, R_CASE - 1.25, R_CASE + .01, a, Z_LOW))]
+low = cut(cyl(2 * R_CASE, Z_C0, Z_R0), cyl(2 * R_OUT + .1, -5, Z_MOT + .3), cyl(2 * R_OUT + .7, Z_MOT + .3, 60), box(-7.5, 7.5, 12, 20, -1, Z_MOT + .2), *holes)
+high = cut(cyl(2 * R_CASE, Z_R0 + ring_g.width, Z_NUT), cyl(2 * R_OUT + .7, 0, 60), cyl(36, Z_B1 - .8, 60))      # front end: thread M36 x 0.75
 teeth = gear(ring_g, 2 * R_CASE); teeth.rotate(V(0, 0, 0), V(0, 0, 1), gears.ring_phase)
-add('gear_case', Part.makeCompound([low, cut(moved(teeth, 0, 0, Z_R0), *holes[12:]), high]), '#aeb9c4')
-# bearing cap: stands on the ring gear, a rib holds the outer rings of both bearings
+add('gear_case', Part.makeCompound([low, moved(teeth, 0, 0, Z_R0), high]), '#aeb9c4')
+# output bearing: the seat ring stands on the ring gear, the threaded ring clamps the bearing's outer ring down onto it
 Z_CAP = Z_R0 + ring_g.width + .1
-cap = cut(cyl(2 * R_OUT + .65, Z_CAP, Z_B1), cyl(32, Z_CAP - 1, Z_B0 + 4), cyl(29, 0, 60), cyl(32, Z_B1 - 4, 60), *[radial(1.6, 1.6, 14, 20, a, Z_TOP) for a in M2_TOP])
-add('bearing_cap', cap, '#8fb3d1')
-brg = fuse(ring(32, 29.6, 0, 4), ring(27.4, 25, 0, 4), ring(29.7, 27.3, .8, 3.2))      # stand-in, 25 x 32 x 4
-add('bearing_6705_in', brg, '#dfe3e8', (0, 0, Z_B0)); add('bearing_6705_out', brg, '#dfe3e8', (0, 0, Z_B1 - 4))
-add('bearing_spacer', ring(27.6, 25, Z_B0 + 4, Z_B1 - 4), '#77808c')
-M25 = [polar(9.5, a) for a in (45, 135, 225, 315)]
-car = cut(fuse(cyl(30, Z_CAR, Z_CAR1), cyl(27, Z_CAR1 - .1, Z_B0), cyl(25, Z_B0 - .1, Z_B1 - .1)), cyl(SR_OD + .02, 0, 80),
+add('bearing_seat', cut(cyl(2 * R_OUT + .65, Z_CAP, Z_B1 - .1), cyl(30.8, Z_CAP - 1, Z_B0 - 1.2), cyl(27, 0, 60), cyl(BRG[0], Z_B0, 60)), '#8fb3d1')
+add('bearing_nut', cut(cyl(35.9, Z_B1, Z_NUT), cyl(27, 0, 60), *[cyl(1.6, Z_NUT - 1.5, 60, *polar(15.7, a)) for a in (45, 135, 225, 315)]), '#8fb3d1')       # four holes for a pin wrench
+add('bearing_output', fuse(ring(BRG[0], 27.6, 0, BRG[2]), ring(23.4, BRG[1], 0, BRG[2]), ring(27.7, 23.3, 1, 4)), '#dfe3e8', (0, 0, Z_B0))      # stand-in
+M25 = [polar(7.3, a) for a in (45, 135, 225, 315)]
+car = cut(fuse(cyl(30, Z_CAR, Z_CAR + 1.5), cyl(26.2, Z_CAR, Z_CAR1), cyl(22.5, Z_CAR1 - .1, Z_B0), cyl(BRG[1], Z_B0 - .1, Z_B1 - .1)), cyl(SR_OD + .02, 0, 80),
           *[cyl(3, Z_CAR - 1, Z_CAR1, *polar(ORBIT, a)) for a in gears.angles], *[cyl(2.1, Z_B1 - 6, 60, x, y) for x, y in M25])
 add('carrier', car, '#b9c4a7')
 Z_F0 = Z_B1 + .4; Z_F1 = Z_F0 + 2.6
-out = cut(fuse(cyl(27, Z_B1, Z_F0 + .1), cyl(34, Z_F0, Z_F1)), cyl(8.6, 0, 80), *[cyl(2.7, 0, 80, x, y) for x, y in M25], *[cone(2.7, 5.2, Z_F1 - 1.3, Z_F1 + .01, x, y) for x, y in M25],
-          *[cyl(2.5, 0, 80, *polar(14.5, a)) for a in (0, 90, 180, 270)])
+out = cut(fuse(cyl(22.5, Z_B1, Z_F0 + .1), cyl(26.2, Z_F0, Z_F1)), cyl(8.6, 0, 80), *[cyl(2.7, 0, 80, x, y) for x, y in M25], *[cone(2.7, 5.2, Z_F1 - 1.3, Z_F1 + .01, x, y) for x, y in M25],
+          *[cyl(2.5, 0, 80, *polar(10.7, a)) for a in (0, 90, 180, 270)])
 add('output_flange', out, '#b9c4a7')
 screw25, screw2 = fuse(cone(2.5, 4.9, -1.25, -.05, 0, 0), cyl(2.05, -8, -1.2)), fuse(cone(2, 3.8, -1.2, -.05, 0, 0), cyl(1.55, -3, -1.1))
 for i, (x, y) in enumerate(M25): add('screw_flange_M2.5x8_%d' % i, screw25, '#5a5f66', (x, y, Z_F1))
 def outward(a, z):                  # turns +z of a screw to the outward radius
     x, y = polar(R_CASE, a); h, c = math.radians(a) / 2, math.sqrt(.5); return x, y, z, c * math.cos(h), -c * math.sin(h), c * math.cos(h), c * math.sin(h)
-for n, q, z in (('low', M2_LOW, Z_LOW), ('cap', M2_TOP, Z_TOP)):
-    for i, a in enumerate(q): add('screw_%s_M2x3_%d' % (n, i), screw2, '#5a5f66', outward(a, z))
+for i, a in enumerate(M2_LOW): add('screw_low_M2x3_%d' % i, screw2, '#5a5f66', outward(a, Z_LOW))
 
 # slip ring: body turns with the carrier, its short stub stands still in the end of the core tube
 add('slipring_body', cut(cyl(SR_OD, Z_SR, Z_SR + SR_L), cyl(SR_BOSS + .3, Z_SR - 1, Z_SR + 15)), '#5b6675')
@@ -294,9 +291,8 @@ INFO = {
     'board_encoder': ('Encoder MAQ600A', GR['Board'], 1), 'board_connectors': ('J1 and J2 headers', GR['Board'], 1),
     'plug_J1_input': ('J1 plug', GR['Cables'], 1), 'plug_J2_output': ('J2 plug', GR['Cables'], 1),
     'motor_stator': ('GL30 stator', STILL, 1), 'motor_rotor': ('GL30 rotor', SPIN, 1), 'gear_sun': ('Sun gear, 28 teeth', SPIN, 0),
-    'gear_case': ('Gear case with ring gear, 84 teeth', GR['Gear case'], 0), 'bearing_cap': ('Bearing cap', GR['Gear case'], 0),
-    'bearing_6705_in': ('Bearing 6705, inner', GR['Gear case'], 1), 'bearing_6705_out': ('Bearing 6705, outer', GR['Gear case'], 1),
-    'bearing_spacer': ('Bearing spacer', TURNS, 0), 'carrier': ('Planet carrier', TURNS, 0),
+    'gear_case': ('Gear case with ring gear, 84 teeth', GR['Gear case'], 0), 'bearing_seat': ('Bearing seat', GR['Gear case'], 0), 'bearing_nut': ('Threaded ring M36 x 0.75', GR['Gear case'], 0),
+    'bearing_output': ('Crossed roller bearing CRBT205A', GR['Gear case'], 1), 'carrier': ('Planet carrier', TURNS, 0),
     'core_tube': ('Core tube 4.5/4.0', STILL, 0), 'core_coupler': ('Core coupler', STILL, 0), 'slipring_stub': ('Slip ring, still end', STILL, 1),
     'output_tube': ('Output tube 5.5/5.0', TURNS, 0), 'magnet_holder': ('Magnet holder', TURNS, 0), 'magnet_N': ('Ring magnet, north half', TURNS, 1), 'magnet_S': ('Ring magnet, south half', TURNS, 1),
     'T1_receptacle': ('P_T1 receptacle, Hirose DF52-2S-0.8H(21)', GR['100BASE-T1 in'], 1),
@@ -360,7 +356,7 @@ asm.check([ID['gear_sun'], ID['gear_planet_0']], 'Tooth flank at motor peak 0.28
 poles, lost = 7, math.degrees((gears.sun_mesh.backlash + gears.ring_mesh.backlash) / sun_g.r)
 asm.check([ID['carrier'], ID['board_encoder']], 'Ratio x 7 pole pairs, whole number so the output encoder can run the motor', RATIO * poles, '', RATIO * poles == int(RATIO * poles))
 asm.check([ID['carrier'], ID['board_encoder']], 'Motor angle error from gear play, electrical (limit 15)', round(lost * poles, 1), 'deg', lost * poles < 15)
-for a, b_, gap in (('motor_rotor', 'gear_case', .25), ('gear_sun', 'output_tube', .3), ('gear_sun', 'slipring_body', .3), ('carrier', 'gear_case', .3), ('gear_sun', 'carrier', .25), ('output_flange', 'bearing_cap', .3), ('carrier', 'bearing_cap', .3), ('gear_case', 'plug_J1_input', .2)):
+for a, b_, gap in (('motor_rotor', 'gear_case', .25), ('gear_sun', 'output_tube', .3), ('gear_sun', 'slipring_body', .3), ('carrier', 'gear_case', .3), ('gear_sun', 'carrier', .25), ('output_flange', 'bearing_nut', .3), ('carrier', 'bearing_seat', .3), ('gear_case', 'plug_J1_input', .2)):
     asm.clearance(ID[a], ID[b_], gap)
 asm.note('Slider Motor turns rotor and sun; planets and output follow at 4:1. Speed limit is the slip ring: 150 rpm out, 600 rpm at the motor.')
 asm.note('Small board parts are drawn as plain blocks. Gears, case, housing, cover and tubes are own shapes, no supplier chosen.')
