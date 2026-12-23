@@ -1436,11 +1436,12 @@ J1's 48 V pins now sit on the FET side, directly above J2's, so the current no l
 | Pin | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
 | J1 | IN_B | IN_A | GND | GND | 48 V | 48 V |
-| J2 | 48 V | 48 V | GND | GND | OUT_A | OUT_B |
+| J2 (until D80) | 48 V | 48 V | GND | GND | OUT_A | OUT_B |
 
-**The cable between joints must be crossed: 1-6, 2-5, 3-4.** A straight cable puts 48 V on the RS-485 pins.
+**The cable between joints is straight, pin 1 to pin 1.** This step first needed a crossed cable (1-6, 2-5, 3-4). D80 turned
+J2 and gave it the pinout of J1, so do not build crossed cables: they would put 48 V on the RS-485 pins.
 
-- J1 uses its own footprint, `Molex_Pico-Lock_504050-0691_WirePads_48V-Pin5-6`.
+- J1 uses the footprint `Molex_Pico-Lock_504050-0691_WirePads_48V-Pin5-6` (since D80, J2 does too).
 - The 48 V wire pads are joined by 21 filled through vias at 0.83 mm pitch, which leaves ground copper between the
   antipads on In2 and In3. 12 more through vias and 45 F.Cu-In1 microvias join the layers left of the pads.
 - The GND wire pads are joined by 24 filled through vias.
@@ -1494,3 +1495,36 @@ The report covers D76-D79 together, compared with the USB-C board (`d9787dc`).
 | ERC (kicad-cli) | 0 errors, 77 warnings |
 
 The 48V and GND silkscreen labels are 1.0 mm high with a 0.15 mm line, which is JLCPCB's minimum.
+
+## D80: J2 faces the centre bore, straight cable
+
+J2 is turned by 180°. A plug pushed outward from the bore mates with it, and J1 and J2 have the same pinout: 1 OUT_B,
+2 OUT_A, 3-4 GND, 5-6 48 V. The cable between joints is straight, pin 1 to pin 1. Every net keeps its x position, so
+48 V still goes straight across the board. J2 now uses the footprint of J1; the other wire-pad footprint is deleted.
+
+- **Plug space** (bottom side, between J2 and the bore): R3, R4, C19, C22, C23, C25, C44, C45 and R67 moved out of it.
+  R4's GND end reaches x = -5.72 mm, as planned.
+- **Current-sense taps**: NT5 (SenseAReturn) turned with R3 and NT4 (SenseBReturn) moved with R4. Each tap sits on the
+  same spot of its shunt pad as before. The task text named NT3 instead of NT5; NT3 belongs to R5 and did not move.
+- **C25 → GRM31CC72A475KE11L**, 4.7 µF 100 V X7S 1206 (JLC C237304). TI asks for at least 2.2 µF at U4's input.
+  This replaces the C25 entry in D78.
+- **48 V and GND**: the through vias under both wire pads stay. Four vias near J2's left mounting pad moved or went.
+- **RS-485 OUT** runs on as a coupled pair on In4 to the pins at the rim: A 26.9 mm, B 26.3 mm in total (21.2 and
+  20.2 mm before). The bottom ground pour is open over the new part, like over the old part.
+- **U4**: C22, C23 and C45 share one VOUT pour. The VOUT sense via moved to (7.70, -11.50) to clear C25.
+- The 48V and GND labels are board texts now, at the outer rim on both sides.
+
+Calculated resistance at 80 °C, 35 µm copper, wire pad to pad. This solver gives 0.135 mΩ for SenseA on the D79
+board, the same as the solver used for the limits:
+
+| Path | D79 | D80 | Limit |
+|---|---|---|---|
+| J1 to FETs | 0.68 mΩ | 0.69 mΩ | 1.0 mΩ |
+| J2 to FETs | 0.76 mΩ | 0.78 mΩ | 1.1 mΩ |
+| J1 to J2 | 0.10 mΩ | 0.10 mΩ | 0.12 mΩ |
+| GND, J1 to R3-R5 | 0.40 mΩ | 0.42 mΩ | 0.45 mΩ |
+| SenseA, Q2 to R3 | 0.135 mΩ | 0.18 mΩ | 0.20 mΩ |
+| SenseB, Q4 to R4 | 0.134 mΩ | 0.06 mΩ | 0.15 mΩ |
+
+Checks (kicad-cli 10): DRC 0 errors, 0 unconnected, 0 parity, 1 old warning (U3 library footprint). The same with
+0.2 mm hole clearance for all holes. ERC 0 errors, 77 warnings, as before.
