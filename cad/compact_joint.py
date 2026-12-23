@@ -98,6 +98,7 @@ h = fuse(cyl(2 * R_OUT, Z_COV, Z_MOT).cut(cyl(2 * R_IN, Z_COV - 1, GAP_TOP)), *p
 M3 = [polar(10, a) for a in (0, 120, 240)]
 h = cut(h, cyl(11, 0, Z_MOT + 1), box(-15.1, -8.8, -5.2, 5.2, GAP_TOP - .01, Z_MOT + 1),
         box(-7, 7, 12, 18, -.15, 2.55),
+        cyl(2 * R_IN + 2, Z_COV - 1, GAP_TOP).common(box(-18, -12, -6.3, 6.3, Z_COV - 1, GAP_TOP)),     # pocket: phase copper is bare at the board edge
         *[cyl(1.3, -1, 4.2, x, y) for x, y in HOLES],
         *[cyl(3.2, 2, 6, x, y) for x, y in M3], *[cone(6.2, 3.2, GAP_TOP - .01, GAP_TOP + 1.5, x, y) for x, y in M3])
 add('housing', h, '#c9d3dc')
@@ -151,8 +152,17 @@ for i, (x, col) in enumerate(sorted(src, key=lambda q: abs(q[0]))):
     add('wire_J2_%d' % i, fuse(wire(.68, [(x, 4.0, zc), (tx, ty, 1.5)], (0, -6, 0), (0, 0, 6)), cyl(.68, 1.5, Z_SR - 1, tx, ty)), col)
 for i, x in enumerate((-3.75, -2.25, -.75, .75, 2.25, 3.75)):
     add('wire_J1_%d' % i, Part.makeCylinder(.55, 11, V(x, 14.95, zt + .98), V(0, 1, 0)), ('#c62828', '#c62828', '#4a4f57', '#4a4f57', '#7a4fb0', '#e6e6e6')[i])     # pin 1 is at x = +3.75 on both sides
-for i, y in enumerate((-3, 0, 3)):
-    add('wire_phase_%d' % i, wire(1.1, [(-13.6, y, Z_MOT + .45), (-13.9 - .5 * (y == 0), y * 1.6, .1)], (0, 0, -4), (0, 0, -4)), '#d98032')
+# phase wires, 0.5 mm solid: motor pad, down, half-hole in the board edge, folded onto the back pad and soldered there
+def rod(d, pts):
+    out = []
+    for a_, b_ in zip([V(*p) for p in pts], [V(*p) for p in pts[1:]]):
+        t = (b_ - a_).normalize(); e = V(0, 1, 0).cross(t).normalize(); f = t.cross(e); a_, n = a_ - t * (d / 4), (b_ - a_).Length + d / 2
+        out.append(Part.Face(Part.makePolygon([a_ + (e * math.cos(q) + f * math.sin(q)) * (d / 2) for q in [math.pi * k / 4 for k in range(8)] + [0]])).extrude(t * n))
+    return out[0].fuse(out[1:])
+# A and C use the outer half-hole of their pair, away from R71 and R73
+for n, y, hx, hy, ex, ey in (('C', -3.5, -14.21, -4.81, -13.4, -4.7), ('B', .4, -14.99, .56, -14.0, .56), ('A', 3.5, -14.26, 4.65, -13.4, 4.55)):
+    k = 15.08 / math.hypot(hx, hy); hx, hy = hx * k, hy * k
+    add('wire_phase_' + n, rod(.5, [(-13.9, y, Z_MOT + .4), (-13.9, y, 2.6), (hx, hy, .6), (hx, hy, -PCB_T - .3), (ex, ey, -PCB_T - .3)]), '#d98032')
 
 # --- assembly: names, groups, the turning joint -------------------------------
 asm = mcad.Assembly('Compact joint: GL30 motor, drive board, magnet tube, slip ring', tolerance_mm=.05)
@@ -175,7 +185,7 @@ for k, (shape, colour) in parts.items():
     elif k.startswith('screw_'): name, group, ref = k.replace('_', ' '), G['Screws'], 1
     elif k.startswith('wire_J1'): name, group, ref = 'J1 wire ' + NET[colour], G['Cables'], 1
     elif k.startswith('wire_J2'): name, group, ref = 'J2 lead ' + NET[colour], G['Cables'], 1
-    else: name, group, ref = 'Phase wire', G['Cables'], 1
+    else: name, group, ref = 'Phase wire ' + k[-1], G['Cables'], 1
     ID[k] = asm.part(name, shape, color=colour, group=group, reference=bool(ref))
 
 asm.ground(ID['housing'])
@@ -191,6 +201,8 @@ asm.allow_overlap(ID['wire_J2_6'], ID['wire_J2_7'], 'soft leads, drawn without s
 for a, b_, gap in (('magnet_N', 'board_pcb', .4), ('magnet_N', 'board_encoder', 1.4), ('output_tube', 'motor_stator', .2), ('output_tube', 'core_tube', .2),
                    ('back_cover', 'plug_J2_output', .4), ('housing', 'board_components', .4), ('housing', 'board_pcb', .05)):       # last one: locating pin in its hole, the wall is 0.25 away
     asm.clearance(ID[a], ID[b_], gap)
+for n in 'ABC':
+    for b_, gap in (('housing', .5), ('board_components', .4), ('back_cover', .5)): asm.clearance(ID['wire_phase_' + n], ID[b_], gap)
 # J2 plug pulled 4.3 mm toward the centre, cover off
 sweep = fuse(box(-5.8, 5.8, 4.05 - 4.3, 6.1, zb, zb + 1.95), box(-6.475, 6.475, 4.05 - 4.3, 6.1, zb + .35, zb + 1.55))
 for k in ('board_components', 'board_pcb', 'output_tube', 'core_tube', 'magnet_N', 'magnet_S'):
