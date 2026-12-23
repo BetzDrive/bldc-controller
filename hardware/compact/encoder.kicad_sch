@@ -258,7 +258,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin tri_state line
 					(at 0 -15.24 0)
 					(length 7.62)
 					(name "CIPO"
@@ -312,7 +312,7 @@
 						)
 					)
 				)
-				(pin unspecified line
+				(pin passive line
 					(at 40.64 -17.78 180)
 					(length 7.62)
 					(name "TEST"
@@ -1056,10 +1056,6 @@
 	(no_connect
 		(at 88.9 58.42)
 		(uuid "ab791845-e8e6-479f-8360-6639ed658e21")
-	)
-	(no_connect
-		(at 129.54 132.08)
-		(uuid "b50652d8-1c7f-42d9-a768-47124c5df60a")
 	)
 	(no_connect
 		(at 129.54 129.54)
@@ -2680,7 +2676,7 @@
 		)
 		(uuid "ddbc4b1c-270f-4c33-9ccb-1e159d14a530")
 	)
-	(hierarchical_label "SPI_BUS"
+	(hierarchical_label "{SPI_BUS}"
 		(shape input)
 		(at 38.1 29.21 180)
 		(effects
@@ -3179,7 +3175,7 @@
 				)
 			)
 		)
-		(property "Value" "MA600GQE-0000-Z"
+		(property "Value" "MAQ600AGQE-0000-AEC1-Z"
 			(at 109.22 106.68 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3224,7 +3220,7 @@
 				)
 			)
 		)
-		(property "MPN" "MA600GQE-0000-Z"
+		(property "MPN" "MAQ600AGQE-0000-AEC1-Z"
 			(at 88.9 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3235,7 +3231,7 @@
 				)
 			)
 		)
-		(property "JLCPCB" "C18221548"
+		(property "JLCPCB" "C49381606"
 			(at 88.9 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -3942,5 +3938,26 @@
 				)
 			)
 		)
+	)
+	(wire (pts (xy 129.54 132.08) (xy 137.16 132.08)) (stroke (width 0) (type default)) (uuid "d7048278-8205-5cb4-aa20-9cd3d0448e23"))
+	(wire (pts (xy 137.16 132.08) (xy 137.16 135.89)) (stroke (width 0) (type default)) (uuid "7f0ec305-c3ce-5eaa-ac8e-dafbf5da2e29"))
+	(symbol
+		(lib_id "power:GNDD")
+		(at 137.16 135.89 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a99378ae-3c6a-54f9-996a-ecec7b2c6d7a")
+		(property "Reference" "#PWR315" (at 137.16 142.24 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Value" "GNDD" (at 137.16 139.7 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 137.16 135.89 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 137.16 135.89 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Description" "Power symbol creates a global label with name \"GNDD\"" (at 137.16 135.89 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "4a69ceea-30a7-5722-bebf-86b8480432d4"))
+		(instances (project "compact" (path "/e6b12564-5bf5-4258-847e-ba85e2f87db5/65319443-1f41-4cc8-bf7b-9ba79298e90f" (reference "#PWR315") (unit 1))))
 	)
 )

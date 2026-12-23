@@ -1587,7 +1587,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "IQE022N06LM5CGSC"
+		(property "Value" "IQE018N06NM6CG"
 			(at 93.98 56.7564 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1609,7 +1609,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iqe018n06nm6cg-datasheet-en.pdf"
 			(at 83.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -1620,7 +1620,7 @@
 				)
 			)
 		)
-		(property "Description" "Insulated-Gate Field-Effect Transistor (IGFET), N-Channel, Enhancement, Body Diode, N-Channel MOSFET, logical 3-pin symbol: pin 1 Source, pin 5 Drain, pin 9 Gate; package pins 1-4 are Source and 5-8 are Drain"
+		(property "Description" "N-channel MOSFET, 60 V, 1.8 mOhm max at 10 V, OptiMOS 6, normal level, PG-TTFN-9 3x3 mm source-down centre-gate; symbol pin 1 = Source (package pins 1-4), pin 5 = Drain (5-8), pin 9 = Gate"
 			(at 83.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -1631,7 +1631,7 @@
 				)
 			)
 		)
-		(property "Digikey" "448-IQE022N06LM5CGSCATMA1DKR-ND"
+		(property "Digikey" ""
 			(at 83.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -1653,7 +1653,18 @@
 					(size 1.27 1.27)
 				)
 			)
-		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
+		)	(property "MPN" "IQE018N06NM6CGATMA1"
+			(at 83.82 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Infineon"
 			(at 83.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -2132,7 +2143,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "IQE022N06LM5CGSC"
+		(property "Value" "IQE018N06NM6CG"
 			(at 220.98 79.6164 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2154,7 +2165,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iqe018n06nm6cg-datasheet-en.pdf"
 			(at 210.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2165,7 +2176,7 @@
 				)
 			)
 		)
-		(property "Description" "Insulated-Gate Field-Effect Transistor (IGFET), N-Channel, Enhancement, Body Diode, N-Channel MOSFET, logical 3-pin symbol: pin 1 Source, pin 5 Drain, pin 9 Gate; package pins 1-4 are Source and 5-8 are Drain"
+		(property "Description" "N-channel MOSFET, 60 V, 1.8 mOhm max at 10 V, OptiMOS 6, normal level, PG-TTFN-9 3x3 mm source-down centre-gate; symbol pin 1 = Source (package pins 1-4), pin 5 = Drain (5-8), pin 9 = Gate"
 			(at 210.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2176,7 +2187,7 @@
 				)
 			)
 		)
-		(property "Digikey" "448-IQE022N06LM5CGSCATMA1DKR-ND"
+		(property "Digikey" ""
 			(at 210.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2198,7 +2209,18 @@
 					(size 1.27 1.27)
 				)
 			)
-		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
+		)	(property "MPN" "IQE018N06NM6CGATMA1"
+			(at 210.82 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Infineon"
 			(at 210.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2738,7 +2760,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "IQE022N06LM5CGSC"
+		(property "Value" "IQE018N06NM6CG"
 			(at 157.48 79.6164 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2760,7 +2782,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iqe018n06nm6cg-datasheet-en.pdf"
 			(at 147.32 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2771,7 +2793,7 @@
 				)
 			)
 		)
-		(property "Description" "Insulated-Gate Field-Effect Transistor (IGFET), N-Channel, Enhancement, Body Diode, N-Channel MOSFET, logical 3-pin symbol: pin 1 Source, pin 5 Drain, pin 9 Gate; package pins 1-4 are Source and 5-8 are Drain"
+		(property "Description" "N-channel MOSFET, 60 V, 1.8 mOhm max at 10 V, OptiMOS 6, normal level, PG-TTFN-9 3x3 mm source-down centre-gate; symbol pin 1 = Source (package pins 1-4), pin 5 = Drain (5-8), pin 9 = Gate"
 			(at 147.32 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2782,7 +2804,7 @@
 				)
 			)
 		)
-		(property "Digikey" "448-IQE022N06LM5CGSCATMA1DKR-ND"
+		(property "Digikey" ""
 			(at 147.32 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2804,7 +2826,18 @@
 					(size 1.27 1.27)
 				)
 			)
-		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
+		)	(property "MPN" "IQE018N06NM6CGATMA1"
+			(at 147.32 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Infineon"
 			(at 147.32 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -2874,7 +2907,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "IQE022N06LM5CGSC"
+		(property "Value" "IQE018N06NM6CG"
 			(at 220.98 56.7564 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2896,7 +2929,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iqe018n06nm6cg-datasheet-en.pdf"
 			(at 210.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -2907,7 +2940,7 @@
 				)
 			)
 		)
-		(property "Description" "Insulated-Gate Field-Effect Transistor (IGFET), N-Channel, Enhancement, Body Diode, N-Channel MOSFET, logical 3-pin symbol: pin 1 Source, pin 5 Drain, pin 9 Gate; package pins 1-4 are Source and 5-8 are Drain"
+		(property "Description" "N-channel MOSFET, 60 V, 1.8 mOhm max at 10 V, OptiMOS 6, normal level, PG-TTFN-9 3x3 mm source-down centre-gate; symbol pin 1 = Source (package pins 1-4), pin 5 = Drain (5-8), pin 9 = Gate"
 			(at 210.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -2918,7 +2951,7 @@
 				)
 			)
 		)
-		(property "Digikey" "448-IQE022N06LM5CGSCATMA1DKR-ND"
+		(property "Digikey" ""
 			(at 210.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -2940,7 +2973,18 @@
 					(size 1.27 1.27)
 				)
 			)
-		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
+		)	(property "MPN" "IQE018N06NM6CGATMA1"
+			(at 210.82 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Infineon"
 			(at 210.82 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3010,7 +3054,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "IQE022N06LM5CGSC"
+		(property "Value" "IQE018N06NM6CG"
 			(at 157.48 56.7564 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3032,7 +3076,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iqe018n06nm6cg-datasheet-en.pdf"
 			(at 147.32 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3043,7 +3087,7 @@
 				)
 			)
 		)
-		(property "Description" "Insulated-Gate Field-Effect Transistor (IGFET), N-Channel, Enhancement, Body Diode, N-Channel MOSFET, logical 3-pin symbol: pin 1 Source, pin 5 Drain, pin 9 Gate; package pins 1-4 are Source and 5-8 are Drain"
+		(property "Description" "N-channel MOSFET, 60 V, 1.8 mOhm max at 10 V, OptiMOS 6, normal level, PG-TTFN-9 3x3 mm source-down centre-gate; symbol pin 1 = Source (package pins 1-4), pin 5 = Drain (5-8), pin 9 = Gate"
 			(at 147.32 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3054,7 +3098,7 @@
 				)
 			)
 		)
-		(property "Digikey" "448-IQE022N06LM5CGSCATMA1DKR-ND"
+		(property "Digikey" ""
 			(at 147.32 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3076,7 +3120,18 @@
 					(size 1.27 1.27)
 				)
 			)
-		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
+		)	(property "MPN" "IQE018N06NM6CGATMA1"
+			(at 147.32 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Infineon"
 			(at 147.32 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -3146,7 +3201,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "IQE022N06LM5CGSC"
+		(property "Value" "IQE018N06NM6CG"
 			(at 93.98 79.6164 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3168,7 +3223,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-iqe018n06nm6cg-datasheet-en.pdf"
 			(at 83.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3179,7 +3234,7 @@
 				)
 			)
 		)
-		(property "Description" "Insulated-Gate Field-Effect Transistor (IGFET), N-Channel, Enhancement, Body Diode, N-Channel MOSFET, logical 3-pin symbol: pin 1 Source, pin 5 Drain, pin 9 Gate; package pins 1-4 are Source and 5-8 are Drain"
+		(property "Description" "N-channel MOSFET, 60 V, 1.8 mOhm max at 10 V, OptiMOS 6, normal level, PG-TTFN-9 3x3 mm source-down centre-gate; symbol pin 1 = Source (package pins 1-4), pin 5 = Drain (5-8), pin 9 = Gate"
 			(at 83.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3190,7 +3245,7 @@
 				)
 			)
 		)
-		(property "Digikey" "448-IQE022N06LM5CGSCATMA1DKR-ND"
+		(property "Digikey" ""
 			(at 83.82 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -3212,7 +3267,18 @@
 					(size 1.27 1.27)
 				)
 			)
-		)	(property "MPN" "IQE022N06LM5CGSCATMA1"
+		)	(property "MPN" "IQE018N06NM6CGATMA1"
+			(at 83.82 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Infineon"
 			(at 83.82 76.2 0)
 			(hide yes)
 			(show_name no)

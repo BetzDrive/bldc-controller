@@ -2,19 +2,6 @@
 
 # Target fab: JLCPCB 6-layer HDI (laser microvias F.Cu-In1.Cu / In4.Cu-B.Cu).
 
-# J1 (top) and J2 (bottom) are stacked USB4110 receptacles sharing the same two NPTH peg holes.
-(rule "USB-C shared peg holes"
-	(constraint hole_to_hole (min 0mm))
-	(condition "!A.isPlated() && !B.isPlated() && (A.memberOfFootprint('J1') || A.memberOfFootprint('J2')) && (B.memberOfFootprint('J1') || B.memberOfFootprint('J2'))"))
-
-# @vendor-exception
-# reason: GCT USB4110 land pattern puts the A1/B12 GND pads 0.175mm from the NPTH peg holes; hole is unplated and the pad is GND, so drill wander cannot short anything.
-# vendors: JLCPCB
-# approved: Greg Balke 2026-10-11
-(rule "Vendor exception: USB-C pad to peg hole"
-	(constraint hole_clearance (min 0.15mm))
-	(condition "(A.memberOfFootprint('J1') || A.memberOfFootprint('J2')) && (B.memberOfFootprint('J1') || B.memberOfFootprint('J2'))"))
-
 # Laser-drilled microvias don't need the mechanical-drill hole clearance.
 (rule "Microvia hole clearance"
 	(constraint hole_clearance (min 0.15mm))
@@ -29,12 +16,12 @@
 # Small GND pads only get one thermal spoke in the dense fill; connect them solid.
 (rule "Small GND pads solid"
 	(constraint zone_connection solid)
-	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('NT*') || A.memberOfFootprint('J2') || (A.memberOfFootprint('U2') && A.Pad_Number == '7') || (A.memberOfFootprint('U11') && A.Pad_Number == '5'))"))
+	(condition "A.Type == 'Pad' && A.NetName == 'GND' && (A.memberOfFootprint('NT*') || (A.memberOfFootprint('U2') && A.Pad_Number == '7') || (A.memberOfFootprint('U11') && A.Pad_Number == '5'))"))
 
 # Power stage packed for the 30mm ring: courtyards overlap but bodies/copper clear. Reviewed 2026-09-25.
 (rule "Reviewed tight placements"
 	(constraint courtyard_clearance (min -1mm))
-	(condition "(A.Reference == 'C32' && B.Reference == 'Q5') || (A.Reference == 'Q5' && B.Reference == 'C32') || (A.Reference == 'Q6' && B.Reference == 'U1') || (A.Reference == 'U1' && B.Reference == 'Q6') || (A.Reference == 'Q6' && B.Reference == 'R5') || (A.Reference == 'R5' && B.Reference == 'Q6') || (A.Reference == 'U1' && B.Reference == 'R5') || (A.Reference == 'R5' && B.Reference == 'U1') || (A.Reference == 'C25' && B.Reference == 'J1') || (A.Reference == 'J1' && B.Reference == 'C25') || (A.Reference == 'Q5' && B.Reference == 'C31') || (A.Reference == 'C31' && B.Reference == 'Q5') || (A.Reference == 'Q3' && B.Reference == 'C31') || (A.Reference == 'C31' && B.Reference == 'Q3') || (A.Reference == 'R4' && B.Reference == 'Q4') || (A.Reference == 'Q4' && B.Reference == 'R4') || (A.Reference == 'Q2' && B.Reference == 'R3') || (A.Reference == 'R3' && B.Reference == 'Q2')"))
+	(condition "(A.Reference == 'C32' && B.Reference == 'Q5') || (A.Reference == 'Q5' && B.Reference == 'C32') || (A.Reference == 'Q6' && B.Reference == 'U1') || (A.Reference == 'U1' && B.Reference == 'Q6') || (A.Reference == 'Q6' && B.Reference == 'R5') || (A.Reference == 'R5' && B.Reference == 'Q6') || (A.Reference == 'U1' && B.Reference == 'R5') || (A.Reference == 'R5' && B.Reference == 'U1') || (A.Reference == 'Q5' && B.Reference == 'C31') || (A.Reference == 'C31' && B.Reference == 'Q5') || (A.Reference == 'Q3' && B.Reference == 'C31') || (A.Reference == 'C31' && B.Reference == 'Q3') || (A.Reference == 'R4' && B.Reference == 'Q4') || (A.Reference == 'Q4' && B.Reference == 'R4') || (A.Reference == 'Q2' && B.Reference == 'R3') || (A.Reference == 'R3' && B.Reference == 'Q2')"))
 
 # Board label is intentionally tiny (no room for 0.8mm on the ring).
 (rule "Board label text"
