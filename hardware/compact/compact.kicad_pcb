@@ -3930,19 +3930,19 @@
 			(uuid "00fdfd7a-126f-4d11-99c7-232dfae215d0")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
 		(fp_text user "GND"
-			(at 0 4 180)
+			(at -0.4 4 180)
 			(layer "F.SilkS")
 			(uuid "48d59755-e3be-4c67-abcf-851a2d1fe8a8")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -21759,20 +21759,20 @@
 			(uuid "6a1aa64a-0b44-4ad7-85d0-39335893053f")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(fp_text user "GND"
-			(at 0 -4 180)
+			(at 0.4 -4 180)
 			(layer "B.SilkS")
 			(uuid "06885cba-ee32-4c52-b64a-8bf52ba2a91c")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)

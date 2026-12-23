@@ -343,19 +343,19 @@
 		(uuid "2ee67a99-58cb-5ea3-9470-133308446043")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)
 	(fp_text user "GND"
-		(at 0 4 0)
+		(at 0.4 4 0)
 		(layer "F.SilkS")
 		(uuid "969a2fa3-0443-5c08-aae6-ea4e6622806a")
 		(effects
 			(font
-				(size 0.8 0.8)
-				(thickness 0.12)
+				(size 1 1)
+				(thickness 0.15)
 			)
 		)
 	)

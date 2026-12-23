@@ -1484,8 +1484,13 @@ through J1 to J2, and 19 K for 15 A into the bulk capacitors. With 15 µm inner 
 
 ![](d76_report.png)
 
-The report covers D76-D79 together. pcb-studio and the 3D models were not available for this change, so its DRC
-numbers come from kicad-cli and it has no 3D panels.
+The report covers D76-D79 together, compared with the USB-C board (`d9787dc`).
 
-DRC (kicad-cli) 0 errors / 0 unconnected / 0 parity, 1 warning that was there before (U3 library footprint). A scratch
-copy of the rules with 0.2 mm hole clearance for every hole also gives 0 hole-clearance errors.
+| Check | Result |
+|---|---|
+| Project rules (pcb-studio) | 0 errors, 0 unconnected, 0 parity, 1 warning that was there before (U3 library footprint) |
+| JLCPCB HDI profile (pcb-studio) | Pass, 0 items |
+| PCBWay HDI profile (pcb-studio) | 1 hole-to-hole item |
+| ERC (kicad-cli) | 0 errors, 77 warnings |
+
+The 48V and GND silkscreen labels are 1.0 mm high with a 0.15 mm line, which is JLCPCB's minimum.
