@@ -1,4 +1,4 @@
-"""Compact joint: CubeMars GL30 motor, drive board, magnet tube and slip ring. Shown by Crew's M-CAD viewer.
+"""Compact joint: CubeMars GL30 motor, 4:1 planetary gearbox, drive board, magnet tube and slip ring. Shown by Crew's M-CAD viewer.
 
 The board comes from KiCad. After a board change, from the repo root:
   kicad-cli pcb export step --subst-models -f -o hardware/mech/compact_board.step hardware/compact/compact.kicad_pcb
@@ -11,6 +11,7 @@ import math
 import FreeCAD as App, Part
 from FreeCAD import Vector as V
 import mcad
+import mcad_gears as G
 
 # --- numbers to change ------------------------------------------------------
 GAP_TOP = 3.0        # board top to housing floor (tallest top part is 2.5)
@@ -26,6 +27,11 @@ MAG_Z = 0.45                        # ring mid-plane, level with the encoder die
 HOLES = [(0, -12.8), (12.52, 2.66), (-8.56, 9.51)]   # H1 H2 H3
 DOWEL = (12.61, -2.22)
 SR_OD, SR_L, SR_BOSS, SR_BOSS_L = 12.5, 18.2, 5.0, 4.0   # Senring M125-12
+# Gearbox. The ratio 1 + ring / sun must stay a whole number: the encoder sits on the output, and only then does one
+# output angle always mean one electrical angle of the motor.
+MOD, SUN, PLANET, RING, NPL = .5, 22, 22, 66, 4
+GEAR_W, PLAY = 5.0, .04             # tooth width; play per mesh along the pitch line
+R_CASE = 19.0                       # gear case outside, goes around the turning motor bell
 # ----------------------------------------------------------------------------
 Z_MOT = GAP_TOP + FLOOR             # motor back face
 Z_ROT = Z_MOT + 15.7                # rotor front face
@@ -37,7 +43,10 @@ Z_CB = MAG_Z - MAG[2] / 2           # back end of both tubes
 def cyl(d, z0, z1, x=0, y=0): return Part.makeCylinder(d / 2, z1 - z0, V(x, y, z0))
 def ring(od, i, z0, z1): return cyl(od, z0, z1).cut(cyl(i, z0 - 1, z1 + 1))
 def box(x0, x1, y0, y1, z0, z1): return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
-def cone(d0, d1, z0, z1, x, y): return Part.makeCone(d0 / 2, d1 / 2, z1 - z0, V(x, y, z0))
+def cone(d0, d1, z0, z1, x, y):     # 24 flats: a true cone needs 630 triangles
+    a, b_ = [[V(x + d / 2 * math.cos(t), y + d / 2 * math.sin(t), z) for t in [math.pi * k / 12 for k in range(24)] + [0]] for d, z in ((d0, z0), (d1, z1))]
+    f = [a, b_] + [[a[k], a[k + 1], b_[k + 1], b_[k], a[k]] for k in range(24)]
+    return Part.makeSolid(Part.makeShell([Part.Face(Part.makePolygon(q)) for q in f]))
 def fuse(a, *b): return a.fuse(list(b)).removeSplitter()
 def cut(a, *b): return a.cut(Part.makeCompound(list(b)))
 def polar(r, deg): return r * math.cos(math.radians(deg)), r * math.sin(math.radians(deg))
@@ -53,8 +62,11 @@ def wire(d, pts, t0, t1, n=9, ref=V(1, 0, 0), sides=12):
     return Part.makeLoft(rings, True, True)
 
 
-parts = {}      # name -> (shape, colour)
-def add(name, shape, colour): parts[name] = (shape, colour)
+parts = {}      # name -> (shape, colour, place); place only for shapes used more than once
+def add(name, shape, colour, place=None): parts[name] = (shape, colour, place)
+def at(r, deg, z, turn=0):
+    a, h = math.radians(deg), math.radians(turn) / 2
+    return r * math.cos(a), r * math.sin(a), z, math.cos(h), 0, 0, math.sin(h)
 
 def plain(s):
     """Board part as a block along its own sides, unless it is far from a block. Keeps the viewer's mesh small, never too small for the collision check."""
@@ -92,7 +104,9 @@ m = mcad.step('../hardware/mech/vendor/cubemars_gl30_kv290.step')
 m.transformShape(App.Matrix(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, Z_MOT + 11.2, 0, 0, 0, 1))
 m.rotate(V(0, 0, 0), V(0, 0, 1), 90)
 s = sorted(m.Solids, key=lambda s: -s.Volume)
-add('motor_rotor', s[0], '#9aa3ad'); add('motor_stator', Part.makeCompound(s[1:]), '#6d7681')
+bell = s[0].defeaturing([f for f in s[0].Faces if isinstance(f.Surface, Part.Toroid)]); bell.fix(.001, .001, .01)     # its fillets take a third of the mesh
+bell = cut(bell, cone(9.14, 12.16, Z_ROT - 3.81, Z_ROT - 2.29, 0, 0))     # rounded edge of the centre hole, as a chamfer
+add('motor_rotor', bell, '#9aa3ad'); add('motor_stator', Part.makeCompound(s[1:]), '#6d7681')
 
 # housing: floor + wall + three posts, 1 part
 posts = [cyl(3.5, 0, GAP_TOP + .1, x, y) for x, y in HOLES]
@@ -103,7 +117,7 @@ h = cut(h, cyl(11, 0, Z_MOT + 1), box(-15.1, -8.8, -5.2, 5.2, GAP_TOP - .01, Z_M
         box(14, 18, -1.3, .6, Z_COV - 1, -2.25),     # 100BASE-T1 pair, laid in from the back before the cover closes
         cyl(2 * R_IN + 2, Z_COV - 1, GAP_TOP).common(box(-18, -12, -6.3, 6.3, Z_COV - 1, GAP_TOP)),     # pocket: phase copper is bare at the board edge
         *[cyl(1.3, -1, 4.2, x, y) for x, y in HOLES],
-        *[cyl(3.2, 2, 6, x, y) for x, y in M3], *[cone(6.2, 3.2, GAP_TOP - .01, GAP_TOP + 1.5, x, y) for x, y in M3])
+        *[Part.makeCylinder(.8, 6, V(*polar(14, a), 1.3), V(*polar(1, a), 0)) for a in (35, 145, 215, 325)], *[cyl(3.2, 2, 6, x, y) for x, y in M3], *[cone(6.2, 3.2, GAP_TOP - .01, GAP_TOP + 1.5, x, y) for x, y in M3])
 add('housing', h, '#c9d3dc')
 for i, (x, y) in enumerate(M3):
     add('screw_M3x4_%d' % i, fuse(cone(5.9, 3, GAP_TOP + .05, GAP_TOP + 1.5, x, y), cyl(2.45, GAP_TOP + 1.4, GAP_TOP + 4.05, x, y)), '#c79a3a')
@@ -122,20 +136,74 @@ for i, (x, y) in enumerate(HOLES):
 
 # output tube + magnet, turn with the output
 z0, z1 = MAG_Z - MAG[2] / 2, MAG_Z + MAG[2] / 2
-Z_TE = Z_ROT + 2.0
+Z_TE = Z_ROT + 9.8                 # in the planet carrier, checked below
 tube = cut(fuse(cyl(MAG[1] - .05, z0, z1 + .1), cyl(7.4, z1 + .02, z1 + 1.0), cyl(TUBE_OD, z1, Z_TE)), cyl(TUBE_ID, -5, 60))
 add('output_tube', tube, '#e8a33d')
 half = [ring(MAG[0], MAG[1], z0, z1).common(box(*q, -9, 9, -9, 9)) for q in ((-9, 0), (0, 9))]
 add('magnet_N', half[1], '#c0392b'); add('magnet_S', half[0], '#2f5fa8')
 
-# output hub (stand-in for your next link)
+# --- gearbox: sun on the rotor, ring gear in the case, planet carrier is the output ---
+sun_g, planet_g = (G.Gear(MOD, n, GEAR_W, backlash=PLAY) for n in (SUN, PLANET))
+ring_g = G.Gear(MOD, RING, GEAR_W + 1, internal=True, backlash=PLAY, addendum=.9)
+gears = G.Planetary(sun_g, planet_g, ring_g, NPL)
+RATIO, ORBIT = gears.ratio, gears.centre
+Z_SUN = Z_ROT + 2.0                 # sun flange top
+Z_G0 = Z_SUN + .4; Z_G1 = Z_G0 + GEAR_W         # teeth
+Z_CAR = Z_G1 + .4; Z_CAR1 = Z_CAR + 3.0         # carrier plate
+Z_B0 = Z_CAR1 + .6; Z_B1 = Z_B0 + 11.0          # two 6705 bearings, 3 mm apart
+assert abs(Z_TE - (Z_CAR + 2.0)) < 1e-6, 'output tube must end 2 mm inside the carrier'
 Z_SR = Z_TE + 1.8 + SR_BOSS_L
-M3o = [polar(10, a) for a in (0, 90, 180, 270)]
-hub = fuse(cyl(34, Z_ROT, Z_ROT + 3), cyl(16.6, Z_ROT + 2.9, Z_SR + 12))
-hub = cut(hub, cyl(TUBE_OD + .02, 0, 60), cyl(7, Z_TE, 60), cyl(SR_OD + .1, Z_SR - .2, 80),
-          *[cyl(3.2, Z_ROT - 1, Z_ROT + 4, x, y) for x, y in M3o], *[cone(3.2, 6.2, Z_ROT + 1.5, Z_ROT + 3.01, x, y) for x, y in M3o],
-          *[cyl(6.4, Z_ROT + 3, 60, x, y) for x, y in M3o])
-add('output_hub', hub, '#b9c4a7')
+BORE = 6.2                          # sun, clear of the output tube that turns inside it
+M3r = [polar(10, a) for a in (0, 90, 180, 270)]
+def gear(g, d):
+    """Gear g with bore d (ring gear: outside d). Flanks have 4 flats each, 0.005 mm off the true curve: mcad.gear needs six times the triangles."""
+    half = [p for kind, pts in g.outline() for p in (pts if kind == 'arc' else pts[::(len(pts) - 1) // 4])]
+    lobe = [(q, -a) for q, a in reversed(half)] + half
+    pts = [V(q * math.cos(a + t), q * math.sin(a + t), 0) for t in (2 * math.pi * k / g.teeth for k in range(g.teeth)) for q, a in lobe]
+    pts = [p for p, q in zip(pts, pts[1:] + pts[:1]) if (p - q).Length > 1e-6]
+    body = Part.Face(Part.makePolygon(pts + pts[:1])).extrude(V(0, 0, g.width))
+    return cyl(d, 0, g.width).cut(body) if g.internal else body.cut(cyl(d, -1, g.width + 1))
+def lift(sh, z): sh = sh.copy(); sh.translate(V(0, 0, z)); return sh
+flange = cut(fuse(cyl(27, Z_ROT, Z_SUN), cyl(9.4, Z_SUN - .1, Z_G0)), cyl(BORE, 0, 60), *[cyl(3.2, Z_ROT - 1, Z_SUN + 1, x, y) for x, y in M3r], *[cone(3.2, 6.2, Z_SUN - 1.5, Z_SUN + .01, x, y) for x, y in M3r])
+add('gear_sun', Part.makeCompound([flange, lift(gear(sun_g, BORE), Z_G0)]), '#e0b04a')
+screw3 = fuse(cone(3, 5.9, -1.5, -.05, 0, 0), cyl(2.45, -4, -1.4))
+for i, (x, y) in enumerate(M3r): add('screw_sun_M3x4_%d' % i, screw3, '#5a5f66', (x, y, Z_SUN))
+wheel, race = gear(planet_g, 6.0), ring(6, 3, 0, GEAR_W)
+pin = fuse(cyl(3, -.2, Z_CAR1 - Z_G0 - .1), cyl(4.4, GEAR_W, Z_CAR - Z_G0))
+for i, (a, t) in enumerate(zip(gears.angles, gears.phases)):
+    add('gear_planet_%d' % i, wheel, '#c98b3c', at(ORBIT, a, Z_G0, t)); add('planet_bearing_%d' % i, race, '#dfe3e8', at(ORBIT, a, Z_G0)); add('planet_pin_%d' % i, pin, '#5a5f66', at(ORBIT, a, Z_G0))
+# case: one tube, open at both ends so that the teeth can be wire cut
+Z_C0, Z_R0 = -.5, Z_G0 - .5
+M2_LOW, M2_TOP = (35, 145, 215, 325), (45, 135, 225, 315)
+Z_LOW, Z_TOP = 1.3, Z_B0 + 5.5
+def radial(d0, d1, r0, r1, a, z):      # cone or hole along a radius
+    q = cyl(d0, r0, r1) if d0 == d1 else cone(d0, d1, r0, r1, 0, 0)
+    q.Placement = App.Placement(V(0, 0, z), App.Rotation(V(0, 0, 1), V(*polar(1, a), 0))); return q
+holes = [radial(2.1, 2.1, 14, 20, a, z) for q, z in ((M2_LOW, Z_LOW), (M2_TOP, Z_TOP)) for a in q] + [radial(2.1, 4.05, R_CASE - 1.25, R_CASE + .01, a, z) for q, z in ((M2_LOW, Z_LOW), (M2_TOP, Z_TOP)) for a in q]
+low = cut(cyl(2 * R_CASE, Z_C0, Z_R0), cyl(2 * R_OUT + .1, -5, Z_MOT + .3), cyl(2 * R_OUT + .7, Z_MOT + .3, 60), box(-7.5, 7.5, 12, 20, -1, 2.9), *holes[:4], *holes[8:12])
+high = cut(cyl(2 * R_CASE, Z_R0 + ring_g.width, Z_B1), cyl(2 * R_OUT + .7, 0, 60), *holes[4:8], *holes[12:])
+teeth = gear(ring_g, 2 * R_CASE); teeth.rotate(V(0, 0, 0), V(0, 0, 1), gears.ring_phase)
+add('gear_case', Part.makeCompound([low, lift(teeth, Z_R0), high]), '#aeb9c4')
+# front cap: holds the outer bearing races on both sides of a rib
+cap = cut(cyl(2 * R_OUT + .65, Z_B0, Z_B1), cyl(32, Z_B0 - 1, Z_B0 + 4), cyl(29, 0, 60), cyl(32, Z_B1 - 4, 60), *[radial(1.6, 1.6, 14, 20, a, Z_TOP) for a in M2_TOP])
+add('bearing_cap', cap, '#8fb3d1')
+brg = fuse(ring(32, 29.6, 0, 4), ring(27.4, 25, 0, 4), ring(29.7, 27.3, .8, 3.2))      # stand-in, 25 x 32 x 4
+add('bearing_6705_in', brg, '#dfe3e8', (0, 0, Z_B0)); add('bearing_6705_out', brg, '#dfe3e8', (0, 0, Z_B1 - 4))
+add('bearing_spacer', ring(27.6, 25, Z_B0 + 4, Z_B1 - 4), '#77808c')
+M25 = [polar(9.5, a) for a in (45, 135, 225, 315)]
+car = cut(fuse(cyl(30, Z_CAR, Z_CAR1), cyl(27, Z_CAR1 - .1, Z_B0), cyl(25, Z_B0 - .1, Z_B1 - .1)), cyl(TUBE_OD + .02, 0, 60), cyl(7, Z_TE, 60), cyl(SR_OD + .1, Z_SR - .2, 80),
+          *[cyl(3, Z_CAR - 1, Z_CAR1, *polar(ORBIT, a)) for a in gears.angles], *[cyl(2.1, Z_B1 - 6, 60, x, y) for x, y in M25])
+add('carrier', car, '#b9c4a7')
+Z_F0 = Z_B1 + .4; Z_F1 = Z_F0 + 3.0
+out = cut(fuse(cyl(27, Z_B1, Z_F0 + .1), cyl(34, Z_F0, Z_F1)), cyl(SR_OD + .1, 0, 80), *[cyl(2.7, 0, 80, x, y) for x, y in M25], *[cone(2.7, 5.2, Z_F1 - 1.3, Z_F1 + .01, x, y) for x, y in M25],
+          *[cyl(2.5, 0, 80, *polar(14.5, a)) for a in (0, 90, 180, 270)])
+add('output_flange', out, '#b9c4a7')
+screw25, screw2 = fuse(cone(2.5, 4.9, -1.25, -.05, 0, 0), cyl(2.05, -8, -1.2)), fuse(cone(2, 3.8, -1.2, -.05, 0, 0), cyl(1.55, -3.4, -1.1))
+for i, (x, y) in enumerate(M25): add('screw_flange_M2.5x8_%d' % i, screw25, '#5a5f66', (x, y, Z_F1))
+def outward(a, z):                  # turns +z of a screw to the outward radius
+    x, y = polar(R_CASE, a); h, c = math.radians(a) / 2, math.sqrt(.5); return x, y, z, c * math.cos(h), -c * math.sin(h), c * math.cos(h), c * math.sin(h)
+for n, q, z in (('low', M2_LOW, Z_LOW), ('cap', M2_TOP, Z_TOP)):
+    for i, a in enumerate(q): add('screw_%s_M2x3.4_%d' % (n, i), screw2, '#5a5f66', outward(a, z))
 
 # slip ring: body turns with the hub, rotor stub stands still on the core tube
 add('slipring_body', cut(cyl(SR_OD, Z_SR, Z_SR + SR_L), cyl(SR_BOSS + .3, Z_SR - 1, Z_SR + 15)), '#5b6675')
@@ -159,19 +227,24 @@ for i, x in enumerate((-3.75, -2.25, -.75, .75, 2.25, 3.75)):
 # 100BASE-T1 pair: never touches the board. In at 3 o'clock under the board, away from the phases, up the core tube,
 # through its own two slip-ring circuits and out with the output. Inline connector P_T1 sits outside the housing.
 T1 = ('#f2c230', '#2fb5c7')
-YT, ZT, XC = -.35, -3.1, 19.0          # pair centre line under the board, start of the connector
+YT, ZT, XC = -.35, -3.1, 19.3          # pair centre line under the board, start of the connector
+YO, Z_OUT = -2.8, Z_SR + SR_L           # where the pair leaves the slip ring
 def twist(z0, z1, side, at): return [at(z0 + q, side * .32 * math.cos(q * .9), side * .32 * math.sin(q * .9)) for q in [(z1 - z0) * k / 12 for k in range(13)]]
 for side, n, (px, py) in zip((1, -1), '+-', sorted(pair, key=lambda p: -p[1])):
     run = twist(6.6, XC, side, lambda q, u, v: (q, YT + u, ZT + v))
     add('T1_in' + n, fuse(wire(.6, [(px, py, 0)] + run, (0, 0, -5), (1, 0, 0), 34, V(0, 1, 0), 8), cyl(.6, 0, Z_SR - 1, px, py)), T1[side < 0])
-    add('T1_out' + n, wire(.6, twist(Z_SR + SR_L, Z_SR + SR_L + 9, side, lambda q, u, v: (u, v, q)), (0, 0, 1), (0, 0, 1), 20, V(1, 0, 0), 8), T1[side < 0])
-def conn(x0, x1): return box(x0, x1, YT - 2.4, YT + 2.4, ZT - 1.8, ZT + 1.8)          # stand-in, 2-pin inline
-add('T1_socket_in', conn(XC, XC + 4), '#3b3f46'); add('T1_plug_prev', conn(XC + 4, XC + 8), '#d9c79a')
-add('T1_cable_prev', Part.makeCylinder(1.5, 5, V(XC + 8, YT, ZT), V(1, 0, 0)), '#6b5b95')
-add('T1_plug_next', box(-2.4, 2.4, -1.8, 1.8, Z_SR + SR_L + 9, Z_SR + SR_L + 13), '#d9c79a')
-# the other ten leads to the next joint, cut short here: 4 x 48 V, 4 x GND, RS-485 A and B
-for i, col in enumerate(['#c62828'] * 4 + ['#4a4f57'] * 4 + ['#7a4fb0', '#e6e6e6']):
-    x, y = polar(3.2, 36 * i); add('wire_out_%d' % i, cyl(.6, Z_SR + SR_L, Z_SR + SR_L + 6, x, y), col)
+    add('T1_out' + n, wire(.6, twist(Z_SR + SR_L, Z_SR + SR_L + 9, side, lambda q, u, v: (u, YO + v, q)), (0, 0, 1), (0, 0, 1), 20, V(1, 0, 0), 8), T1[side < 0])
+# P_T1 = Molex Micro-Lock Plus 1.25 mm inline, 2-pin. Socket housing 505565-0201 is 4.5 x 4.12 x 6.1 mm (distributor data),
+# the plug housing 214525 is a stand-in: its drawing was not available.
+def micro(x0, x1): return box(x0, x1, YT - 2.25, YT + 2.25, ZT - 2.06, ZT + 2.06)
+add('T1_socket_in', cut(micro(XC, XC + 6.1), box(XC - 1, XC + 1.5, YT - 1.6, YT + 1.6, ZT - .9, ZT + .9)), '#3b3f46'); add('T1_plug_prev', micro(XC + 6.1, XC + 12.1), '#d9c79a')
+add('T1_cable_prev', Part.makeCylinder(1.5, 5, V(XC + 12.1, YT, ZT), V(1, 0, 0)), '#6b5b95')
+add('T1_plug_next', cut(box(-2.25, 2.25, YO - 2.06, YO + 2.06, Z_OUT + 7.5, Z_OUT + 13.5), box(-1.6, 1.6, YO - .9, YO + .9, Z_OUT, Z_OUT + 9)), '#d9c79a')
+# J1 plug of the next joint, Pico-Lock 504051-0601, pin 1 at x = +3.75, with the other ten slip-ring leads: 4 x 48 V, 4 x GND, RS-485
+YP, ZP = 2.6, Z_OUT + 9
+add('plug_J1_next', fuse(box(-5.8, 5.8, YP - .98, YP + .97, ZP, ZP + 6.4), box(-6.475, 6.475, YP - .63, YP + .57, ZP, ZP + 2.05)), '#d9c79a')
+for i, x in enumerate((-4.11, -3.39, -2.61, -1.89, -1.11, -.39, .39, 1.11, 2.25, 3.75)):
+    add('wire_out_%d' % i, cyl(.6, Z_OUT, ZP, x, YP), '#c62828' if x < -1.5 else '#4a4f57' if x < 1.5 else '#7a4fb0' if x < 3 else '#e6e6e6')
 # phase wires, 0.5 mm solid: motor pad, down, half-hole in the board edge, folded onto the back pad and soldered there
 def rod(d, pts):
     out = []
@@ -185,39 +258,52 @@ for n, y, hx, hy, ex, ey in (('C', -3.5, -14.21, -4.81, -13.4, -4.7), ('B', .4, 
     add('wire_phase_' + n, rod(.5, [(-13.9, y, Z_MOT + .4), (-13.9, y, 2.6), (hx, hy, .6), (hx, hy, -PCB_T - .3), (ex, ey, -PCB_T - .3)]), '#d98032')
 
 # --- assembly: names, groups, the turning joint -------------------------------
-asm = mcad.Assembly('Compact joint: GL30 motor, drive board, magnet tube, slip ring, 100BASE-T1 pair', tolerance_mm=.05)
-STILL, TURNS = [asm.group(n) for n in ('Stands still', 'Turns with the output')]
-G = {n: asm.group(n, STILL) for n in ('Board', 'Housing and cover', 'Screws', 'Cables', '100BASE-T1 in')}
-G.update({n: asm.group(n, TURNS) for n in ('100BASE-T1 out', 'Leads to next joint')})
+asm = mcad.Assembly('Compact joint: GL30 motor, 4:1 gearbox, drive board, slip ring, 100BASE-T1 pair', tolerance_mm=.05)
+STILL, SPIN, PLAN, TURNS = [asm.group(n) for n in ('Stands still', 'Turns with the motor', 'Planets', 'Turns with the output')]
+GR = {n: asm.group(n, STILL) for n in ('Board', 'Housing and cover', 'Gear case', 'Screws', 'Cables', '100BASE-T1 in')}
+GR.update({n: asm.group(n, TURNS) for n in ('100BASE-T1 out', 'Leads to next joint')})
 # part: (shown name, group, bought or stand-in)
 INFO = {
-    'housing': ('Housing', G['Housing and cover'], 0), 'back_cover': ('Back cover', G['Housing and cover'], 0),
-    'board_pcb': ('Drive board', G['Board'], 1), 'board_components': ('Board components', G['Board'], 1),
-    'board_encoder': ('Encoder MAQ600A', G['Board'], 1), 'board_connectors': ('J1 and J2 headers', G['Board'], 1),
-    'plug_J1_input': ('J1 plug', G['Cables'], 1), 'plug_J2_output': ('J2 plug', G['Cables'], 1),
-    'motor_stator': ('GL30 stator', STILL, 1), 'motor_rotor': ('GL30 rotor', TURNS, 1),
+    'housing': ('Housing', GR['Housing and cover'], 0), 'back_cover': ('Back cover', GR['Housing and cover'], 0),
+    'board_pcb': ('Drive board', GR['Board'], 1), 'board_components': ('Board components', GR['Board'], 1),
+    'board_encoder': ('Encoder MAQ600A', GR['Board'], 1), 'board_connectors': ('J1 and J2 headers', GR['Board'], 1),
+    'plug_J1_input': ('J1 plug', GR['Cables'], 1), 'plug_J2_output': ('J2 plug', GR['Cables'], 1),
+    'motor_stator': ('GL30 stator', STILL, 1), 'motor_rotor': ('GL30 rotor', SPIN, 1), 'gear_sun': ('Sun gear, 22 teeth', SPIN, 0),
+    'gear_case': ('Gear case with ring gear, 66 teeth', GR['Gear case'], 0), 'bearing_cap': ('Bearing cap', GR['Gear case'], 0),
+    'bearing_6705_in': ('Bearing 6705, inner', GR['Gear case'], 1), 'bearing_6705_out': ('Bearing 6705, outer', GR['Gear case'], 1),
+    'bearing_spacer': ('Bearing spacer', TURNS, 0), 'carrier': ('Planet carrier', TURNS, 0),
     'core_tube': ('Core tube 4.5/4.0', STILL, 0), 'core_coupler': ('Core coupler', STILL, 0), 'slipring_stub': ('Slip ring, still end', STILL, 1),
     'output_tube': ('Output tube 5.5/5.0', TURNS, 0), 'magnet_N': ('Ring magnet, north half', TURNS, 1), 'magnet_S': ('Ring magnet, south half', TURNS, 1),
-    'T1_socket_in': ('P_T1 socket (stand-in)', G['100BASE-T1 in'], 1), 'T1_plug_prev': ('P_T1 plug from previous joint (stand-in)', G['100BASE-T1 in'], 1),
-    'T1_cable_prev': ('Shielded pair from previous joint', G['100BASE-T1 in'], 1), 'T1_plug_next': ('P_T1 plug to next joint (stand-in)', G['100BASE-T1 out'], 1),
-    'output_hub': ('Output hub (stand-in for next link)', TURNS, 0), 'slipring_body': ('Slip ring M125-12, body', TURNS, 1)}
+    'T1_socket_in': ('P_T1 socket, 505565-0201', GR['100BASE-T1 in'], 1), 'T1_plug_prev': ('P_T1 plug from previous joint, 214525 (stand-in)', GR['100BASE-T1 in'], 1),
+    'T1_cable_prev': ('Shielded pair from previous joint', GR['100BASE-T1 in'], 1), 'T1_plug_next': ('P_T1 plug to next joint, 214525 (stand-in)', GR['100BASE-T1 out'], 1),
+    'plug_J1_next': ('J1 plug for next joint, 504051-0601', GR['Leads to next joint'], 1),
+    'output_flange': ('Output flange', TURNS, 0), 'slipring_body': ('Slip ring M125-12, body', TURNS, 1)}
 NET = {'#e6e6e6': 'RS485 B', '#7a4fb0': 'RS485 A', '#4a4f57': 'GND', '#c62828': '48 V'}
-ID, turning = {}, []
-for k, (shape, colour) in parts.items():
+ID, moves = {}, {}
+for k, (shape, colour, place) in parts.items():
     if k in INFO: name, group, ref = INFO[k]
-    elif k.startswith('screw_'): name, group, ref = k.replace('_', ' '), G['Screws'], 1
-    elif k.startswith('wire_J1'): name, group, ref = 'J1 wire ' + NET[colour], G['Cables'], 1
-    elif k.startswith('T1_'): name, group, ref = 'T1 ' + k[-1], G['100BASE-T1 in' if k.startswith('T1_in') else '100BASE-T1 out'], 1
-    elif k.startswith('wire_out'): name, group, ref = 'Lead ' + NET[colour], G['Leads to next joint'], 1
-    elif k.startswith('wire_J2'): name, group, ref = 'J2 lead ' + NET[colour], G['Cables'], 1
-    else: name, group, ref = 'Phase wire ' + k[-1], G['Cables'], 1
-    ID[k] = asm.part(name, shape, color=colour, group=group, reference=bool(ref))
-    if group in (TURNS, G['100BASE-T1 out'], G['Leads to next joint']): turning.append(k)
+    elif k.startswith('screw_'):
+        with_ = SPIN if '_sun_' in k else TURNS if '_flange_' in k else GR['Screws']
+        name, group, ref = k.replace('_', ' '), with_, 1
+    elif k.startswith('gear_planet'): name, group, ref = 'Planet gear, 22 teeth', PLAN, 0
+    elif k.startswith('planet_'): name, group, ref = ('Planet bearings, 2 x MR63' if 'bearing' in k else 'Planet pin'), TURNS, 'bearing' in k
+    elif k.startswith('wire_J1'): name, group, ref = 'J1 wire ' + NET[colour], GR['Cables'], 1
+    elif k.startswith('T1_'): name, group, ref = 'T1 ' + k[-1], GR['100BASE-T1 in' if k.startswith('T1_in') else '100BASE-T1 out'], 1
+    elif k.startswith('wire_out'): name, group, ref = 'Lead ' + NET[colour], GR['Leads to next joint'], 1
+    elif k.startswith('wire_J2'): name, group, ref = 'J2 lead ' + NET[colour], GR['Cables'], 1
+    else: name, group, ref = 'Phase wire ' + k[-1], GR['Cables'], 1
+    ID[k] = asm.part(name, shape, color=colour, group=group, reference=bool(ref), place=place)
+    moves[k] = 'motor_rotor' if group == SPIN else 'planet' if group == PLAN else 'carrier' if group in (TURNS, GR['100BASE-T1 out'], GR['Leads to next joint']) else 'housing'
 
 asm.ground(ID['housing'])
-asm.revolute('Output', ID['motor_stator'], ID['motor_rotor'])
-for k in parts:
-    if k not in ('housing', 'motor_rotor'): asm.fixed(ID['motor_rotor' if k in turning else 'housing'], ID[k])
+asm.revolute('Motor', ID['motor_stator'], ID['motor_rotor'])
+asm.revolute('Output', ID['gear_case'], ID['carrier'])
+for k, base in moves.items():
+    if base != 'planet' and k not in ('housing', 'motor_rotor', 'carrier'): asm.fixed(ID[base], ID[k])
+asm.couple('Output', {'Motor': 1 / RATIO}, efficiency=.9, name='Planetary stage')          # 0.9 is an estimate
+for i, a in enumerate(gears.angles):
+    asm.revolute('Planet %d' % (i + 1), ID['carrier'], ID['gear_planet_%d' % i], origin=(*polar(ORBIT, a), Z_G0))
+    asm.couple('Planet %d' % (i + 1), {'Motor': -SUN / PLANET, 'Output': SUN / PLANET}, name='Planet %d rolls' % (i + 1))
 
 # --- checks -------------------------------------------------------------------
 for k in ('plug_J1_input', 'plug_J2_output'):
@@ -234,5 +320,17 @@ sweep = fuse(box(-5.8, 5.8, 4.05 - 4.3, 6.1, zb, zb + 1.95), box(-6.475, 6.475, 
 for k in ('board_components', 'board_pcb', 'output_tube', 'core_tube', 'magnet_N', 'magnet_S'):
     v = parts[k][0].common(sweep).Volume
     if v > .003: asm.check([ID['plug_J2_output'], ID[k]], 'J2 plug brushes %s while sliding out' % ('R4' if k == 'board_components' else k), round(v, 3), 'mm3', v < .05)
-asm.note('Slider Output turns rotor, output tube, magnet, hub and slip-ring body together. Speed limit is the slip ring, 250 rpm.')
-asm.note('Small board parts are drawn as plain blocks. Hub, housing, cover and tubes are own shapes, no supplier chosen.')
+# gears, all steel. Limits are usual handbook values for plain C45: 140 MPa at the tooth root (load reverses), 530 MPa on the flank.
+PEAK, STEEL = .28, (206e3, .3)      # motor peak torque, N m
+force = PEAK * 1e3 / NPL * 1.3 / sun_g.rb           # 1.3: planets never share evenly
+root = max(G.root_stress(g, force)['local'] for g in (sun_g, planet_g, ring_g))
+flank = gears.sun_mesh.contact_stress(force, *STEEL)['pitch']
+asm.check([ID['gear_sun'], ID['gear_planet_0']], 'Tooth root at motor peak 0.28 N m (limit 140 MPa)', round(root, 1), 'MPa', root < 140)
+asm.check([ID['gear_sun'], ID['gear_planet_0']], 'Tooth flank at motor peak 0.28 N m (limit 530 MPa)', round(flank), 'MPa', flank < 530)
+poles, lost = 7, math.degrees((gears.sun_mesh.backlash + gears.ring_mesh.backlash) / sun_g.r)
+asm.check([ID['carrier'], ID['board_encoder']], 'Ratio x 7 pole pairs, whole number so the output encoder can run the motor', RATIO * poles, '', RATIO * poles == int(RATIO * poles))
+asm.check([ID['carrier'], ID['board_encoder']], 'Motor angle error from gear play, electrical (limit 15)', round(lost * poles, 1), 'deg', lost * poles < 15)
+for a, b_, gap in (('motor_rotor', 'gear_case', .25), ('gear_sun', 'output_tube', .3), ('gear_sun', 'carrier', .25), ('output_flange', 'bearing_cap', .3), ('carrier', 'bearing_cap', .3), ('gear_case', 'plug_J1_input', .2)):
+    asm.clearance(ID[a], ID[b_], gap)
+asm.note('Slider Motor turns rotor and sun; planets and output follow at 4:1. Speed limit is the slip ring: 250 rpm out, 1000 rpm at the motor.')
+asm.note('Small board parts are drawn as plain blocks. Gears, case, housing, cover and tubes are own shapes, no supplier chosen.')
