@@ -1402,3 +1402,90 @@ From the gate-drive review (DRV8328 SLVSFF3C, IQE022N06LM5CGSC rev 2.0):
 ![](d75_report.png)
 
 DRC 0 / 0 unconnected / 0 parity. `pcbstudio check` passes. JLCPCB HDI passes.
+
+## D76: USB-C replaced by RS-485 on Molex Pico-Lock, with wire pads
+
+J1 (top, upstream) and J2 (bottom, downstream) are now Molex 504050-0691 (JLC C563981), back to back at 12 o'clock.
+Removed: both USB4110 connectors, D1, D4, R6-R9, R14, R61-R63, the DISCO_BUS nets, and the USB4110 rules in
+`compact.kicad_dru`.
+
+- **Wire pads.** The Molex land pattern is unchanged. Two extra 2.1 x 5.4 mm pads (48 V and GND) sit under the body,
+  so heavy wires can be soldered on instead of the connector. Mask open, no paste, 0.205 mm mask strip to the pins.
+  Silkscreen marks 48V, GND and pin 1 on both sides.
+- **Transceivers.** U12 (J1) and U13 (J2) are THVD2450DRBR (JLC C2878080), each with 120 Ω across A/B at the chip,
+  100 nF at VCC and a 10 kΩ pull-down on DE.
+- **USB** is only on two 0.5 mm test pads, J14 (DP) and J15 (DM), for first programming.
+
+| Chip | D | R | DE | /RE |
+|---|---|---|---|---|
+| U12 (J1, upstream) | GPIO0 | GPIO1 | GPIO2 | GPIO3 |
+| U13 (J2, downstream) | GPIO24 (UART1 TX) | GPIO25 (UART1 RX) | GPIO23 | GPIO22 |
+
+U13 was first planned on GPIO4, 5, 6 and 8. Those pins face away from U13, and the tracks would have crossed the
+board and cut the ground pours. GPIO22-25 are next to U13 and were free. GPIO4, 5, 6, 8 and 21 are unconnected.
+GPIO7 (nFAULT) is unchanged.
+
+The A/B pairs are 0.15 mm wide with a 0.25 mm gap: IN 20.7 / 20.3 mm on In1, OUT 21.2 / 20.2 mm on In4. They are
+about 120 Ω where the outer layer is clear. Component pads and U3's decoupling ground still cover 46 % of IN and 21 %
+of OUT, and there they are about 85-95 Ω.
+
+## D77: 48 V straight across the top (J1 pin order reversed)
+
+J1's 48 V pins now sit on the FET side, directly above J2's, so the current no longer goes around the connector.
+
+| Pin | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| J1 | IN_B | IN_A | GND | GND | 48 V | 48 V |
+| J2 | 48 V | 48 V | GND | GND | OUT_A | OUT_B |
+
+**The cable between joints must be crossed: 1-6, 2-5, 3-4.** A straight cable puts 48 V on the RS-485 pins.
+
+- J1 uses its own footprint, `Molex_Pico-Lock_504050-0691_WirePads_48V-Pin5-6`.
+- The 48 V wire pads are joined by 21 filled through vias at 0.83 mm pitch, which leaves ground copper between the
+  antipads on In2 and In3. 12 more through vias and 45 F.Cu-In1 microvias join the layers left of the pads.
+- The GND wire pads are joined by 24 filled through vias.
+- Right of the 48 V pads, In1 and In4 are ground again, except a 2.1 mm In1 feed to U4 and C25. D5 is fed on F.Cu.
+
+Calculated resistance at 80 °C, 35 µm copper on all layers:
+
+| Path | Before the reversal | Now | Target |
+|---|---|---|---|
+| J1 to FETs | 1.18 mΩ | 0.63 mΩ | 1.1 mΩ |
+| J2 to FETs | 0.86 mΩ | 0.74 mΩ | 1.2 mΩ |
+| J1 to J2 | 0.61 mΩ | 0.09 mΩ | 0.15 mΩ |
+| GND to R3-R5 | 0.50 mΩ | 0.41 mΩ | 0.5 mΩ |
+
+The project's second solver reads higher on the FET path: it gave 1.53 mΩ for J1 to FETs before the reversal and
+0.96 mΩ now, which also meets the target.
+
+Estimated temperature rise from this copper alone, in still air without a housing: about 0.1 K for 6 A passing
+through J1 to J2, and 19 K for 15 A into the bulk capacitors. With 15 µm inner copper, 15 A gives about 32 K.
+
+## D78: FETs, encoder and bulk capacitors
+
+- **Q1-Q6 → IQE018N06NM6CGATMA1** (60 V, 1.8 mΩ max at 10 V), same footprint. JLC field empty and
+  `Sourcing = global`, as in D73. This is a normal-level gate with more gate charge than the IQE022, and D75's
+  245 ns dead time was chosen for the IQE022, so check the dead time on the first board.
+- **U6 → MAQ600AGQE-0000-AEC1-Z** (JLC C49381606). Its TEST pin (10) now goes to GNDD.
+- **C25, C30-C32 → GRM32EC72A106KE05L** (JLC C576517).
+
+## D79: Routing, ground and ERC clean-up
+
+- R11/R12 sit next to U4 pin 9, so BUCK_FB is short and stays on F.Cu. The In1 VOUT spur is gone, and C23 is on a
+  VOUT pour with three vias.
+- /nSLEEP no longer runs under H1. VDDA, /VBUS_SENSE and SenseCGained are simpler. There are no segments under
+  0.05 mm, and no off-angle tracks.
+- The /nFAULT microvia at (160.55, 104.2) stays: it is the only connection to U3 pin 10.
+- GND and GNDD are each one connected piece. Every piece above 0.5 mm² has at least two vias, except the 0.6 mm²
+  GNDD pad copper at C28/C29.
+- D5, C47, C48, C49 and R78 moved slightly to make room. H1-H4, Q1-Q6, C30-C32, R3-R5, U1, U3 and U6 did not move,
+  and the phase, shunt and capacitor-to-drain copper is identical to before.
+- ERC went from 12 errors to 0 (power flags, one bus name, two pin types).
+
+![](d76_report.png)
+
+The report covers D76-D79 together. pcb-studio and the 3D models were not available for this change, so its DRC
+numbers come from kicad-cli and it has no 3D panels.
+
+DRC (kicad-cli) 0 errors / 0 unconnected / 0 parity, 1 warning that was there before (U3 library footprint). A scratch
+copy of the rules with 0.2 mm hole clearance for every hole also gives 0 hole-clearance errors.
