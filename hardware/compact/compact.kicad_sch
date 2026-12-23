@@ -4218,6 +4218,18 @@
 		(uuid "0714d84f-fabd-465c-9952-c29e6f45bb8d")
 	)
 	(no_connect
+		(at 158.75 96.52)
+		(uuid "298ab799-ceb6-466f-b20a-91d1f410f29a")
+	)
+	(no_connect
+		(at 158.75 91.44)
+		(uuid "37102e31-e500-49e3-a3f7-f18589c47bc5")
+	)
+	(no_connect
+		(at 158.75 101.6)
+		(uuid "4b06455e-7e56-48f8-a2ed-2367b3e1c5c0")
+	)
+	(no_connect
 		(at 96.52 99.06)
 		(uuid "4b783255-3de2-4465-bedc-30c5823152c1")
 	)
@@ -4252,6 +4264,10 @@
 	(no_connect
 		(at 96.52 96.52)
 		(uuid "c1ab07b2-427f-499d-8549-156291c8ce2d")
+	)
+	(no_connect
+		(at 158.75 93.98)
+		(uuid "f793d7ce-1050-4ce2-858f-a1ba65fc2cc3")
 	)
 	(bus_entry
 		(at 179.07 119.38)
@@ -14060,14 +14076,6 @@
 			)
 		)
 	)
-	(no_connect
-		(at 158.75 137.16)
-		(uuid "c240ebaf-45b1-4776-bb06-10af3fa5a1a4")
-	)
-	(no_connect
-		(at 158.75 139.7)
-		(uuid "7f45a7a0-4f92-4673-838d-fe53452cc806")
-	)
 	(text "Mounting Hardware (R=12.80mm bolt circle)\nH1-H3: M1.6 NPTH 1.8mm drill, 3.5mm head keepout\nH4: 1.5mm dowel pin NPTH 1.55mm drill"
 		(exclude_from_sim no)
 		(at 215.90 22.86 0)
@@ -14391,16 +14399,14 @@
 	(label "RS485_IN_DE" (at 177.8 86.36 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "63d85ac4-4484-59d9-b884-6ab801f21317"))
 	(wire (pts (xy 158.75 88.9) (xy 177.8 88.9)) (stroke (width 0) (type default)) (uuid "d0198fa3-fd68-5f29-b43f-253988e891fc"))
 	(label "RS485_IN_nRE" (at 177.8 88.9 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "06c40582-036f-578f-b160-857c1669a568"))
-	(wire (pts (xy 158.75 91.44) (xy 177.8 91.44)) (stroke (width 0) (type default)) (uuid "58ee8e2f-1227-5d24-8bf8-48fb1c539307"))
-	(label "RS485_OUT_TX" (at 177.8 91.44 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "eaa56cff-c84a-5328-a363-c93d1bad5260"))
-	(wire (pts (xy 158.75 93.98) (xy 177.8 93.98)) (stroke (width 0) (type default)) (uuid "4423aa61-3567-5117-ab97-51a496a59d4a"))
-	(label "RS485_OUT_RX" (at 177.8 93.98 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "eb429c59-d043-507d-b4da-e23b068339c4"))
-	(wire (pts (xy 158.75 96.52) (xy 177.8 96.52)) (stroke (width 0) (type default)) (uuid "52bb2379-0312-5708-a2fb-18f45c5322a6"))
-	(label "RS485_OUT_DE" (at 177.8 96.52 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "37dfae67-a6b7-5305-bb03-03e9297cec89"))
-	(wire (pts (xy 158.75 101.6) (xy 177.8 101.6)) (stroke (width 0) (type default)) (uuid "87d3b3c3-b3d1-5678-9b67-35673f780fa9"))
-	(label "RS485_OUT_nRE" (at 177.8 101.6 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d28d879b-d1ec-56dc-b427-94dcd3206fa5"))
-	(no_connect (at 158.75 142.24) (uuid "40aaca1f-2196-5550-bcf2-455f892e61fd"))
-	(no_connect (at 158.75 144.78) (uuid "d208d221-e646-5841-b2c8-10f167c543cc"))
+	(wire (pts (xy 158.75 142.24) (xy 177.8 142.24)) (stroke (width 0) (type default)) (uuid "92d703d3-c058-5a3b-8cb2-4f71c8553a53"))
+	(label "RS485_OUT_TX" (at 177.8 142.24 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c0fd63f1-4996-5ead-8219-cacb08c1a9a0"))
+	(wire (pts (xy 158.75 144.78) (xy 177.8 144.78)) (stroke (width 0) (type default)) (uuid "8d24d4b7-7266-5197-a2c0-01d12e55907b"))
+	(label "RS485_OUT_RX" (at 177.8 144.78 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "76958aaa-6b98-5021-802d-8bdfa76fa7a5"))
+	(wire (pts (xy 158.75 139.7) (xy 177.8 139.7)) (stroke (width 0) (type default)) (uuid "bffe5371-726c-5fb6-8f0f-369128fc5e73"))
+	(label "RS485_OUT_DE" (at 177.8 139.7 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f501799e-3235-50da-b0b2-2e9214025998"))
+	(wire (pts (xy 158.75 137.16) (xy 177.8 137.16)) (stroke (width 0) (type default)) (uuid "532ee5e7-0c97-584c-a158-d546de429cac"))
+	(label "RS485_OUT_nRE" (at 177.8 137.16 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d1658315-f70a-525f-9743-7568a3cdfafc"))
 	(label "USB_DP" (at 177.8 68.58 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "b088cf07-ed75-5a47-aa77-a0d523399d0a"))
 	(symbol
 		(lib_id "Connector:Conn_01x01_Pin")
