@@ -1,22 +1,16 @@
-"""Joint stack for hardware/compact: CubeMars GL30 + board + magnet tube + slip ring.
+"""Compact joint: CubeMars GL30 motor, drive board, magnet tube and slip ring. Shown by Crew's M-CAD viewer.
 
-Run from the repo root:
-  kicad-cli pcb export step --subst-models -f -o /tmp/compact_board.step hardware/compact/compact.kicad_pcb
-  xvfb-run -a freecad hardware/mech/stack.py      (freecadcmd works too, without colours)
-Makes OUT/compact_stack.step, one STL per part and report.json (collisions, gaps).
-Exit code is 1 if parts collide.
+The board comes from KiCad. After a board change, from the repo root:
+  kicad-cli pcb export step --subst-models -f -o hardware/mech/compact_board.step hardware/compact/compact.kicad_pcb
+hardware/mech/compact_stack.step is this assembly for other CAD programs (M-CAD tool export_step_bom makes a new one).
 
 Frame: board centre is the origin, board top face is z = 0, +z points at the motor
 and the output, +y is 12 o'clock (J1/J2), +x is 3 o'clock (encoder).
 """
-import os, math, json
-import FreeCAD as App, Part, Import, MeshPart
+import math
+import FreeCAD as App, Part
 from FreeCAD import Vector as V
-
-HERE = os.path.dirname(os.path.abspath(__file__))
-BOARD = os.environ.get('BOARD_STEP', '/tmp/compact_board.step')
-OUT = os.environ.get('OUT', '/tmp/compact_stack')
-os.makedirs(OUT, exist_ok=True)
+import mcad
 
 # --- numbers to change ------------------------------------------------------
 GAP_TOP = 3.0        # board top to housing floor (tallest top part is 2.5)
@@ -49,22 +43,39 @@ def cut(a, *b): return a.cut(Part.makeCompound(list(b)))
 def polar(r, deg): return r * math.cos(math.radians(deg)), r * math.sin(math.radians(deg))
 def wire(d, pts, t0, t1):
     c = Part.BSplineCurve(); c.interpolate(Points=[V(*p) for p in pts], InitialTangent=V(*t0), FinalTangent=V(*t1))
-    return Part.Wire([c.toShape()]).makePipeShell([Part.Wire([Part.makeCircle(d / 2, V(*pts[0]), V(*t0))])], True, True)
+    rings = []          # twelve-sided, nine sections: a true sweep needs 60 times the triangles
+    for k in range(9):
+        u = c.FirstParameter + (c.LastParameter - c.FirstParameter) * k / 8
+        t = V(*c.tangent(u)[0]); e = (V(1, 0, 0) - t * t.x).normalize(); f = t.cross(e)
+        rings.append(Part.makePolygon([c.value(u) + (e * math.cos(a) + f * math.sin(a)) * (d / 2) for a in [math.pi * q / 6 for q in range(12)] + [0]]))
+    return Part.makeLoft(rings, True, True)
 
 
 parts = {}      # name -> (shape, colour)
 def add(name, shape, colour): parts[name] = (shape, colour)
 
+def plain(s):
+    """Board part as a block along its own sides, unless it is far from a block. Keeps the viewer's mesh small, never too small for the collision check."""
+    side = max((f for f in s.Faces if isinstance(f.Surface, Part.Plane) and abs(f.normalAt(0, 0).z) < .01), key=lambda f: f.Area, default=None)
+    if side is None: return s
+    n = side.normalAt(0, 0); a = math.degrees(math.atan2(n.y, n.x)); o, z = V(0, 0, 0), V(0, 0, 1)
+    t = s.copy(); t.rotate(o, z, -a); q = t.BoundBox
+    if s.Volume < .7 * q.XLength * q.YLength * q.ZLength: return s
+    t = box(q.XMin, q.XMax, q.YMin, q.YMax, q.ZMin, q.ZMax); t.rotate(o, z, a)
+    return t
+
+
 # board, moved from KiCad page coordinates
-b = Part.read(BOARD); b.translate(V(-150, 100, -1.595))
+b = mcad.step('../hardware/mech/compact_board.step'); b.translate(V(-150, 100, -1.595))
 grp = {'pcb': [], 'connectors': [], 'encoder': [], 'components': []}
 big = max(b.Solids, key=lambda s: s.Volume)
 for s in b.Solids:
+    if s.BoundBox.ZLength < .02: continue       # printing on the packages
     c = s.BoundBox.Center
     k = 'pcb' if s is big or s.isSame(big) else \
         'connectors' if abs(c.x) < 6.8 and c.y > 5.8 and s.BoundBox.ZLength < 2.2 else \
         'encoder' if math.hypot(c.x - 7.5, c.y) < 1.7 and c.z > 0 else 'components'
-    grp[k].append(s)
+    grp[k].append(plain(s) if k == 'components' else s)
 for k, col in (('pcb', '#1f6b45'), ('connectors', '#f1ead8'), ('encoder', '#e4572e'), ('components', '#3b3f46')):
     add('board_' + k, Part.makeCompound(grp[k]), col)
 
@@ -75,7 +86,7 @@ plug_out = fuse(box(-5.8, 5.8, 4.05, 10.45, zb, zb + 1.95), box(-6.475, 6.475, 4
 add('plug_J1_input', plug_in, '#d9c79a'); add('plug_J2_output', plug_out, '#d9c79a')
 
 # motor: file axis is x, back face at -11.2; turned so the phase pads face the board's phase edge
-m = Part.read(os.path.join(HERE, 'vendor', 'cubemars_gl30_kv290.step'))
+m = mcad.step('../hardware/mech/vendor/cubemars_gl30_kv290.step')
 m.transformShape(App.Matrix(0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, Z_MOT + 11.2, 0, 0, 0, 1))
 m.rotate(V(0, 0, 0), V(0, 0, 1), 90)
 s = sorted(m.Solids, key=lambda s: -s.Volume)
@@ -139,55 +150,51 @@ for i, (x, col) in enumerate(sorted(src, key=lambda q: abs(q[0]))):
     tx, ty = min(free[:4], key=lambda p: abs(p[0] - x * .4)); free.remove((tx, ty))
     add('wire_J2_%d' % i, fuse(wire(.68, [(x, 4.0, zc), (tx, ty, 1.5)], (0, -6, 0), (0, 0, 6)), cyl(.68, 1.5, Z_SR - 1, tx, ty)), col)
 for i, x in enumerate((-3.75, -2.25, -.75, .75, 2.25, 3.75)):
-    add('wire_J1_%d' % i, Part.makeCylinder(.55, 11, V(x, 14.95, zt + .98), V(0, 1, 0)), ('#e6e6e6', '#7a4fb0', '#4a4f57', '#4a4f57', '#c62828', '#c62828')[i])
+    add('wire_J1_%d' % i, Part.makeCylinder(.55, 11, V(x, 14.95, zt + .98), V(0, 1, 0)), ('#c62828', '#c62828', '#4a4f57', '#4a4f57', '#7a4fb0', '#e6e6e6')[i])     # pin 1 is at x = +3.75 on both sides
 for i, y in enumerate((-3, 0, 3)):
     add('wire_phase_%d' % i, wire(1.1, [(-13.6, y, Z_MOT + .45), (-13.9 - .5 * (y == 0), y * 1.6, .1)], (0, 0, -4), (0, 0, -4)), '#d98032')
 
-# --- collision check --------------------------------------------------------
-OK = [('screw_', 'motor'), ('screw_', 'housing'), ('screw_', 'back_cover'), ('screw_', 'output_hub'), ('plug_', 'board_connectors'),
-      ('wire_', 'wire_'), ('wire_phase', 'motor'), ('wire_phase', 'board'), ('wire_J2', 'slipring_stub'), ('wire_J2', 'core_coupler'), ('board_', 'board_'),
-      ('motor_', 'motor_'), ('magnet_', 'magnet_')]
-def allowed(a, b): return any((a.startswith(p) and b.startswith(q)) or (b.startswith(p) and a.startswith(q)) for p, q in OK)
-hits, n = [], sorted(parts)
-for i, a in enumerate(n):
-    for b_ in n[i + 1:]:
-        A, B = parts[a][0], parts[b_][0]
-        if allowed(a, b_) or not A.BoundBox.intersect(B.BoundBox): continue
-        for sa in A.Solids:
-            for sb in B.Solids:
-                if sa.BoundBox.intersect(sb.BoundBox):
-                    v = sa.common(sb).Volume
-                    if v > .003: hits.append((a, b_, round(v, 3), [round(q, 1) for q in sa.common(sb).BoundBox.Center]))
-gap = lambda a, b_: round(parts[a][0].distToShape(parts[b_][0])[0], 2)
-rep = {'z': dict(end=Z_END, cover=Z_COV, motor=Z_MOT, rotor=Z_ROT, tube_end=Z_TE, sr0=Z_SR, sr1=Z_SR + SR_L), 'hits': hits,
-       'gaps': {'%s | %s' % p: gap(*p) for p in [('magnet_N', 'board_pcb'), ('magnet_N', 'board_encoder'), ('magnet_S', 'board_components'), ('magnet_N', 'plug_J2_output'),
-                ('output_tube', 'core_tube'), ('output_tube', 'motor_rotor'), ('output_tube', 'motor_stator'), ('housing', 'board_components'), ('housing', 'board_pcb'),
-                ('back_cover', 'board_components'), ('back_cover', 'plug_J2_output'), ('housing', 'plug_J1_input'), ('screw_M3x4_0', 'board_encoder'), ('core_tube', 'plug_J2_output')]}}
-# J2 plug pulled 4.3 mm toward the centre, cover off: only the wires may be in the way
-sweep = fuse(box(-5.8, 5.8, 4.05 - 4.3, 6.1, zb, zb + 1.95), box(-6.475, 6.475, 4.05 - 4.3, 6.1, zb + .35, zb + 1.55))
-rep['plug_travel'] = {k: (round(sh.common(sweep).Volume, 3), str(sh.common(sweep).BoundBox)) for k, (sh, c_) in parts.items()
-                      if not k.startswith(('plug_J2', 'wire_J2', 'back_cover', 'screw_M1', 'board_connectors')) and sh.BoundBox.intersect(sweep.BoundBox) and sh.common(sweep).Volume > .003}
-json.dump(rep, open(os.path.join(OUT, 'report.json'), 'w'), indent=1)
+# --- assembly: names, groups, the turning joint -------------------------------
+asm = mcad.Assembly('Compact joint: GL30 motor, drive board, magnet tube, slip ring', tolerance_mm=.05)
+STILL, TURNS = [asm.group(n) for n in ('Stands still', 'Turns with the output')]
+G = {n: asm.group(n, STILL) for n in ('Board', 'Housing and cover', 'Screws', 'Cables')}
+# part: (shown name, group, bought or stand-in)
+INFO = {
+    'housing': ('Housing', G['Housing and cover'], 0), 'back_cover': ('Back cover', G['Housing and cover'], 0),
+    'board_pcb': ('Drive board', G['Board'], 1), 'board_components': ('Board components', G['Board'], 1),
+    'board_encoder': ('Encoder MAQ600A', G['Board'], 1), 'board_connectors': ('J1 and J2 headers', G['Board'], 1),
+    'plug_J1_input': ('J1 plug', G['Cables'], 1), 'plug_J2_output': ('J2 plug', G['Cables'], 1),
+    'motor_stator': ('GL30 stator', STILL, 1), 'motor_rotor': ('GL30 rotor', TURNS, 1),
+    'core_tube': ('Core tube 4.5/4.0', STILL, 0), 'core_coupler': ('Core coupler', STILL, 0), 'slipring_stub': ('Slip ring, still end', STILL, 1),
+    'output_tube': ('Output tube 5.5/5.0', TURNS, 0), 'magnet_N': ('Ring magnet, north half', TURNS, 1), 'magnet_S': ('Ring magnet, south half', TURNS, 1),
+    'output_hub': ('Output hub (stand-in for next link)', TURNS, 0), 'slipring_body': ('Slip ring M125-12, body', TURNS, 1)}
+NET = {'#e6e6e6': 'RS485 B', '#7a4fb0': 'RS485 A', '#4a4f57': 'GND', '#c62828': '48 V'}
+ID = {}
+for k, (shape, colour) in parts.items():
+    if k in INFO: name, group, ref = INFO[k]
+    elif k.startswith('screw_'): name, group, ref = k.replace('_', ' '), G['Screws'], 1
+    elif k.startswith('wire_J1'): name, group, ref = 'J1 wire ' + NET[colour], G['Cables'], 1
+    elif k.startswith('wire_J2'): name, group, ref = 'J2 lead ' + NET[colour], G['Cables'], 1
+    else: name, group, ref = 'Phase wire', G['Cables'], 1
+    ID[k] = asm.part(name, shape, color=colour, group=group, reference=bool(ref))
 
-doc = App.newDocument('stack'); objs = []
-for k, (sh, col) in parts.items():
-    o = doc.addObject('Part::Feature', k.replace('.', '_')); o.Label = k; o.Shape = sh; objs.append(o)
-    MeshPart.meshFromShape(Shape=sh, LinearDeflection=.03, AngularDeflection=.35).write(os.path.join(OUT, k + '.stl'))
-if App.GuiUp:      # colours only survive with the GUI module: xvfb-run -a freecad stack.py
-    import ImportGui
-    for o in objs: o.ViewObject.ShapeColor = tuple(int(parts[o.Label][1][i:i + 2], 16) / 255 for i in (1, 3, 5))
-    ImportGui.export(objs, os.path.join(OUT, 'compact_stack.step'))
-else: Import.export(objs, os.path.join(OUT, 'compact_stack.step'))
-# half models for the section pictures: x keeps x >= 0, y keeps y >= 0
-for ax, keep in (('x', box(0, 40, -40, 40, -40, 80)), ('y', box(-40, 40, 0, 40, -40, 80))):
-    os.makedirs(os.path.join(OUT, 'sec_' + ax), exist_ok=True)
-    for k, (sh, col) in parts.items():
-        out = []
-        for q in sh.Solids:
-            bb = q.BoundBox; lo, hi = (bb.XMin, bb.XMax) if ax == 'x' else (bb.YMin, bb.YMax)
-            if lo >= 0 or k.startswith('wire_J2'): out.append(q)
-            elif hi > 0: out += q.common(keep).Solids
-        if out: MeshPart.meshFromShape(Shape=Part.makeCompound(out), LinearDeflection=.03, AngularDeflection=.35).write(os.path.join(OUT, 'sec_' + ax, k + '.stl'))
-json.dump({k: c for k, (s_, c) in parts.items()}, open(os.path.join(OUT, 'colours.json'), 'w'))
-print('DONE', len(parts), 'parts; collisions:', len(hits), flush=True)
-os._exit(bool(hits))
+asm.ground(ID['housing'])
+turning = [k for k in parts if k in INFO and INFO[k][1] == TURNS]
+asm.revolute('Output', ID['motor_stator'], ID['motor_rotor'])
+for k in parts:
+    if k not in ('housing', 'motor_rotor'): asm.fixed(ID['motor_rotor' if k in turning else 'housing'], ID[k])
+
+# --- checks -------------------------------------------------------------------
+for k in ('plug_J1_input', 'plug_J2_output'):
+    asm.allow_overlap(ID['board_connectors'], ID[k], 'plugged in; the plug is drawn as a plain block')
+asm.allow_overlap(ID['wire_J2_6'], ID['wire_J2_7'], 'soft leads, drawn without squeezing')
+for a, b_, gap in (('magnet_N', 'board_pcb', .4), ('magnet_N', 'board_encoder', 1.4), ('output_tube', 'motor_stator', .2), ('output_tube', 'core_tube', .2),
+                   ('back_cover', 'plug_J2_output', .4), ('housing', 'board_components', .4), ('housing', 'board_pcb', .05)):       # last one: locating pin in its hole, the wall is 0.25 away
+    asm.clearance(ID[a], ID[b_], gap)
+# J2 plug pulled 4.3 mm toward the centre, cover off
+sweep = fuse(box(-5.8, 5.8, 4.05 - 4.3, 6.1, zb, zb + 1.95), box(-6.475, 6.475, 4.05 - 4.3, 6.1, zb + .35, zb + 1.55))
+for k in ('board_components', 'board_pcb', 'output_tube', 'core_tube', 'magnet_N', 'magnet_S'):
+    v = parts[k][0].common(sweep).Volume
+    if v > .003: asm.check([ID['plug_J2_output'], ID[k]], 'J2 plug brushes %s while sliding out' % ('R4' if k == 'board_components' else k), round(v, 3), 'mm3', v < .05)
+asm.note('Slider Output turns rotor, output tube, magnet, hub and slip-ring body together. Speed limit is the slip ring, 250 rpm.')
+asm.note('Small board parts are drawn as plain blocks. Hub, housing, cover and tubes are own shapes, no supplier chosen.')
