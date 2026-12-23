@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Compact Drive: Wiring Harness and Board Layout</title>
+</head>
+<body>
+<main class="doc-shell">
+<header class="doc-header" data-crew-id="doc-header" data-crew-label="Document Header">
+<div class="doc-kicker">Betz Compact Ø30 mm · 22 December 2026</div>
+<h1>Wiring Harness and Board Layout</h1>
+<p class="doc-subtitle">Each joint gets one slip ring and two connectors. Power and RS-485 pass through the motor board. Wrist video and touch data run on a separate 100BASE-T1 pair that never touches the board. The motor connector is a Pico-Lock 6-pin, with pads underneath for soldering heavier wires instead. The slip ring is the one choice still open.</p>
+<div class="doc-meta"><span class="doc-pill is-ok">Architecture decided</span><span class="doc-pill is-ok">Motor connector decided</span><span class="doc-pill is-warn">Slip ring open</span><span class="doc-pill is-info">J2 being turned to face the hole</span></div>
+</header>
+<section class="doc-section" data-crew-id="sec-status" data-crew-label="1. Decisions">
+<h2>1. What is decided and what is open</h2>
+<div class="doc-table-wrap" data-crew-id="tbl-decisions" data-crew-label="Decision Table"><table class="doc-table"><thead><tr><th>Topic</th><th>Status</th><th>Decision</th></tr></thead><tbody><tr><td>Board size</td><td>Decided</td><td>Ø30.0 mm outside, Ø10.0 mm bore, one board. Mounting screws may move.</td></tr><tr><td>Motor bus</td><td>Decided</td><td>RS-485, repeated at every joint by <code>RP2354A</code> and two <code>THVD2450</code> transceivers. One core runs the motor, the other handles bus traffic. Sized for 8–10 motors.</td></tr><tr><td>Wrist data</td><td>Decided</td><td>100BASE-T1, 100 Mbps. Enough for compressed video and touch data.</td></tr><tr><td>Rotating joints</td><td>Decided</td><td>Slip rings, so no single cable can run the length of the arm.</td></tr><tr><td>Wrist data path</td><td>Decided</td><td>Its own two-contact cable-to-cable connector, bypassing the motor board.</td></tr><tr><td>Motor connector J1/J2</td><td>Decided</td><td>Molex Pico-Lock 1.5 mm 6-pin, <code>504050-0691</code>, with a wide solder pad for 48 V and another for ground. See section 3.</td></tr><tr><td>Slip ring part</td><td><strong>Open</strong></td><td>8 equal rings, or 6 rings with two heavy power rings. See section 2.</td></tr></tbody></table></div><div class="doc-callout is-info" data-crew-id="callout-builds" data-crew-label="Two Builds From One Board"><strong>One board, two builds</strong>
+<p>Fit the connector for arms that stay under 6 A at 48 V. For 15 A bursts, leave it off and solder wires to the wide pads. The whole arm draws about 150 W in steady use, which is 3.1 A.</p></div>
+</section>
+<section class="doc-section" data-crew-id="sec-harness" data-crew-label="2. Wiring Harness">
+<h2>2. Wiring harness</h2>
+<p>The slip-ring leads split in two at each joint. One branch plugs into the motor board and leaves from its other side. The other joins cable to cable.</p><figure class="doc-figure" data-crew-id="fig-arm-topology" data-crew-label="Figure 1: Arm Topology">
+<svg viewBox="0 0 920 436" role="img" aria-label="End-to-end robot arm wiring harness topology from base host through Joint 1 and Joint 2 to N slip rings to wrist end-effector, showing Motor RS-485 branch through actuator PCBs and 100BASE-T1 cable-to-cable bypass with optional snap-in repeater">
+          <title>End-to-End Arm Wiring Harness Topology (Base to Wrist Across Slip Rings)</title>
+
+          <!-- Background panel frames -->
+          <rect x="14" y="54" width="136" height="278" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="82" y="42" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700" font-family="var(--font-mono)">BASE / HOST</text>
+
+          <rect x="184" y="54" width="242" height="278" rx="10" fill="var(--surface)" fill-opacity="0.45" stroke="var(--border)" stroke-dasharray="5 4" stroke-width="1.3" />
+          <text x="305" y="42" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700" font-family="var(--font-mono)">JOINT 1 (PASSIVE T1 BYPASS)</text>
+
+          <rect x="462" y="54" width="262" height="278" rx="10" fill="var(--surface)" fill-opacity="0.45" stroke="var(--border)" stroke-dasharray="5 4" stroke-width="1.3" />
+          <text x="593" y="42" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700" font-family="var(--font-mono)">JOINT 2..N (SNAP-IN REPEATER)</text>
+
+          <rect x="760" y="54" width="146" height="278" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="833" y="42" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700" font-family="var(--font-mono)">WRIST / EOAT</text>
+
+          <!-- Base internal modules -->
+          <rect x="28" y="76" width="108" height="58" rx="6" fill="var(--surface2)" stroke="var(--danger)" stroke-width="1.3" />
+          <text x="82" y="100" text-anchor="middle" fill="var(--danger)" font-size="10.5" font-weight="700" font-family="var(--font-mono)">48 V PSU</text>
+          <text x="82" y="117" text-anchor="middle" fill="var(--muted)" font-size="9.5">VBUS + GND</text>
+
+          <rect x="28" y="152" width="108" height="60" rx="6" fill="var(--surface2)" stroke="var(--accent)" stroke-width="1.3" />
+          <text x="82" y="177" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700" font-family="var(--font-mono)">RS-485 HOST</text>
+          <text x="82" y="194" text-anchor="middle" fill="var(--muted)" font-size="9.5">12–20 Mbps Cut-Thru</text>
+
+          <rect x="28" y="244" width="108" height="66" rx="6" fill="var(--surface2)" stroke="var(--ok)" stroke-width="1.3" />
+          <text x="82" y="270" text-anchor="middle" fill="var(--ok)" font-size="10.5" font-weight="700" font-family="var(--font-mono)">100BASE-T1</text>
+          <text x="82" y="287" text-anchor="middle" fill="var(--muted)" font-size="9.5">Host Media Conv.</text>
+
+          <!-- Joint 1 PCB -->
+          <rect x="198" y="76" width="118" height="136" rx="8" fill="var(--surface2)" stroke="var(--border-strong)" stroke-width="1.4" />
+          <text x="257" y="96" text-anchor="middle" fill="var(--text)" font-size="10.2" font-weight="700" font-family="var(--font-mono)">Ø30 MOTOR PCB #1</text>
+          <rect x="198" y="106" width="14" height="86" rx="2" fill="var(--warn)" fill-opacity="0.28" stroke="var(--warn)" stroke-width="1.1" />
+          <text x="205" y="152" text-anchor="middle" fill="var(--warn)" font-size="8.5" font-weight="700" font-family="var(--font-mono)">J1</text>
+          <rect x="302" y="106" width="14" height="86" rx="2" fill="var(--warn)" fill-opacity="0.28" stroke="var(--warn)" stroke-width="1.1" />
+          <text x="309" y="152" text-anchor="middle" fill="var(--warn)" font-size="8.5" font-weight="700" font-family="var(--font-mono)">J2</text>
+          <text x="257" y="128" text-anchor="middle" fill="var(--danger)" font-size="9.2" font-family="var(--font-mono)">VBUS / GND Pour</text>
+          <rect x="220" y="144" width="74" height="44" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.1" />
+          <text x="257" y="162" text-anchor="middle" fill="var(--accent)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">RP2354A</text>
+          <text x="257" y="177" text-anchor="middle" fill="var(--muted)" font-size="8.5">2× THVD1450</text>
+          <text x="257" y="203" text-anchor="middle" fill="var(--muted)" font-size="8.5">Active RS-485 Regen</text>
+
+          <!-- Joint 1 Cable-to-Cable T1 Connector -->
+          <rect x="224" y="256" width="66" height="40" rx="6" fill="var(--surface2)" stroke="var(--ok)" stroke-width="1.5" />
+          <line x1="257" y1="256" x2="257" y2="296" stroke="var(--ok)" stroke-dasharray="3 2" stroke-width="1.2" />
+          <text x="257" y="273" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">P_T1 2P</text>
+          <text x="257" y="287" text-anchor="middle" fill="var(--muted)" font-size="8.5">Cable-to-Cable</text>
+          <text x="257" y="314" text-anchor="middle" fill="var(--muted)" font-size="8.8">Bypasses PCB #1</text>
+
+          <!-- Joint 1 Slip Ring -->
+          <rect x="346" y="76" width="68" height="234" rx="8" fill="var(--surface2)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <line x1="380" y1="98" x2="380" y2="300" stroke="var(--warn)" stroke-dasharray="4 3" stroke-width="1.5" />
+          <text x="380" y="92" text-anchor="middle" fill="var(--warn)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">SLIP RING 1</text>
+          <text x="363" y="305" text-anchor="middle" fill="var(--muted)" font-size="8">STAT</text>
+          <text x="397" y="305" text-anchor="middle" fill="var(--muted)" font-size="8">ROT</text>
+          <!-- Brush dots inside SR1 -->
+          <circle cx="380" cy="116" r="3.5" fill="var(--danger)" />
+          <circle cx="380" cy="136" r="3.5" fill="var(--muted)" />
+          <circle cx="380" cy="176" r="3.5" fill="var(--accent)" />
+          <circle cx="380" cy="276" r="3.5" fill="var(--ok)" />
+
+          <!-- Joint 2..N PCB -->
+          <rect x="476" y="76" width="118" height="136" rx="8" fill="var(--surface2)" stroke="var(--border-strong)" stroke-width="1.4" />
+          <text x="535" y="96" text-anchor="middle" fill="var(--text)" font-size="10.2" font-weight="700" font-family="var(--font-mono)">Ø30 MOTOR PCB #N</text>
+          <rect x="476" y="106" width="14" height="86" rx="2" fill="var(--warn)" fill-opacity="0.28" stroke="var(--warn)" stroke-width="1.1" />
+          <text x="483" y="152" text-anchor="middle" fill="var(--warn)" font-size="8.5" font-weight="700" font-family="var(--font-mono)">J1</text>
+          <rect x="580" y="106" width="14" height="86" rx="2" fill="var(--warn)" fill-opacity="0.28" stroke="var(--warn)" stroke-width="1.1" />
+          <text x="587" y="152" text-anchor="middle" fill="var(--warn)" font-size="8.5" font-weight="700" font-family="var(--font-mono)">J2</text>
+          <text x="535" y="128" text-anchor="middle" fill="var(--danger)" font-size="9.2" font-family="var(--font-mono)">VBUS / GND Pour</text>
+          <rect x="498" y="144" width="74" height="44" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.1" />
+          <text x="535" y="162" text-anchor="middle" fill="var(--accent)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">RP2354A</text>
+          <text x="535" y="177" text-anchor="middle" fill="var(--muted)" font-size="8.5">2× THVD1450</text>
+          <text x="535" y="203" text-anchor="middle" fill="var(--muted)" font-size="8.5">Active RS-485 Regen</text>
+
+          <!-- Optional Snap-in Repeater on Joint 2..N -->
+          <rect x="480" y="242" width="110" height="66" rx="7" fill="var(--ok)" fill-opacity="0.12" stroke="var(--ok)" stroke-dasharray="4 3" stroke-width="1.5" />
+          <text x="535" y="261" text-anchor="middle" fill="var(--ok)" font-size="9.3" font-weight="700" font-family="var(--font-mono)">OPT. T1 REPEATER</text>
+          <text x="535" y="276" text-anchor="middle" fill="var(--text)" font-size="9" font-family="var(--font-mono)">2× DP83TC812</text>
+          <text x="535" y="291" text-anchor="middle" fill="var(--muted)" font-size="8.4">Snaps into P_T1</text>
+          <text x="535" y="302" text-anchor="middle" fill="var(--muted)" font-size="8.2">(every 2nd joint)</text>
+          <!-- Tiny power tap arrow for optional repeater -->
+          <line x1="535" y1="212" x2="535" y2="242" stroke="var(--warn)" stroke-dasharray="2 2" stroke-width="1.2" />
+          <text x="541" y="231" fill="var(--warn)" font-size="8.2" font-family="var(--font-mono)">3.3V/48V tap</text>
+
+          <!-- Joint N Slip Ring -->
+          <rect x="640" y="76" width="68" height="234" rx="8" fill="var(--surface2)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <line x1="674" y1="98" x2="674" y2="300" stroke="var(--warn)" stroke-dasharray="4 3" stroke-width="1.5" />
+          <text x="674" y="92" text-anchor="middle" fill="var(--warn)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">SLIP RING N</text>
+          <text x="657" y="305" text-anchor="middle" fill="var(--muted)" font-size="8">STAT</text>
+          <text x="691" y="305" text-anchor="middle" fill="var(--muted)" font-size="8">ROT</text>
+          <circle cx="674" cy="116" r="3.5" fill="var(--danger)" />
+          <circle cx="674" cy="136" r="3.5" fill="var(--muted)" />
+          <circle cx="674" cy="176" r="3.5" fill="var(--accent)" />
+          <circle cx="674" cy="276" r="3.5" fill="var(--ok)" />
+
+          <!-- Wrist internal modules -->
+          <rect x="774" y="76" width="118" height="58" rx="6" fill="var(--surface2)" stroke="var(--danger)" stroke-width="1.3" />
+          <text x="833" y="100" text-anchor="middle" fill="var(--danger)" font-size="10.2" font-weight="700" font-family="var(--font-mono)">48 V → 5/12 V</text>
+          <text x="833" y="117" text-anchor="middle" fill="var(--muted)" font-size="9.2">Wrist Power</text>
+
+          <rect x="774" y="152" width="118" height="60" rx="6" fill="var(--surface2)" stroke="var(--accent)" stroke-width="1.3" />
+          <text x="833" y="177" text-anchor="middle" fill="var(--accent)" font-size="10.2" font-weight="700" font-family="var(--font-mono)">GRIPPER / IO</text>
+          <text x="833" y="194" text-anchor="middle" fill="var(--muted)" font-size="9.2">RS-485 End Node</text>
+
+          <rect x="774" y="244" width="118" height="66" rx="6" fill="var(--surface2)" stroke="var(--ok)" stroke-width="1.3" />
+          <text x="833" y="269" text-anchor="middle" fill="var(--ok)" font-size="10.2" font-weight="700" font-family="var(--font-mono)">WRIST SOC / CAM</text>
+          <text x="833" y="286" text-anchor="middle" fill="var(--muted)" font-size="9.2">H.265 Video + Tactile</text>
+          <text x="833" y="300" text-anchor="middle" fill="var(--muted)" font-size="8.6">100BASE-T1 (100 Mbps)</text>
+
+          <!-- Wiring Runs: Base -> Joint 1 -->
+          <line x1="136" y1="96" x2="198" y2="116" stroke="var(--danger)" stroke-width="2.6" />
+          <line x1="136" y1="116" x2="198" y2="136" stroke="var(--muted)" stroke-width="2.4" />
+          <line x1="136" y1="176" x2="198" y2="176" stroke="var(--accent)" stroke-width="2.2" />
+          <line x1="136" y1="276" x2="224" y2="276" stroke="var(--ok)" stroke-width="2.4" />
+
+          <!-- Wiring Runs: PCB #1 -> Slip Ring 1 -->
+          <line x1="316" y1="116" x2="376" y2="116" stroke="var(--danger)" stroke-width="2.6" />
+          <line x1="316" y1="136" x2="376" y2="136" stroke="var(--muted)" stroke-width="2.4" />
+          <line x1="316" y1="176" x2="376" y2="176" stroke="var(--accent)" stroke-width="2.2" />
+          <line x1="290" y1="276" x2="376" y2="276" stroke="var(--ok)" stroke-width="2.4" />
+
+          <!-- Wiring Runs: Slip Ring 1 -> Joint 2..N -->
+          <line x1="384" y1="116" x2="476" y2="116" stroke="var(--danger)" stroke-width="2.6" />
+          <line x1="384" y1="136" x2="476" y2="136" stroke="var(--muted)" stroke-width="2.4" />
+          <line x1="384" y1="176" x2="476" y2="176" stroke="var(--accent)" stroke-width="2.2" />
+          <line x1="384" y1="276" x2="480" y2="276" stroke="var(--ok)" stroke-width="2.4" />
+          <text x="444" y="109" text-anchor="middle" fill="var(--muted)" font-size="9" font-family="var(--font-mono)">Link 1</text>
+
+          <!-- Wiring Runs: PCB #N -> Slip Ring N -->
+          <line x1="594" y1="116" x2="670" y2="116" stroke="var(--danger)" stroke-width="2.6" />
+          <line x1="594" y1="136" x2="670" y2="136" stroke="var(--muted)" stroke-width="2.4" />
+          <line x1="594" y1="176" x2="670" y2="176" stroke="var(--accent)" stroke-width="2.2" />
+          <line x1="590" y1="276" x2="670" y2="276" stroke="var(--ok)" stroke-width="2.4" />
+
+          <!-- Wiring Runs: Slip Ring N -> Wrist -->
+          <line x1="678" y1="116" x2="774" y2="98" stroke="var(--danger)" stroke-width="2.6" />
+          <line x1="678" y1="136" x2="774" y2="118" stroke="var(--muted)" stroke-width="2.4" />
+          <line x1="678" y1="176" x2="774" y2="176" stroke="var(--accent)" stroke-width="2.2" />
+          <line x1="678" y1="276" x2="774" y2="276" stroke="var(--ok)" stroke-width="2.4" />
+
+          <!-- Legend Bar -->
+          <rect x="14" y="356" width="892" height="64" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+          <line x1="34" y1="380" x2="64" y2="380" stroke="var(--danger)" stroke-width="3" />
+          <text x="72" y="384" fill="var(--text)" font-size="10.2" font-family="var(--font-mono)">VBUS (+48 V, 2× parallel)</text>
+
+          <line x1="292" y1="380" x2="322" y2="380" stroke="var(--muted)" stroke-width="3" />
+          <text x="330" y="384" fill="var(--text)" font-size="10.2" font-family="var(--font-mono)">GND (Return + Slip-Ring EMI Barrier)</text>
+
+          <line x1="588" y1="380" x2="618" y2="380" stroke="var(--accent)" stroke-width="2.6" />
+          <text x="626" y="384" fill="var(--text)" font-size="10.2" font-family="var(--font-mono)">RS-485 A/B (Active regen @ every PCB)</text>
+
+          <line x1="34" y1="404" x2="64" y2="404" stroke="var(--ok)" stroke-width="2.8" />
+          <text x="72" y="408" fill="var(--text)" font-size="10.2" font-family="var(--font-mono)">100BASE-T1 ± (100 Ω STP · Cable-to-Cable bypass · Optional snap-in 2×DP83TC812 repeater for &gt;2 slip rings)</text>
+        </svg>
+<figcaption class="doc-caption">Figure 1: The whole arm, base to wrist. Every motor board repeats RS-485. The 100BASE-T1 pair goes straight past, with a repeater added where the chain is long.</figcaption>
+</figure><figure class="doc-figure" data-crew-id="fig-joint-detail" data-crew-label="Figure 2: One Joint and Ring Order">
+<svg viewBox="0 0 920 500" role="img" aria-label="Detailed single-joint Y-split wiring harness diagram showing upstream 8-wire pigtail splitting into J1 6-pin motor connector and P_T1 2-pin cable-to-cable connector, actuator PCB pass-through to J2, and exact 8-ring slip ring ordering with GND barrier">
+          <title>Single-Joint Y-Split Wire Harness &amp; 8-Ring Slip-Ring Ordering</title>
+
+          <!-- Upstream Rotor Bundle -->
+          <rect x="16" y="138" width="126" height="148" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4" />
+          <text x="79" y="160" text-anchor="middle" fill="var(--text)" font-size="10.2" font-weight="700" font-family="var(--font-mono)">UPSTREAM LINK</text>
+          <text x="79" y="176" text-anchor="middle" fill="var(--muted)" font-size="9">From Joint N-1 Rotor</text>
+          <text x="79" y="196" text-anchor="middle" fill="var(--danger)" font-size="9.2" font-family="var(--font-mono)">2× VBUS (+48V)</text>
+          <text x="79" y="213" text-anchor="middle" fill="var(--muted)" font-size="9.2" font-family="var(--font-mono)">2× GND</text>
+          <text x="79" y="230" text-anchor="middle" fill="var(--accent)" font-size="9.2" font-family="var(--font-mono)">2× RS-485 A/B</text>
+          <text x="79" y="247" text-anchor="middle" fill="var(--ok)" font-size="9.2" font-family="var(--font-mono)">2× T1± (100Ω STP)</text>
+          <text x="79" y="271" text-anchor="middle" fill="var(--muted)" font-size="8.5">24 AWG power wires</text>
+
+          <!-- Y-Split Boot -->
+          <polygon points="142,190 176,172 176,252 142,234" fill="var(--surface2)" stroke="var(--border-strong)" stroke-width="1.3" />
+          <text x="159" y="216" text-anchor="middle" fill="var(--text)" font-size="8.8" font-weight="700" font-family="var(--font-mono)">Y</text>
+          <text x="159" y="268" text-anchor="middle" fill="var(--muted)" font-size="8.5">Y-Breakout</text>
+
+          <!-- Upper Branch: Actuator PCB -->
+          <rect x="234" y="42" width="234" height="222" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="351" y="64" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700" font-family="var(--font-mono)">Ø30.0 mm ACTUATOR PCB</text>
+          <text x="351" y="79" text-anchor="middle" fill="var(--muted)" font-size="9">J1 (F.Cu UPSTREAM) ↔ J2 (B.Cu DOWNSTREAM)</text>
+
+          <!-- J1 Plug / Header -->
+          <rect x="220" y="94" width="52" height="154" rx="5" fill="var(--surface2)" stroke="var(--warn)" stroke-width="1.4" />
+          <text x="246" y="109" text-anchor="middle" fill="var(--warn)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">J1 IN</text>
+          <text x="246" y="128" text-anchor="middle" fill="var(--danger)" font-size="8.5" font-family="var(--font-mono)">6: VBUS</text>
+          <text x="246" y="146" text-anchor="middle" fill="var(--danger)" font-size="8.5" font-family="var(--font-mono)">5: VBUS</text>
+          <text x="246" y="168" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">4: GND</text>
+          <text x="246" y="186" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">3: GND</text>
+          <text x="246" y="212" text-anchor="middle" fill="var(--accent)" font-size="8.5" font-family="var(--font-mono)">2: 485_A</text>
+          <text x="246" y="232" text-anchor="middle" fill="var(--accent)" font-size="8.5" font-family="var(--font-mono)">1: 485_B</text>
+
+          <!-- J2 Plug / Header -->
+          <rect x="430" y="94" width="52" height="154" rx="5" fill="var(--surface2)" stroke="var(--warn)" stroke-width="1.4" />
+          <text x="456" y="109" text-anchor="middle" fill="var(--warn)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">J2 OUT</text>
+          <text x="456" y="128" text-anchor="middle" fill="var(--danger)" font-size="8.5" font-family="var(--font-mono)">6: VBUS</text>
+          <text x="456" y="146" text-anchor="middle" fill="var(--danger)" font-size="8.5" font-family="var(--font-mono)">5: VBUS</text>
+          <text x="456" y="168" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">4: GND</text>
+          <text x="456" y="186" text-anchor="middle" fill="var(--muted)" font-size="8.5" font-family="var(--font-mono)">3: GND</text>
+          <text x="456" y="212" text-anchor="middle" fill="var(--accent)" font-size="8.5" font-family="var(--font-mono)">2: 485_A</text>
+          <text x="456" y="232" text-anchor="middle" fill="var(--accent)" font-size="8.5" font-family="var(--font-mono)">1: 485_B</text>
+
+          <!-- Internal PCB paths -->
+          <line x1="272" y1="134" x2="430" y2="134" stroke="var(--danger)" stroke-width="3" />
+          <text x="351" y="126" text-anchor="middle" fill="var(--danger)" font-size="8.6" font-family="var(--font-mono)">VBUS copper + motor</text>
+          <line x1="272" y1="174" x2="430" y2="174" stroke="var(--muted)" stroke-width="3" />
+          <text x="351" y="167" text-anchor="middle" fill="var(--muted)" font-size="8.6" font-family="var(--font-mono)">Solid GND Plane (In3.Cu)</text>
+
+          <rect x="292" y="196" width="118" height="46" rx="6" fill="var(--surface2)" stroke="var(--accent)" stroke-width="1.2" />
+          <text x="351" y="215" text-anchor="middle" fill="var(--accent)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">U12 → RP2354A → U13</text>
+          <text x="351" y="231" text-anchor="middle" fill="var(--muted)" font-size="8.4">120 Ω Term · Active Cut-Thru</text>
+          <line x1="272" y1="219" x2="292" y2="219" stroke="var(--accent)" stroke-width="2" />
+          <line x1="410" y1="219" x2="430" y2="219" stroke="var(--accent)" stroke-width="2" />
+
+          <!-- Lower Branch: Dedicated 100BASE-T1 Cable-to-Cable Connector -->
+          <rect x="278" y="308" width="146" height="74" rx="8" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.6" />
+          <line x1="351" y1="308" x2="351" y2="382" stroke="var(--ok)" stroke-dasharray="4 3" stroke-width="1.3" />
+          <text x="314" y="328" text-anchor="middle" fill="var(--ok)" font-size="9.4" font-weight="700" font-family="var(--font-mono)">P_T1 PLUG</text>
+          <text x="388" y="328" text-anchor="middle" fill="var(--ok)" font-size="9.4" font-weight="700" font-family="var(--font-mono)">P_T1 RECP</text>
+          <text x="314" y="348" text-anchor="middle" fill="var(--text)" font-size="8.6" font-family="var(--font-mono)">1: T1+</text>
+          <text x="314" y="365" text-anchor="middle" fill="var(--text)" font-size="8.6" font-family="var(--font-mono)">2: T1−</text>
+          <text x="388" y="348" text-anchor="middle" fill="var(--text)" font-size="8.6" font-family="var(--font-mono)">1: T1+</text>
+          <text x="388" y="365" text-anchor="middle" fill="var(--text)" font-size="8.6" font-family="var(--font-mono)">2: T1−</text>
+          <text x="351" y="398" text-anchor="middle" fill="var(--ok)" font-size="9" font-family="var(--font-mono)">2-Pin Cable-to-Cable (TE MATEnet / Micro-Lock Plus)</text>
+
+          <!-- Y-Split wires to J1 and P_T1 -->
+          <path d="M 176 184 C 198 184, 198 134, 220 134" fill="none" stroke="var(--danger)" stroke-width="2.6" />
+          <path d="M 176 202 C 198 202, 198 174, 220 174" fill="none" stroke="var(--muted)" stroke-width="2.4" />
+          <path d="M 176 220 C 198 220, 198 220, 220 220" fill="none" stroke="var(--accent)" stroke-width="2.2" />
+          <path d="M 176 240 C 216 240, 212 344, 278 344" fill="none" stroke="var(--ok)" stroke-width="2.2" />
+          <path d="M 176 246 C 210 246, 206 361, 278 361" fill="none" stroke="var(--ok)" stroke-dasharray="5 3" stroke-width="2.0" />
+
+          <!-- 8-Ring Slip Ring Detailed Stack -->
+          <rect x="540" y="42" width="218" height="352" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.6" />
+          <text x="649" y="64" text-anchor="middle" fill="var(--warn)" font-size="11" font-weight="700" font-family="var(--font-mono)">8-RING SLIP RING (EMI ORDER)</text>
+          <text x="594" y="84" text-anchor="middle" fill="var(--muted)" font-size="8.6" font-family="var(--font-mono)">STATOR SIDE</text>
+          <text x="704" y="84" text-anchor="middle" fill="var(--muted)" font-size="8.6" font-family="var(--font-mono)">ROTOR SIDE</text>
+
+          <!-- 8 Individual Ring Bars -->
+          <rect x="556" y="96" width="186" height="24" rx="4" fill="var(--danger)" fill-opacity="0.18" stroke="var(--danger)" stroke-width="1.1" />
+          <text x="564" y="112" fill="var(--danger)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">R1 · VBUS (+48V)</text>
+
+          <rect x="556" y="126" width="186" height="24" rx="4" fill="var(--danger)" fill-opacity="0.18" stroke="var(--danger)" stroke-width="1.1" />
+          <text x="564" y="142" fill="var(--danger)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">R2 · VBUS (+48V)</text>
+
+          <rect x="556" y="164" width="186" height="24" rx="4" fill="var(--surface2)" stroke="var(--muted)" stroke-width="1.2" />
+          <text x="564" y="180" fill="var(--text)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">R3 · GND (BARRIER)</text>
+
+          <rect x="556" y="194" width="186" height="24" rx="4" fill="var(--surface2)" stroke="var(--muted)" stroke-width="1.2" />
+          <text x="564" y="210" fill="var(--text)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">R4 · GND (BARRIER)</text>
+
+          <rect x="556" y="234" width="186" height="24" rx="4" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="1.1" />
+          <text x="564" y="250" fill="var(--accent)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">R5 · RS-485 A</text>
+
+          <rect x="556" y="264" width="186" height="24" rx="4" fill="var(--accent)" fill-opacity="0.15" stroke="var(--accent)" stroke-width="1.1" />
+          <text x="564" y="280" fill="var(--accent)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">R6 · RS-485 B</text>
+
+          <rect x="556" y="318" width="186" height="24" rx="4" fill="var(--ok)" fill-opacity="0.16" stroke="var(--ok)" stroke-width="1.2" />
+          <text x="564" y="334" fill="var(--ok)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">R7 · 100BASE-T1 (+)</text>
+
+          <rect x="556" y="348" width="186" height="24" rx="4" fill="var(--ok)" fill-opacity="0.16" stroke="var(--ok)" stroke-width="1.2" />
+          <text x="564" y="364" fill="var(--ok)" font-size="9.2" font-weight="700" font-family="var(--font-mono)">R8 · 100BASE-T1 (−)</text>
+
+          <!-- Wires from J2 & P_T1 into Slip Ring Stator -->
+          <path d="M 482 126 C 512 126, 514 108, 556 108" fill="none" stroke="var(--danger)" stroke-width="2.2" />
+          <path d="M 482 142 C 512 142, 514 138, 556 138" fill="none" stroke="var(--danger)" stroke-width="2.2" />
+          <path d="M 482 166 C 512 166, 514 176, 556 176" fill="none" stroke="var(--muted)" stroke-width="2.2" />
+          <path d="M 482 184 C 512 184, 514 206, 556 206" fill="none" stroke="var(--muted)" stroke-width="2.2" />
+          <path d="M 482 212 C 516 212, 516 246, 556 246" fill="none" stroke="var(--accent)" stroke-width="2.0" />
+          <path d="M 482 232 C 514 232, 514 276, 556 276" fill="none" stroke="var(--accent)" stroke-width="2.0" />
+          <path d="M 424 344 C 482 344, 496 330, 556 330" fill="none" stroke="var(--ok)" stroke-width="2.2" />
+          <path d="M 424 361 C 482 361, 496 360, 556 360" fill="none" stroke="var(--ok)" stroke-dasharray="5 3" stroke-width="2.0" />
+
+          <!-- Rotor Exit to Joint N+1 -->
+          <rect x="802" y="138" width="102" height="148" rx="8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4" />
+          <text x="853" y="160" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">TO JOINT N+1</text>
+          <text x="853" y="176" text-anchor="middle" fill="var(--muted)" font-size="8.8">Rotor Pigtail</text>
+          <rect x="814" y="190" width="78" height="36" rx="5" fill="var(--surface2)" stroke="var(--warn)" stroke-width="1.2" />
+          <text x="853" y="206" text-anchor="middle" fill="var(--warn)" font-size="8.8" font-weight="700" font-family="var(--font-mono)">J1 PLUG (6P)</text>
+          <text x="853" y="219" text-anchor="middle" fill="var(--muted)" font-size="8">Power + RS-485</text>
+          <rect x="814" y="236" width="78" height="36" rx="5" fill="var(--surface2)" stroke="var(--ok)" stroke-width="1.2" />
+          <text x="853" y="252" text-anchor="middle" fill="var(--ok)" font-size="8.8" font-weight="700" font-family="var(--font-mono)">P_T1 PLUG (2P)</text>
+          <text x="853" y="265" text-anchor="middle" fill="var(--muted)" font-size="8">100BASE-T1 ±</text>
+
+          <!-- Rotor wires exiting Slip Ring to Next Joint -->
+          <path d="M 742 123 C 776 123, 772 198, 814 198" fill="none" stroke="var(--danger)" stroke-width="2.5" />
+          <path d="M 742 191 C 774 191, 774 208, 814 208" fill="none" stroke="var(--muted)" stroke-width="2.4" />
+          <path d="M 742 261 C 776 261, 776 218, 814 218" fill="none" stroke="var(--accent)" stroke-width="2.2" />
+          <path d="M 742 345 C 782 345, 776 254, 814 254" fill="none" stroke="var(--ok)" stroke-width="2.4" />
+
+          <!-- Bottom engineering notes strip -->
+          <rect x="16" y="420" width="888" height="66" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2" />
+          <text x="32" y="442" fill="var(--warn)" font-size="10.2" font-weight="700" font-family="var(--font-mono)">KEY HARNESS RULES:</text>
+          <text x="172" y="442" fill="var(--text)" font-size="10">1) Keep R3–R4 GND between 48V VBUS and data rings.  2) Keep T1± untwisted tails &lt; 10 mm at slip ring &amp; P_T1.</text>
+          <text x="32" y="464" fill="var(--text)" font-size="10">3) Above 6 A: leave the J1/J2 connectors off, solder 16–18 AWG to the wire pads, and use the 6-ring slip ring with 10–15 A power rings.</text>
+        </svg>
+<figcaption class="doc-caption">Figure 2: One joint, drawn with the 6-pin connector and an 8-ring slip ring. The wire build uses the same order on a 6-ring slip ring with two heavy power rings.</figcaption>
+</figure><div class="doc-grid-2"><div class="doc-card" data-crew-id="card-rings" data-crew-label="Slip Ring Rules"><h3>Slip ring</h3><ul><li>Put the ground rings between the 48 V rings and the data rings.</li><li>Connector build: 8 equal rings work. Each 48 V ring carries half the current, so 6 A needs rings rated above 3 A.</li><li>Wire build: use the 6-ring type with 10–15 A power rings. Ordinary 2–5 A rings would cancel the benefit of thicker wire.</li><li>The base joint carries the current for every joint after it, so size that ring first.</li><li>Ask for a twisted pair on RS-485 and a 100 Ω shielded twisted pair on 100BASE-T1.</li></ul></div><div class="doc-card" data-crew-id="card-t1" data-crew-label="100BASE-T1 Rules"><h3>100BASE-T1 pair</h3><ul><li>Keep untwisted ends under 10 mm at the slip ring and at the connector.</li><li>Keep the pair away from motor phase wires and 48 V. Bond its shield at one end of each segment.</li><li>Plan on direct connection across 1–2 slip rings. This is an estimate until tested.</li><li>For longer arms, plug a small repeater board into <code>P_T1</code> at every second joint: two <code>DP83TC812</code> chips back to back. It needs its own supply from 48 V. No repeater has been designed yet.</li></ul></div></div><div class="doc-table-wrap" data-crew-id="tbl-harness-parts" data-crew-label="Harness Parts"><table class="doc-table"><thead><tr><th>Segment</th><th>Part</th><th>Wire</th></tr></thead><tbody><tr><td>Motor connector</td><td>Molex Pico-Lock 1.5 mm 6-pin, <code>504050-0691</code>. Ready-made cable <code>15132-06xx</code> fits as it is</td><td>24 AWG; 2× 48 V, 2× ground, RS-485 A/B</td></tr><tr><td>Soldered wires, instead of the connector</td><td>Straight onto the wide pads and the two RS-485 pins</td><td>18 AWG, or 16 AWG at most, for 48 V and ground; about 28 AWG twisted for RS-485</td></tr><tr><td>100BASE-T1, best signal</td><td>TE MATEnet 1-port or Rosenberger H-MTD</td><td>26–28 AWG, 100 Ω shielded pair</td></tr><tr><td>100BASE-T1, smallest</td><td>Molex Micro-Lock Plus 2-pin or JST GH 2-pin</td><td>26–28 AWG, 100 Ω twisted pair</td></tr><tr><td>Slip ring</td><td>Hollow shaft, gold on gold. Either 8 equal rings, or 2 power rings at 10–15 A plus 4 signal rings at 2 A</td><td>Leads as above</td></tr></tbody></table></div>
+</section>
+<section class="doc-section" data-crew-id="sec-placement" data-crew-label="3. Motor Connector and Wire Pads">
+<h2>3. Motor connector and wire pads</h2>
+<p>J1 sits on the top side and J2 directly behind it on the bottom, both at 12 o'clock. The 48 V pads of the two connectors sit right above each other on the motor-driver side, and so do the ground pads.</p>
+<div class="doc-callout is-ok" data-crew-id="callout-straight" data-crew-label="Straight Cable"><strong>Every cable is a straight one, pin 1 to pin 1.</strong> J1 faces out and takes the input. J2 faces the centre hole, and its cable runs down through the motor to the slip ring.</div><div class="doc-table-wrap" data-crew-id="tbl-pinout" data-crew-label="Connector Pins"><table class="doc-table"><thead><tr><th>Pin</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead><tbody><tr><td>J1 and J2</td><td>RS-485 B</td><td>RS-485 A</td><td>Ground</td><td>Ground</td><td>48 V</td><td>48 V</td></tr></tbody></table></div><figure class="doc-figure" data-crew-id="fig-placement" data-crew-label="Figure 3: Connector Build and Wire Build">
+<svg viewBox="0 0 760 204" role="img" aria-label="Two builds of the same board: Pico-Lock 6-pin connector fitted, and power wires soldered to wide pads instead, shown on the top side">
+<title>One layout, two builds: connector fitted or wires soldered</title>
+<rect x="4" y="4" width="372" height="196" rx="10" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.3" />
+<text x="16" y="23" fill="var(--ok)" font-size="12" font-weight="700" font-family="var(--font-mono)">CONNECTOR BUILD · J1, TOP SIDE</text>
+<text x="16" y="38" fill="var(--muted)" font-size="11">Dashed: wire pads hidden under the body</text>
+<defs><clipPath id="c44"><rect x="6" y="44" width="368" height="134" /></clipPath></defs><g clip-path="url(#c44)">
+<circle cx="190.0" cy="222.4" r="171.0" fill="var(--surface2)" stroke="var(--border-strong)" stroke-width="1.8" /><circle cx="190.0" cy="222.4" r="57.0" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.6" />
+<polygon points="323.4,163.1 323.4,156.3 326.8,156.3 326.8,163.1" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="323.0,165.5 323.0,161.8 327.1,161.8 327.1,165.5" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="323.0,157.6 323.0,154.0 327.1,154.0 327.1,157.6" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="322.8,166.0 322.8,160.7 327.4,160.7 327.4,166.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="322.8,158.7 322.8,153.5 327.4,153.5 327.4,158.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="281.2,107.3 288.0,107.3 288.0,110.7 281.2,110.7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="278.9,106.9 282.5,106.9 282.5,111.0 278.9,111.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="286.7,106.9 290.4,106.9 290.4,111.0 286.7,111.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="278.4,106.7 283.6,106.7 283.6,111.3 278.4,111.3" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="285.6,106.7 290.9,106.7 290.9,111.3 285.6,111.3" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="325.1,127.8 325.1,139.2 319.4,139.2 319.4,127.8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="325.8,124.8 325.8,131.2 318.7,131.2 318.7,124.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="325.8,135.8 325.8,142.2 318.7,142.2 318.7,135.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="304.6,110.7 297.7,110.7 297.7,107.3 304.6,107.3" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="306.9,111.0 303.3,111.0 303.3,106.9 306.9,106.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="299.0,111.0 295.4,111.0 295.4,106.9 299.0,106.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="307.4,111.3 302.2,111.3 302.2,106.7 307.4,106.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="300.1,111.3 294.9,111.3 294.9,106.7 300.1,106.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="47.2,149.6 84.9,149.6 84.9,187.2 47.2,187.2" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="65.2,165.7 66.3,165.7 66.3,166.8 65.2,166.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="80.0,167.8 81.2,167.8 81.2,168.9 80.0,168.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="68.0,146.7 73.1,146.7 73.1,159.3 68.0,159.3" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="66.0" y="171.9" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">Q1</text>
+<polygon points="292.6,102.7 285.8,102.7 285.8,99.3 292.6,99.3" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="294.9,103.1 291.3,103.1 291.3,99.0 294.9,99.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="287.1,103.1 283.4,103.1 283.4,99.0 287.1,99.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="295.4,103.3 290.2,103.3 290.2,98.7 295.4,98.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="288.2,103.3 282.9,103.3 282.9,98.7 288.2,98.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="270.4,119.8 310.3,119.8 310.3,171.1 270.4,171.1" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="267.5,120.4 281.2,120.4 281.2,125.8 267.5,125.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="267.5,130.4 281.2,130.4 281.2,134.4 267.5,134.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="267.5,136.1 281.2,136.1 281.2,140.1 267.5,140.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="267.5,144.6 285.8,144.6 285.8,169.1 267.5,169.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="294.9,144.6 313.1,144.6 313.1,169.1 294.9,169.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="299.2,136.1 313.1,136.1 313.1,140.1 299.2,140.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="299.2,130.4 313.1,130.4 313.1,134.4 299.2,134.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="299.2,120.4 313.1,120.4 313.1,125.8 299.2,125.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="294.0,117.0 298.0,117.0 298.0,127.2 294.0,127.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="288.0,117.0 292.6,117.0 292.6,135.8 288.0,135.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="287.1,128.6 293.5,128.6 293.5,169.1 287.1,169.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="282.6,117.0 286.6,117.0 286.6,127.2 282.6,127.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="290.3" y="149.0" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">U4</text>
+<polygon points="244.7,174.0 226.5,174.0 226.5,155.7 244.7,155.7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="247.0,171.7 241.3,171.7 241.3,169.4 247.0,169.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="247.0,166.0 241.3,166.0 241.3,163.7 247.0,163.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="247.0,160.3 241.3,160.3 241.3,158.0 247.0,158.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="229.9,160.3 224.2,160.3 224.2,158.0 229.9,158.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="229.9,166.0 224.2,166.0 224.2,163.7 229.9,163.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="229.9,171.7 224.2,171.7 224.2,169.4 229.9,169.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="235.6" y="168.3" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">D5</text>
+<polygon points="66.0,138.2 72.8,138.2 72.8,141.6 66.0,141.6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="63.6,137.8 67.3,137.8 67.3,141.9 63.6,141.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="71.5,137.8 75.1,137.8 75.1,141.9 71.5,141.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="63.1,137.6 68.4,137.6 68.4,142.2 63.1,142.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="70.4,137.6 75.7,137.6 75.7,142.2 70.4,142.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="128.1,175.7 128.1,212.2 99.6,212.2 99.6,175.7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="129.2,170.6 129.2,183.7 98.5,183.7 98.5,170.6" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="129.2,204.2 129.2,217.3 98.5,217.3 98.5,204.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="113.8" y="197.4" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">C30</text>
+<polygon points="273.8,181.2 292.0,181.2 292.0,190.6 273.8,190.6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="268.9,180.5 278.1,180.5 278.1,191.4 268.9,191.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="287.8,180.5 296.9,180.5 296.9,191.4 287.8,191.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="282.9" y="189.4" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">FB1</text>
+<polygon points="23.5,162.3 34.5,165.4 27.7,189.6 16.7,186.5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="23.5,162.3 34.5,165.4 31.4,176.4 20.4,173.3" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="19.8,175.5 30.8,178.6 27.7,189.6 16.7,186.5" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="25.6" y="179.4" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">J11</text>
+<polygon points="262.7,145.9 117.3,145.9 117.3,76.3 262.7,76.3" fill="var(--ok)" fill-opacity="0.18" stroke="var(--ok)" stroke-width="1.8" />
+<polygon points="236.2,151.7 229.3,151.7 229.3,140.3 236.2,140.3" fill="var(--ok)" fill-opacity="0.75" />
+<polygon points="219.1,151.7 212.2,151.7 212.2,140.3 219.1,140.3" fill="var(--ok)" fill-opacity="0.75" />
+<polygon points="202.0,151.7 195.1,151.7 195.1,140.3 202.0,140.3" fill="var(--ok)" fill-opacity="0.75" />
+<polygon points="184.9,151.7 178.0,151.7 178.0,140.3 184.9,140.3" fill="var(--ok)" fill-opacity="0.75" />
+<polygon points="167.8,151.7 160.9,151.7 160.9,140.3 167.8,140.3" fill="var(--ok)" fill-opacity="0.75" />
+<polygon points="150.7,151.7 143.8,151.7 143.8,140.3 150.7,140.3" fill="var(--ok)" fill-opacity="0.75" />
+<polygon points="269.6,97.1 255.3,97.1 255.3,76.6 269.6,76.6" fill="var(--ok)" fill-opacity="0.75" />
+<polygon points="124.7,97.1 110.4,97.1 110.4,76.6 124.7,76.6" fill="var(--ok)" fill-opacity="0.75" />
+<text x="190.0" y="115.1" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700" font-family="var(--font-mono)"></text>
+<circle cx="92.4" cy="114.0" r="19.9" fill="none" stroke="var(--ok)" stroke-dasharray="3 2" stroke-width="1.2" />
+<circle cx="92.4" cy="114.0" r="10.3" fill="var(--bg)" stroke="var(--ok)" stroke-width="1.3" /><text x="92.4" y="117.5" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">H3</text>
+<rect x="143.8" y="76.4" width="23.9" height="61.6" rx="2" fill="var(--danger)" fill-opacity="0.16" stroke="var(--danger)" stroke-width="1.3" stroke-dasharray="4 3" />
+<text x="155.8" y="111.8" text-anchor="middle" fill="var(--danger)" font-size="10.5" font-weight="700" font-family="var(--font-mono)">48V</text>
+<rect x="178.0" y="76.4" width="23.9" height="61.6" rx="2" fill="var(--accent)" fill-opacity="0.16" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="4 3" />
+<text x="190.0" y="111.8" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="700" font-family="var(--font-mono)">GND</text></g>
+<text x="190.0" y="192" text-anchor="middle" fill="var(--ok)" font-size="11.5" font-weight="700">Up to 6 A</text>
+<rect x="384" y="4" width="372" height="196" rx="10" fill="var(--surface)" stroke="var(--warn)" stroke-width="1.3" />
+<text x="396" y="23" fill="var(--warn)" font-size="12" font-weight="700" font-family="var(--font-mono)">WIRE BUILD · J1, TOP SIDE</text>
+<text x="396" y="38" fill="var(--muted)" font-size="11">Connector left off, 18 AWG shown</text>
+<defs><clipPath id="c3844"><rect x="386" y="44" width="368" height="134" /></clipPath></defs><g clip-path="url(#c3844)">
+<circle cx="570.0" cy="222.4" r="171.0" fill="var(--surface2)" stroke="var(--border-strong)" stroke-width="1.8" /><circle cx="570.0" cy="222.4" r="57.0" fill="var(--bg)" stroke="var(--border-strong)" stroke-width="1.6" />
+<polygon points="703.4,163.1 703.4,156.3 706.8,156.3 706.8,163.1" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="703.0,165.5 703.0,161.8 707.1,161.8 707.1,165.5" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="703.0,157.6 703.0,154.0 707.1,154.0 707.1,157.6" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="702.8,166.0 702.8,160.7 707.4,160.7 707.4,166.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="702.8,158.7 702.8,153.5 707.4,153.5 707.4,158.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="661.2,107.3 668.0,107.3 668.0,110.7 661.2,110.7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="658.9,106.9 662.5,106.9 662.5,111.0 658.9,111.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="666.7,106.9 670.4,106.9 670.4,111.0 666.7,111.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="658.4,106.7 663.6,106.7 663.6,111.3 658.4,111.3" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="665.6,106.7 670.9,106.7 670.9,111.3 665.6,111.3" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="705.1,127.8 705.1,139.2 699.4,139.2 699.4,127.8" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="705.8,124.8 705.8,131.2 698.7,131.2 698.7,124.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="705.8,135.8 705.8,142.2 698.7,142.2 698.7,135.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="684.6,110.7 677.7,110.7 677.7,107.3 684.6,107.3" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="686.9,111.0 683.3,111.0 683.3,106.9 686.9,106.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="679.0,111.0 675.4,111.0 675.4,106.9 679.0,106.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="687.4,111.3 682.2,111.3 682.2,106.7 687.4,106.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="680.1,111.3 674.9,111.3 674.9,106.7 680.1,106.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="427.2,149.6 464.9,149.6 464.9,187.2 427.2,187.2" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="445.2,165.7 446.3,165.7 446.3,166.8 445.2,166.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="460.0,167.8 461.2,167.8 461.2,168.9 460.0,168.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="448.0,146.7 453.1,146.7 453.1,159.3 448.0,159.3" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="446.0" y="171.9" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">Q1</text>
+<polygon points="672.6,102.7 665.8,102.7 665.8,99.3 672.6,99.3" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="674.9,103.1 671.3,103.1 671.3,99.0 674.9,99.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="667.1,103.1 663.4,103.1 663.4,99.0 667.1,99.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="675.4,103.3 670.2,103.3 670.2,98.7 675.4,98.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="668.2,103.3 662.9,103.3 662.9,98.7 668.2,98.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="650.4,119.8 690.3,119.8 690.3,171.1 650.4,171.1" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="647.5,120.4 661.2,120.4 661.2,125.8 647.5,125.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="647.5,130.4 661.2,130.4 661.2,134.4 647.5,134.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="647.5,136.1 661.2,136.1 661.2,140.1 647.5,140.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="647.5,144.6 665.8,144.6 665.8,169.1 647.5,169.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="674.9,144.6 693.1,144.6 693.1,169.1 674.9,169.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="679.2,136.1 693.1,136.1 693.1,140.1 679.2,140.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="679.2,130.4 693.1,130.4 693.1,134.4 679.2,134.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="679.2,120.4 693.1,120.4 693.1,125.8 679.2,125.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="674.0,117.0 678.0,117.0 678.0,127.2 674.0,127.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="668.0,117.0 672.6,117.0 672.6,135.8 668.0,135.8" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="667.1,128.6 673.5,128.6 673.5,169.1 667.1,169.1" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="662.6,117.0 666.6,117.0 666.6,127.2 662.6,127.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="670.3" y="149.0" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">U4</text>
+<polygon points="624.7,174.0 606.5,174.0 606.5,155.7 624.7,155.7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="627.0,171.7 621.3,171.7 621.3,169.4 627.0,169.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="627.0,166.0 621.3,166.0 621.3,163.7 627.0,163.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="627.0,160.3 621.3,160.3 621.3,158.0 627.0,158.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="609.9,160.3 604.2,160.3 604.2,158.0 609.9,158.0" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="609.9,166.0 604.2,166.0 604.2,163.7 609.9,163.7" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="609.9,171.7 604.2,171.7 604.2,169.4 609.9,169.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="615.6" y="168.3" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">D5</text>
+<polygon points="446.0,138.2 452.8,138.2 452.8,141.6 446.0,141.6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="443.6,137.8 447.3,137.8 447.3,141.9 443.6,141.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="451.5,137.8 455.1,137.8 455.1,141.9 451.5,141.9" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="443.1,137.6 448.4,137.6 448.4,142.2 443.1,142.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="450.4,137.6 455.7,137.6 455.7,142.2 450.4,142.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="508.1,175.7 508.1,212.2 479.6,212.2 479.6,175.7" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="509.2,170.6 509.2,183.7 478.5,183.7 478.5,170.6" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="509.2,204.2 509.2,217.3 478.5,217.3 478.5,204.2" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="493.8" y="197.4" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">C30</text>
+<polygon points="653.8,181.2 672.0,181.2 672.0,190.6 653.8,190.6" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="648.9,180.5 658.1,180.5 658.1,191.4 648.9,191.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="667.8,180.5 676.9,180.5 676.9,191.4 667.8,191.4" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="662.9" y="189.4" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">FB1</text>
+<polygon points="403.5,162.3 414.5,165.4 407.7,189.6 396.7,186.5" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1" />
+<polygon points="403.5,162.3 414.5,165.4 411.4,176.4 400.4,173.3" fill="var(--border-strong)" fill-opacity="0.35" />
+<polygon points="399.8,175.5 410.8,178.6 407.7,189.6 396.7,186.5" fill="var(--border-strong)" fill-opacity="0.35" />
+<text x="405.6" y="179.4" text-anchor="middle" fill="var(--text)" font-size="10" font-weight="700" font-family="var(--font-mono)">J11</text>
+<polygon points="570.0,114.1 570.0,114.1 570.0,114.1 570.0,114.1" fill="var(--warn)" fill-opacity="0.18" stroke="var(--warn)" stroke-width="1.8" />
+<text x="570.0" y="118.1" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700" font-family="var(--font-mono)"></text>
+<circle cx="472.4" cy="114.0" r="19.9" fill="none" stroke="var(--ok)" stroke-dasharray="3 2" stroke-width="1.2" />
+<circle cx="472.4" cy="114.0" r="10.3" fill="var(--bg)" stroke="var(--ok)" stroke-width="1.3" /><text x="472.4" y="117.5" text-anchor="middle" fill="var(--ok)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">H3</text>
+<rect x="523.8" y="76.4" width="23.9" height="61.6" rx="2" fill="var(--danger)" fill-opacity="0.45" stroke="var(--danger)" stroke-width="1.3" />
+<rect x="529.0" y="71.9" width="13.7" height="57.0" rx="3" fill="var(--warn)" stroke="var(--bg)" stroke-width="0.8" />
+<rect x="522.7" y="44.6" width="26.2" height="29.6" rx="3" fill="var(--danger)" stroke="var(--bg)" stroke-width="1" />
+<text x="535.8" y="66.8" text-anchor="middle" fill="var(--bg)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">48V</text>
+<rect x="558.0" y="76.4" width="23.9" height="61.6" rx="2" fill="var(--accent)" fill-opacity="0.45" stroke="var(--accent)" stroke-width="1.3" />
+<rect x="563.2" y="71.9" width="13.7" height="57.0" rx="3" fill="var(--warn)" stroke="var(--bg)" stroke-width="0.8" />
+<rect x="556.9" y="44.6" width="26.2" height="29.6" rx="3" fill="var(--accent)" stroke="var(--bg)" stroke-width="1" />
+<text x="570.0" y="66.8" text-anchor="middle" fill="var(--bg)" font-size="9.5" font-weight="700" font-family="var(--font-mono)">GND</text>
+<rect x="593.6" y="49.1" width="4.1" height="99.2" fill="var(--muted)" />
+<rect x="592.2" y="140.2" width="6.8" height="11.4" fill="var(--muted)" />
+<rect x="610.7" y="49.1" width="4.1" height="99.2" fill="var(--muted)" />
+<rect x="609.3" y="140.2" width="6.8" height="11.4" fill="var(--muted)" />
+<text x="604.2" y="159.5" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700" font-family="var(--font-mono)">A/B</text>
+<rect x="523.8" y="140.2" width="6.8" height="11.4" fill="var(--muted)" fill-opacity="0.6" />
+<rect x="540.9" y="140.2" width="6.8" height="11.4" fill="var(--muted)" fill-opacity="0.6" />
+<rect x="575.1" y="140.2" width="6.8" height="11.4" fill="var(--muted)" fill-opacity="0.6" />
+<rect x="558.0" y="140.2" width="6.8" height="11.4" fill="var(--muted)" fill-opacity="0.6" /></g>
+<text x="570.0" y="192" text-anchor="middle" fill="var(--warn)" font-size="11.5" font-weight="700">About 15 A on 18 AWG</text>
+</svg>
+<figcaption class="doc-caption">Figure 3: The same layout built two ways, drawn to scale from the board file and the KiCad 10 footprint. Dashed circles are the 3.5 mm screw heads. J2 sits directly behind J1 and faces the centre hole; see the Mechanical Stack document.</figcaption>
+</figure><div class="doc-table-wrap" data-crew-id="tbl-wire-pads" data-crew-label="Wire Pad Specification"><table class="doc-table"><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody><tr><td>Pad size</td><td>2.1 mm wide × 5.4 mm long, one for 48 V and one for ground on each side of the board</td></tr><tr><td>Gap between the two pads</td><td>0.9 mm</td></tr><tr><td>Largest wire</td><td>16 AWG with about 3 mm insulation, which just fits. 18 AWG is easier.</td></tr><tr><td>Connector pads</td><td>Kept exactly as Molex draws them. A 0.2 mm strip of solder mask separates them from the wire pads, with copper running underneath.</td></tr><tr><td>Solder paste</td><td>None on the wire pads</td></tr><tr><td>Vias</td><td>Filled and capped. 21 join the two 48 V pads and 24 join the two ground pads, straight through the board.</td></tr></tbody></table></div><div class="doc-table-wrap" data-crew-id="tbl-current" data-crew-label="Current Limits"><table class="doc-table"><thead><tr><th>Build</th><th>Limit</th><th>Where the number comes from</th></tr></thead><tbody><tr><td>Connector, 24 AWG cable</td><td>3 A per pin, so 6 A per rail</td><td>Molex 5040511001-PS, 5–7 circuits, all powered, 30 °C rise</td></tr><tr><td>Soldered 18 AWG</td><td>About 15 A</td><td>Rule of thumb, not tested on this board</td></tr><tr><td>Soldered 16 AWG</td><td>About 20 A</td><td>Rule of thumb, not tested on this board</td></tr></tbody></table></div><div class="doc-grid-2"><div class="doc-card" data-crew-id="card-connector-limit" data-crew-label="Connector Limits"><h3>Using the connector</h3><ul><li>Molex warns that parallel pins do not share current evenly. Treat 6 A as the ceiling. 3 A is the level one pin can carry alone.</li><li>Molex gives no burst rating. Earlier drafts said 10–12 A bursts; nothing in the specification supports that.</li><li>Fix the cable so it cannot vibrate against the connector.</li></ul></div><div class="doc-card" data-crew-id="card-wire-build" data-crew-label="Wire Build Rules"><h3>Soldering wires</h3><ul><li>Solder the incoming and outgoing power wires to the same pad where you can. Current for later joints then stays in the wire and off the board.</li><li>Tie the wires down so the pad never takes the pull.</li><li>Choose per joint. The connector covers the pads, so it is one or the other.</li></ul></div></div>
+</section>
+<section class="doc-section" data-crew-id="sec-electronics" data-crew-label="4. Board Electronics">
+<h2>4. Changes to the motor board</h2>
+<p>These are in the board files now. The full list is in <code>review-fixes/CHANGES.md</code>, D76 to D79.</p><div class="doc-grid-2"><div class="doc-card" data-crew-id="card-remove" data-crew-label="Parts Removed and Added"><h3>Parts</h3><ul><li><strong>Removed:</strong> both USB-C connectors, <code>D1</code>, <code>D4</code>, <code>R6</code>–<code>R9</code>, <code>R14</code> and <code>R61</code>–<code>R63</code>. The third bus wire, <code>DISCO_BUS</code>, went too.</li><li><strong>Added:</strong> <code>U12</code> for J1 and <code>U13</code> for J2, both <code>THVD2450DRBR</code>, 3×3 mm. They sit on the bottom side near 6 o'clock, because there is no room next to the connectors. Each has a 120 Ω terminator, a 100 nF capacitor and a 10 kΩ pull-down on its driver enable.</li><li><strong>Added:</strong> two test pads on <code>USB_DP</code> and <code>USB_DM</code> for first-time programming.</li><li><strong>Still needed on the harness:</strong> one 47 µF, 63 V hybrid or polymer capacitor per joint, rated for at least 2 A ripple, close to the power pads. The board has no room for it. At the base of the harness, about 1000 µF rated 63 V or more, plus a brake resistor.</li></ul></div><div class="doc-card" data-crew-id="card-ids" data-crew-label="Joint Numbering"><h3>Joint numbering</h3><ul><li><code>U13</code> stays off at power-up, so each board sees only the boards before it.</li><li>A board takes its number, then turns on its output to reach the next one. This keeps the current numbering scheme without the third wire.</li><li>If a board loses power, every joint after it goes silent.</li></ul></div></div><div class="doc-table-wrap" data-crew-id="tbl-pins" data-crew-label="RP2354A RS-485 Pins"><table class="doc-table"><thead><tr><th>Signal</th><th>To J1 (U12)</th><th>To J2 (U13)</th></tr></thead><tbody><tr><td>Transmit</td><td><code>GPIO0</code></td><td><code>GPIO24</code></td></tr><tr><td>Receive</td><td><code>GPIO1</code></td><td><code>GPIO25</code></td></tr><tr><td>Driver enable</td><td><code>GPIO2</code></td><td><code>GPIO23</code></td></tr><tr><td>Receiver enable</td><td><code>GPIO3</code></td><td><code>GPIO22</code></td></tr></tbody></table></div>
+</section>
+<section class="doc-section" data-crew-id="sec-ruled-out" data-crew-label="5. Ruled Out">
+<h2>5. What was ruled out</h2>
+<div class="doc-table-wrap" data-crew-id="tbl-ruled-out" data-crew-label="Ruled-Out Options"><table class="doc-table"><thead><tr><th>Option</th><th>Why not</th></tr></thead><tbody><tr><td>Keep USB-C</td><td>5 A limit, and back-to-back plugs collide by about 1.6 mm.</td></tr><tr><td>CAN-FD with switched pass-through</td><td>The switches add about $25–32 per board.</td></tr><tr><td>CAN-FD with a third wire, on <code>STM32G431</code></td><td>Workable, about $10.49 against $7.95 for the core parts. You chose RS-485 for speed; it also needs a third signal pin.</td></tr><tr><td><code>STSPIN32G4</code></td><td>Its 9×9 mm package sticks out 0.88 mm past the board edge.</td></tr><tr><td>Nano-Fit 2×4, <code>105405-1108</code></td><td>The pair is 14.2 mm tall instead of 5.6 mm, and five parts or screws have to move. The wire pads cover the same need.</td></tr><tr><td>Pico-Lock 1.5 mm 8-pin</td><td>Six parts have to move, for 7.5 A instead of 6 A.</td></tr><tr><td>Pico-Lock 2.0 mm 6-pin, <code>205338-0006</code></td><td>About 1.5 mm too deep for the ring.</td></tr><tr><td>10- to 12-pin Pico-Lock</td><td>Needs a tab beyond the Ø30 mm edge.</td></tr><tr><td>Network switch on every joint</td><td>Needs a second stacked board at every joint.</td></tr><tr><td>Wi-Fi to the wrist</td><td>Metal arm segments and changing antenna angles make delay unpredictable.</td></tr><tr><td>1000BASE-T1 through plain connectors</td><td>Will not hold a link through this many unshielded joints.</td></tr></tbody></table></div>
+</section>
+<section class="doc-section" data-crew-id="sec-before-build" data-crew-label="6. Before Building">
+<h2>6. Checks before building</h2>
+<ul><li>Ask Molex about bare copper under the connector body. Their specification says to consult them before changing the pad pattern. The Molex pads stay unchanged here, but the drawing itself could not be downloaded.</li>
+<li>Check the mated plug, or the soldered wires, against the housing. Only the board-side connector has been checked.</li>
+<li>Test RS-485 at full speed. About half of the incoming pair and a fifth of the outgoing pair run near 85–95 Ω instead of 120 Ω.</li>
+<li>Check the motor-driver dead time on the first board. It was chosen for the earlier transistors.</li>
+<li>Solder one wire build and measure its temperature at 15 A before relying on the wire figures.</li>
+<li>Test 100BASE-T1 through one real slip ring with the motor running, then two, before settling how many repeaters the arm needs.</li>
+<li>Check that every cable is wired pin 1 to pin 1 before connecting 48 V.</li></ul>
+</section>
+</main>
+</body>
+</html>
