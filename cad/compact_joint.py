@@ -14,10 +14,10 @@ import mcad
 import mcad_gears as G
 
 # --- numbers to change ------------------------------------------------------
-GAP_TOP = 3.0        # board top to housing floor (tallest top part is 2.5)
-FLOOR = 2.0          # housing floor, takes the M3 countersunk heads
-GAP_BACK = 2.5       # board back to cover (J2 is 2.0 tall)
-COVER = 1.5
+GAP_TOP = 2.4        # board top to housing floor (J1 is 2.0; the three 2.5 mm capacitors stand in the floor window)
+FLOOR = 1.6          # housing floor, takes the M3 countersunk heads (1.65)
+GAP_BACK = 2.3       # board back to cover (J2 is 2.1 tall)
+COVER = 1.0
 PCB_T = 1.6
 R_OUT, R_IN = 17.25, 15.25          # housing = motor diameter, 0.25 mm around the board
 TUBE_OD, TUBE_ID = 5.5, 5.0         # turns with the output
@@ -25,7 +25,6 @@ CORE_OD, CORE_ID = 4.5, 4.0         # stands still, holds the slip ring rotor
 MAG = (9.0, 6.0, 2.0)               # diametric ring, OD ID L
 MAG_Z = 0.45                        # ring mid-plane, level with the encoder die
 HOLES = [(0, -12.8), (12.52, 2.66), (-8.56, 9.51)]   # H1 H2 H3
-DOWEL = (12.61, -2.22)
 SR_OD, SR_L, SR_BOSS, SR_BOSS_L = 7.9, 17.6, 3.0, 2.0    # Senring M079-12, sits inside the sun gear
 # Gearbox. The ratio 1 + ring / sun must stay a whole number: the encoder sits on the output, and only then does one
 # output angle always mean one electrical angle of the motor.
@@ -34,7 +33,7 @@ GEAR_W, PLAY = 5.0, .04             # tooth width; play per mesh along the pitch
 BRG_GAP = 1.0                       # between the two output bearings; more makes the output stiffer and the joint longer
 R_CASE = 19.0                       # gear case outside, goes around the turning motor bell
 M2_LOW, M2_TOP = (28, 145, 215, 325), (45, 135, 225, 315)       # radial screws, case to housing and case to bearing cap
-XE, YE, ZE = 8.0, -1.0, 2.25        # Ethernet connector P_T1: centre x, set back from J1, underside
+XE, YE, ZE = 8.86, 9.3, .75         # Ethernet receptacle P_T1 beside J1: centre x, inner end, underside
 # ----------------------------------------------------------------------------
 Z_MOT = GAP_TOP + FLOOR             # motor back face
 Z_ROT = Z_MOT + 15.7                # rotor front face
@@ -52,6 +51,7 @@ def cone(d0, d1, z0, z1, x, y):     # 24 flats: a true cone needs 630 triangles
     return Part.makeSolid(Part.makeShell([Part.Face(Part.makePolygon(q)) for q in f]))
 def fuse(a, *b): return a.fuse(list(b)).removeSplitter()
 def cut(a, *b): return a.cut(Part.makeCompound(list(b)))
+def moved(sh, *v): sh = sh.copy(); sh.translate(V(*v)); return sh
 def polar(r, deg): return r * math.cos(math.radians(deg)), r * math.sin(math.radians(deg))
 def wire(d, pts, t0, t1, n=9, ref=V(1, 0, 0), sides=12):
     p = [V(*q) for q in pts]
@@ -93,6 +93,7 @@ for s in b.Solids:
         'connectors' if abs(c.x) < 6.8 and c.y > 5.8 and s.BoundBox.ZLength < 2.2 else \
         'encoder' if math.hypot(c.x - 7.5, c.y) < 1.7 and c.z > 0 else 'components'
     grp[k].append(plain(s) if k == 'components' else s)
+grp['components'].append(box(7.05, 10.55, 4.5, 9, 1.7, 2.0))         # U4 is 2.0 tall, its library model only 1.75
 for k, col in (('pcb', '#1f6b45'), ('connectors', '#f1ead8'), ('encoder', '#e4572e'), ('components', '#3b3f46')):
     add('board_' + k, Part.makeCompound(grp[k]), col)
 
@@ -111,39 +112,30 @@ bell = s[0].defeaturing([f for f in s[0].Faces if isinstance(f.Surface, Part.Tor
 bell = cut(bell, cone(9.14, 12.16, Z_ROT - 3.81, Z_ROT - 2.29, 0, 0))     # rounded edge of the centre hole, as a chamfer
 add('motor_rotor', bell, '#9aa3ad'); add('motor_stator', Part.makeCompound(s[1:]), '#6d7681')
 
-# Ethernet port P_T1: 2-pin Pico-Lock like J1, upside down on a 0.6 mm carrier board. The carrier drops into the housing floor from
-# the motor side and the motor holds it there. Size = the 6-pin parts less four pitches of 1.5 mm.
-ZP0, ZP1 = ZE + 2.0, ZE + 2.6       # carrier board
-plug_t1 = fuse(box(XE - 2.8, XE + 2.8, 8.55 + YE, 14.95 + YE, ZE, ZE + 1.95), box(XE - 3.475, XE + 3.475, 12.9 + YE, 14.95 + YE, ZE + .35, ZE + 1.55))
-add('T1_header', cut(box(XE - 3.375, XE + 3.375, 6.71 + YE, 12.81 + YE, ZE, ZP0), plug_t1), '#f1ead8'); add('plug_T1_input', plug_t1, '#d9c79a')
-add('T1_carrier', box(XE - 4.3, XE + 4.3, 3.7, 11.65, ZP0, ZP1), '#1f6b45')
-YT, ZT = -.35, -3.1                 # Ethernet pair under the board
-# its way from the carrier: channel in the housing floor, groove down the outside of the housing, slot under the board
-T1_WAY = [(9.6, 4.5, 3.93), (11.2, 4.5, 3.93), (12.6, 4.45, 4.1), (14.3, 3.7, 4.24), (15.6, 2.2, 4.22), (16.25, .7, 3.9), (16.4, -.2, 3.0), (16.4, YT, 1.5), (16.4, YT, -.2), (16.3, YT, -1.7), (15.6, YT, -2.7), (14.6, YT, ZT), (13.6, YT, ZT)]
-def channel(w, pts, z0, z1):
-    q = []
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        b_ = box(0, math.hypot(x1 - x0, y1 - y0), -w / 2, w / 2, z0, z1); b_.rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(math.atan2(y1 - y0, x1 - x0))); b_.translate(V(x0, y0, 0)); q += [b_, cyl(w, z0, z1, x1, y1)]
-    return q
+# Ethernet port P_T1: Molex PicoBlade wire-to-wire pair. The receptacle 51021-0200 is crimped on the slip ring's own leads and slides
+# into a slot in the housing from outside; the plug 51047-0200 is on the cable. 4.25 x 3.2 mm is from distributors' data, the lengths and
+# the small steps are scaled from Molex's outline picture: measure real parts before making housings.
+def picoblade_receptacle(): return fuse(box(-2.125, 2.125, 0, .7, 0, 3.2), box(-1.75, 1.75, .6, 3.6, .35, 2.85))       # wires at y = 0
+def picoblade_plug():               # mouth at y = 0, wires at y = 7.5
+    return fuse(box(-2.125, 2.125, 0, 3.5, 0, 3.2), box(-1.85, 1.85, 3.4, 7.5, .15, 3.05)).cut(box(-1.8, 1.8, -1, 3.05, .3, 2.9))
+YP1 = YE + .75                      # mouth of the plug, against the flange of the receptacle
+add('T1_receptacle', moved(picoblade_receptacle(), XE, YE, ZE), '#f1ead8'); add('plug_T1_input', moved(picoblade_plug(), XE, YP1, ZE), '#d9c79a')
 
 # housing: floor + wall + three posts, 1 part
 posts = [cyl(3.5, 0, GAP_TOP + .1, x, y) for x, y in HOLES]
-h = fuse(cyl(2 * R_OUT, Z_COV, Z_MOT).cut(cyl(2 * R_IN, Z_COV - 1, GAP_TOP)), *posts, cyl(2.4, 0.05, GAP_TOP + .1, *DOWEL), cyl(1.4, -1.2, .1, *DOWEL),
-         Part.makeCompound(channel(3.4, [(12, 4.5), (14.3, 3.7), (15.6, 2.2)], 2.2, GAP_TOP + .1)).common(cyl(2 * R_IN + 1, 0, 9)))     # rib: carries the wall across the wire channel
-M3 = [polar(10, a) for a in (0, 120, 240)]
-h = cut(h, cyl(11, 0, Z_MOT + 1), box(-15.1, -8.8, -5.2, 5.2, GAP_TOP - .01, Z_MOT + 1),
-        box(-7, 7, 12, 18, -.15, 2.55),
-        box(-2, 2.6, 10.3, 18, 2.5, Z_MOT + 1),      # room to press the J1 latch
-        box(XE - 4.4, XE + 4.4, 3.6, 11.75, ZP0, Z_MOT + 1), box(XE - 3.6, XE + 3.6, 5.5, 18, 1.0, Z_MOT + 1),      # carrier pocket, P_T1 opening with room for its latch below
-        # wire channel, then a slot through the wall, closed by the gear case outside and the back cover below
-        *channel(1.8, [(9.2, 4.5)] + [q[:2] for q in T1_WAY[2:6]] + [(16.4, YT)], 3.4, Z_MOT + 1), box(14.9, 18, YT - .95, YT + 1.7, Z_COV - 1, Z_MOT + 1),
+h = fuse(cyl(2 * R_OUT, Z_COV, Z_MOT).cut(cyl(2 * R_IN, Z_COV - 1, GAP_TOP)), *posts)
+M3 = [polar(10, a) for a in (0, 120)]              # the motor's third hole stays empty: capacitor C32 is right behind it
+h = cut(h, cyl(11, 0, Z_MOT + 1), box(-15.1, -4.6, -6.25, 5.2, GAP_TOP - .01, Z_MOT + 1),      # window: phase pads and capacitors C30 to C32
+        box(-7, 7, 12, 18, -.15, GAP_TOP + .01), box(-2, 2.6, 10.3, 18, GAP_TOP - .1, Z_MOT + 1),     # J1, with room to press its latch
+        box(XE - 2.2, XE + 2.2, YE - .05, 20, ZE - .1, Z_MOT + 1), box(XE - 1.1, XE + 1.1, 3.15, YE, GAP_TOP - .1, Z_MOT + 1),      # Ethernet: slot for the connector, narrower for its two leads
         cyl(2 * R_IN + 2, Z_COV - 1, GAP_TOP).common(box(-18, -12, -6.3, 6.3, Z_COV - 1, GAP_TOP)),     # pocket: phase copper is bare at the board edge
-        *[cyl(1.3, -1, 4.2, x, y) for x, y in HOLES],
-        *[Part.makeCylinder(.8, 6, V(*polar(14, a), 1.3), V(*polar(1, a), 0)) for a in M2_LOW], *[cyl(3.2, 2, 6, x, y) for x, y in M3], *[cone(6.2, 3.2, GAP_TOP - .01, GAP_TOP + 1.5, x, y) for x, y in M3])
+        *[cyl(1.3, -1, 3.4, x, y) for x, y in HOLES],
+        *[Part.makeCylinder(.8, 6, V(*polar(14, a), 1.3), V(*polar(1, a), 0)) for a in M2_LOW],
+        *[cyl(3.2, 2, 6, x, y) for x, y in M3], *[cone(5.8, 3.2, Z_MOT - 1.35, Z_MOT - .05, x, y) for x, y in M3], *[cyl(5.8, GAP_TOP - .1, Z_MOT - 1.34, x, y) for x, y in M3])
 assert len(h.Solids) == 1, 'housing falls apart'
 add('housing', h, '#c9d3dc')
 for i, (x, y) in enumerate(M3):
-    add('screw_M3x4_%d' % i, fuse(cone(5.9, 3, GAP_TOP + .05, GAP_TOP + 1.5, x, y), cyl(2.45, GAP_TOP + 1.4, GAP_TOP + 4.05, x, y)), '#c79a3a')
+    add('screw_M3x4_%d' % i, fuse(cyl(5.6, Z_MOT - 1.65, Z_MOT - 1.3, x, y), cone(5.6, 3, Z_MOT - 1.31, Z_MOT - .01, x, y), cyl(2.45, Z_MOT - .1, Z_MOT + 2.3, x, y)), '#c79a3a')
 
 # back cover with bosses, countersinks and a half-round key stub for the core tube.
 # The tube stops above J2 so the plug has its 4.3 mm of travel; the stub fills that space afterwards.
@@ -185,9 +177,8 @@ def gear(g, d):
     pts = [p for p, q in zip(pts, pts[1:] + pts[:1]) if (p - q).Length > 1e-6]
     body = Part.Face(Part.makePolygon(pts + pts[:1])).extrude(V(0, 0, g.width))
     return cyl(d, 0, g.width).cut(body) if g.internal else body.cut(cyl(d, -1, g.width + 1))
-def lift(sh, z): sh = sh.copy(); sh.translate(V(0, 0, z)); return sh
 flange = cut(fuse(cyl(27, Z_ROT, Z_SUN), cyl(10, Z_SUN - .1, Z_G0)), cyl(BORE, 0, 60), *[cyl(3.2, Z_ROT - 1, Z_SUN + 1, x, y) for x, y in M3r], *[cone(3.2, 6.2, Z_SUN - 1.5, Z_SUN + .01, x, y) for x, y in M3r])
-add('gear_sun', Part.makeCompound([flange, lift(gear(sun_g, BORE), Z_G0)]), '#e0b04a')
+add('gear_sun', Part.makeCompound([flange, moved(gear(sun_g, BORE), 0, 0, Z_G0)]), '#e0b04a')
 screw3 = fuse(cone(3, 5.9, -1.5, -.05, 0, 0), cyl(2.45, -4, -1.4))
 for i, (x, y) in enumerate(M3r): add('screw_sun_M3x4_%d' % i, screw3, '#5a5f66', (x, y, Z_SUN))
 wheel, race = gear(planet_g, 6.0), ring(6, 3, 0, GEAR_W)
@@ -201,10 +192,10 @@ def radial(d0, d1, r0, r1, a, z):      # cone or hole along a radius
     q = cyl(d0, r0, r1) if d0 == d1 else cone(d0, d1, r0, r1, 0, 0)
     q.Placement = App.Placement(V(0, 0, z), App.Rotation(V(0, 0, 1), V(*polar(1, a), 0))); return q
 holes = [radial(2.1, 2.1, 14, 20, a, z) for q, z in ((M2_LOW, Z_LOW), (M2_TOP, Z_TOP)) for a in q] + [radial(2.1, 4.05, R_CASE - 1.25, R_CASE + .01, a, z) for q, z in ((M2_LOW, Z_LOW), (M2_TOP, Z_TOP)) for a in q]
-low = cut(cyl(2 * R_CASE, Z_C0, Z_R0), cyl(2 * R_OUT + .1, -5, Z_MOT + .3), cyl(2 * R_OUT + .7, Z_MOT + .3, 60), box(-7.5, XE + 4.2, 12, 20, -1, 4.9), *holes[:4], *holes[8:12])
+low = cut(cyl(2 * R_CASE, Z_C0, Z_R0), cyl(2 * R_OUT + .1, -5, Z_MOT + .3), cyl(2 * R_OUT + .7, Z_MOT + .3, 60), box(-7.5, XE + 2.7, 12, 20, -1, Z_MOT + .2), *holes[:4], *holes[8:12])
 high = cut(cyl(2 * R_CASE, Z_R0 + ring_g.width, Z_B1), cyl(2 * R_OUT + .7, 0, 60), *holes[4:8], *holes[12:])
 teeth = gear(ring_g, 2 * R_CASE); teeth.rotate(V(0, 0, 0), V(0, 0, 1), gears.ring_phase)
-add('gear_case', Part.makeCompound([low, cut(lift(teeth, Z_R0), *holes[12:]), high]), '#aeb9c4')
+add('gear_case', Part.makeCompound([low, cut(moved(teeth, 0, 0, Z_R0), *holes[12:]), high]), '#aeb9c4')
 # bearing cap: stands on the ring gear, a rib holds the outer rings of both bearings
 Z_CAP = Z_R0 + ring_g.width + .1
 cap = cut(cyl(2 * R_OUT + .65, Z_CAP, Z_B1), cyl(32, Z_CAP - 1, Z_B0 + 4), cyl(29, 0, 60), cyl(32, Z_B1 - 4, 60), *[radial(1.6, 1.6, 14, 20, a, Z_TOP) for a in M2_TOP])
@@ -245,31 +236,32 @@ for i, (x, n, k0, k1) in enumerate(((-4.11, 8, 11, 11), (-3.39, 7, 10, 9), (-2.6
     add('wire_J2_%d' % i, fuse(wire(.6, [(x, 4.0, zc), (tx, ty, 1.5)], (0, -k0, 0), (0, 0, k1), sides=8), cyl(.6, 1.5, Z_WT, tx, ty)), col)
 for i, x in enumerate((-3.75, -2.25, -.75, .75, 2.25, 3.75)):
     add('wire_J1_%d' % i, Part.makeCylinder(.55, 11, V(x, 14.95, zt + .98), V(0, 1, 0)), ('#c62828', '#c62828', '#4a4f57', '#4a4f57', '#7a4fb0', '#e6e6e6')[i])     # pin 1 is at x = +3.75 on both sides
-# 100BASE-T1 pair: never touches the drive board. From P_T1 around the outside of the housing, under the board at 3 o'clock, up the
-# core tube, through its own two slip-ring circuits and out with the output. Soldered to the slip-ring leads under the board.
+# 100BASE-T1 pair: the slip ring's own two leads, no joint on the way. Down the core tube, under the board at 3 o'clock, up through the
+# unused 1.55 mm pin hole H4 in the board, through the slot in the housing floor and into the receptacle.
 T1 = ('#f2c230', '#2fb5c7')
 YO, Z_OUT = -2.8, Z_SR + SR_L           # where the pair leaves the slip ring
 OUT = 13.0                              # lead length drawn up to the next plugs
 def twist(z0, z1, side, at): return [at(z0 + q, side * .32 * math.cos(q * .9), side * .32 * math.sin(q * .9)) for q in [(z1 - z0) * k / 16 for k in range(17)]]
-def twisted(way, turns, n=40):          # both wires along a path; side by side in y at both ends
-    c = Part.BSplineCurve(); c.interpolate(Points=[V(*q) for q in way]); e, fr = V(0, 1, 0), []
+def twisted(way, turns, n=40):          # both wires along a path; side by side in x at the connector, in y at the other end
+    c = Part.BSplineCurve(); c.interpolate(Points=[V(*q) for q in way]); e, fr = V(1, 0, 0), []
     for k in range(n + 1):
         u = c.FirstParameter + (c.LastParameter - c.FirstParameter) * k / n; t = V(*c.tangent(u)[0]); e = (e - t * t.dot(e)).normalize(); fr.append((c.value(u), e, t.cross(e)))
     total = 2 * math.pi * turns + math.atan2(fr[-1][2].y, fr[-1][1].y); out = {1: [], -1: []}
     for k, (o, e, f) in enumerate(fr):
-        a, r = total * min(1, max(0, (k / n - .17) / .75)), .32 + .1 * max(0, 1 - 6 * min(k, n - k) / n)
+        a, r = total * min(1, max(0, (k / n - .1) / .82)), .31 + .315 * max(0, 1 - 9 * k / n) + .1 * max(0, 1 - 9 * (n - k) / n)
         for side in out: out[side].append(tuple(o + (e * math.cos(a) + f * math.sin(a)) * (r * side)))
     return out
-outside = twisted(T1_WAY, 3)
+ZT = -3.1                              # height of the pair under the board
+T1_WAY = [(8.86, 9.26, 2.35), (8.86, 8.75, 2.6), (8.86, 8.0, 2.92), (8.86, 6.2, 2.95), (8.9, 4.4, 2.85), (9.1, 3.25, 1.65), (10.2, 1.4, 1.33), (11.7, -.8, 1.3), (12.5, -1.95, .9), (12.61, -2.22, .1), (12.61, -2.22, -.8), (12.61, -2.2, -1.65),
+          (12.75, -1.8, -2.4), (12.6, -1.1, -2.95), (11.8, -.5, ZT), (10.6, -.35, ZT), (9.0, -.35, ZT), (7.6, -.35, ZT), (6.4, -.35, ZT)]
+outside = twisted(T1_WAY, 5, 60)
 for side, n, (px, py) in zip((1, -1), '+-', sorted(pair, key=lambda p: -p[1])):
-    run = [(x, YT + side * .42, ZT) for x in (6.4, 9, 11.5)] + outside[side][::-1]
-    add('T1_in' + n, fuse(wire(.6, [(px, py, 0)] + run, (0, 0, -5), (-1, 0, 0), 70, V(0, 1, 0), 8), cyl(.6, 0, Z_WT, px, py)), T1[side < 0])
-    x0 = 9.9 if side > 0 else 6.3
-    add('T1_splice' + n, Part.makeCylinder(.5, 3.2, V(x0, YT + side * .42, ZT), V(1, 0, 0)).cut(Part.makeCylinder(.31, 4, V(x0 - .2, YT + side * .42, ZT), V(1, 0, 0))), '#8d939c')
+    add('T1_in' + n, fuse(wire(.6, [(px, py, 0), (px + .28, py - .11, -.9)] + outside[side][::-1], (0, 0, -5), (0, 5, 0), 90, V(0, 1, 0), 8), cyl(.6, 0, Z_WT, px, py)), T1[side < 0])
     add('T1_out' + n, wire(.6, twist(Z_OUT, Z_OUT + OUT, side, lambda q, u, v: (u, YO + v, q)), (0, 0, 1), (0, 0, 1), 28, V(1, 0, 0), 8), T1[side < 0])
-    add('T1_cable' + n, Part.makeCylinder(.45, 4, V(XE + side * .75, 14.95 + YE, ZE + .95), V(0, 1, 0)), T1[side < 0])
-add('T1_cable_prev', Part.makeCylinder(1.5, 8, V(XE, 18.95 + YE, ZE + .95), V(0, 1, 0)), '#6b5b95')
-add('T1_plug_next', fuse(box(-2.8, 2.8, YO - .98, YO + .97, Z_OUT + OUT, Z_OUT + OUT + 6.4), box(-3.475, 3.475, YO - .63, YO + .57, Z_OUT + OUT, Z_OUT + OUT + 2.05)), '#d9c79a')
+    add('T1_cable' + n, Part.makeCylinder(.45, 4, V(XE + side * .625, YP1 + 7.5, ZE + 1.6), V(0, 1, 0)), T1[side < 0])
+add('T1_cable_prev', Part.makeCylinder(1.5, 6, V(XE, YP1 + 11.5, ZE + 1.6), V(0, 1, 0)), '#6b5b95')
+q = picoblade_plug(); q.rotate(V(0, 0, 0), V(1, 0, 0), -90)             # wires now at z = -7.5, mouth at the top
+add('T1_plug_next', moved(q, 0, YO - 1.6, Z_OUT + OUT + 7.5), '#d9c79a')
 # J1 plug of the next joint, Pico-Lock 504051-0601, pin 1 at x = +3.75, with the other ten slip-ring leads: 4 x 48 V, 4 x GND, RS-485
 YP, ZP = 2.6, Z_OUT + OUT
 add('plug_J1_next', fuse(box(-5.8, 5.8, YP - .98, YP + .97, ZP, ZP + 6.4), box(-6.475, 6.475, YP - .63, YP + .57, ZP, ZP + 2.05)), '#d9c79a')
@@ -286,7 +278,7 @@ def rod(d, pts):
 # A and C use the outer half-hole of their pair, away from R71 and R73
 for n, y, hx, hy, ex, ey in (('C', -3.5, -14.21, -4.81, -13.4, -4.7), ('B', .4, -14.99, .56, -14.0, .56), ('A', 3.5, -14.26, 4.65, -13.4, 4.55)):
     k = 15.08 / math.hypot(hx, hy); hx, hy = hx * k, hy * k
-    add('wire_phase_' + n, rod(.5, [(-13.9, y, Z_MOT + .4), (-13.9, y, 2.6), (hx, hy, .6), (hx, hy, -PCB_T - .3), (ex, ey, -PCB_T - .3)]), '#d98032')
+    add('wire_phase_' + n, rod(.5, [(-13.9, y, Z_MOT + .4), (-13.9, y, 2.2), (hx, hy, .6), (hx, hy, -PCB_T - .3), (ex, ey, -PCB_T - .3)]), '#d98032')
 
 # --- assembly: names, groups, the turning joint -------------------------------
 asm = mcad.Assembly('Compact joint: GL30 motor, 4:1 gearbox, drive board, slip ring, 100BASE-T1 pair', tolerance_mm=.05)
@@ -305,10 +297,9 @@ INFO = {
     'bearing_spacer': ('Bearing spacer', TURNS, 0), 'carrier': ('Planet carrier', TURNS, 0),
     'core_tube': ('Core tube 4.5/4.0', STILL, 0), 'core_coupler': ('Core coupler', STILL, 0), 'slipring_stub': ('Slip ring, still end', STILL, 1),
     'output_tube': ('Output tube 5.5/5.0', TURNS, 0), 'magnet_holder': ('Magnet holder', TURNS, 0), 'magnet_N': ('Ring magnet, north half', TURNS, 1), 'magnet_S': ('Ring magnet, south half', TURNS, 1),
-    'T1_header': ('P_T1 header, 504050-0291', GR['100BASE-T1 in'], 1), 'T1_carrier': ('P_T1 carrier board, 0.6 mm', GR['100BASE-T1 in'], 0),
-    'plug_T1_input': ('P_T1 plug, 504051-0201', GR['Cables'], 1), 'T1_cable_prev': ('Shielded pair from previous joint', GR['Cables'], 1),
-    'T1_splice+': ('T1 splice +', GR['100BASE-T1 in'], 1), 'T1_splice-': ('T1 splice -', GR['100BASE-T1 in'], 1),
-    'T1_plug_next': ('P_T1 plug for next joint, 504051-0201', GR['100BASE-T1 out'], 1),
+    'T1_receptacle': ('P_T1 receptacle, PicoBlade 51021-0200', GR['100BASE-T1 in'], 1),
+    'plug_T1_input': ('P_T1 plug, PicoBlade 51047-0200', GR['Cables'], 1), 'T1_cable_prev': ('Shielded pair from previous joint', GR['Cables'], 1),
+    'T1_plug_next': ('P_T1 plug for next joint, PicoBlade 51047-0200', GR['100BASE-T1 out'], 1),
     'plug_J1_next': ('J1 plug for next joint, 504051-0601', GR['Leads to next joint'], 1),
     'output_flange': ('Output flange', TURNS, 0), 'slipring_body': ('Slip ring M079-12, body', TURNS, 1)}
 NET = {'#e6e6e6': 'RS485 B', '#7a4fb0': 'RS485 A', '#4a4f57': 'GND', '#c62828': '48 V'}
@@ -343,14 +334,13 @@ for i, a in enumerate(gears.angles):
 for k in ('plug_J1_input', 'plug_J2_output'):
     asm.allow_overlap(ID['board_connectors'], ID[k], 'plugged in; the plug is drawn as a plain block')
 for a, b_, gap in (('magnet_N', 'board_pcb', .4), ('magnet_N', 'board_encoder', 1.4), ('output_tube', 'motor_rotor', .2), ('magnet_holder', 'motor_rotor', .4), ('output_tube', 'core_tube', .2),
-                   ('back_cover', 'plug_J2_output', .4), ('housing', 'board_components', .4), ('housing', 'board_pcb', .05)):       # last one: locating pin in its hole, the wall is 0.25 away
+                   ('back_cover', 'plug_J2_output', .15), ('housing', 'board_components', .25), ('housing', 'plug_J1_input', .15), ('screw_M3x4_1', 'board_connectors', .3), ('motor_stator', 'board_components', .5)):
     asm.clearance(ID[a], ID[b_], gap)
 for n in 'ABC':
     for b_, gap in (('housing', .5), ('board_components', .4), ('back_cover', .5)): asm.clearance(ID['wire_phase_' + n], ID[b_], gap)
-for n in '+-':
-    for b_, gap in (('board_components', .2), ('housing', .1), ('back_cover', .2), ('gear_case', .2), ('motor_stator', .1)): asm.clearance(ID['T1_in' + n], ID[b_], gap)
-    asm.clearance(ID['T1_splice' + n], ID['board_components'], .2)
-for a, b_, gap in (('T1_header', 'board_connectors', .2), ('T1_header', 'board_components', .3), ('T1_carrier', 'motor_stator', .1), ('plug_T1_input', 'plug_J1_input', .15), ('plug_T1_input', 'gear_case', .2), ('T1_header', 'housing', .15)):
+for n in '+-':           # insulated leads; they may rest on U4's plastic top
+    for b_, gap in (('board_components', .05), ('board_pcb', .05), ('housing', .1), ('back_cover', .15), ('motor_stator', .1), ('screw_M3x4_0', .1)): asm.clearance(ID['T1_in' + n], ID[b_], gap)
+for a, b_, gap in (('T1_receptacle', 'board_components', .2), ('T1_receptacle', 'motor_stator', .04), ('T1_receptacle', 'housing', .03), ('plug_T1_input', 'plug_J1_input', .2), ('plug_T1_input', 'board_connectors', .2), ('plug_T1_input', 'gear_case', .2)):
     asm.clearance(ID[a], ID[b_], gap)
 # J2 plug pulled 4.3 mm toward the centre, cover off
 sweep = fuse(box(-5.8, 5.8, 4.05 - 4.3, 6.1, zb, zb + 1.95), box(-6.475, 6.475, 4.05 - 4.3, 6.1, zb + .35, zb + 1.55))
