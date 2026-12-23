@@ -1528,3 +1528,7 @@ board, the same as the solver used for the limits:
 
 Checks (kicad-cli 10): DRC 0 errors, 0 unconnected, 0 parity, 1 old warning (U3 library footprint). The same with
 0.2 mm hole clearance for all holes. ERC 0 errors, 77 warnings, as before.
+
+pcb-studio, run outside the sandbox: JLCPCB HDI profile passes with 0 items, project rules show only the old U3 warning,
+and the PCBWay HDI profile has 1 hole-to-hole item, as before. The change report is `d80_report.png` (compared with
+`9cd9b6b`).
