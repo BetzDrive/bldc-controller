@@ -41,13 +41,15 @@ def cone(d0, d1, z0, z1, x, y): return Part.makeCone(d0 / 2, d1 / 2, z1 - z0, V(
 def fuse(a, *b): return a.fuse(list(b)).removeSplitter()
 def cut(a, *b): return a.cut(Part.makeCompound(list(b)))
 def polar(r, deg): return r * math.cos(math.radians(deg)), r * math.sin(math.radians(deg))
-def wire(d, pts, t0, t1):
-    c = Part.BSplineCurve(); c.interpolate(Points=[V(*p) for p in pts], InitialTangent=V(*t0), FinalTangent=V(*t1))
-    rings = []          # twelve-sided, nine sections: a true sweep needs 60 times the triangles
-    for k in range(9):
-        u = c.FirstParameter + (c.LastParameter - c.FirstParameter) * k / 8
-        t = V(*c.tangent(u)[0]); e = (V(1, 0, 0) - t * t.x).normalize(); f = t.cross(e)
-        rings.append(Part.makePolygon([c.value(u) + (e * math.cos(a) + f * math.sin(a)) * (d / 2) for a in [math.pi * q / 6 for q in range(12)] + [0]]))
+def wire(d, pts, t0, t1, n=9, ref=V(1, 0, 0), sides=12):
+    p = [V(*q) for q in pts]
+    if len(p) == 2: c = Part.BezierCurve(); c.setPoles([p[0], p[0] + V(*t0) / 3, p[1] - V(*t1) / 3, p[1]])
+    else: c = Part.BSplineCurve(); c.interpolate(Points=p, InitialTangent=V(*t0), FinalTangent=V(*t1))
+    rings = []          # flat-sided, few sections: a true sweep needs 60 times the triangles
+    for k in range(n):
+        u = c.FirstParameter + (c.LastParameter - c.FirstParameter) * k / (n - 1)
+        t = V(*c.tangent(u)[0]); e = (ref - t * t.dot(ref)).normalize(); f = t.cross(e)
+        rings.append(Part.makePolygon([c.value(u) + (e * math.cos(a) + f * math.sin(a)) * (d / 2) for a in [2 * math.pi * q / sides for q in range(sides)] + [0]]))
     return Part.makeLoft(rings, True, True)
 
 
@@ -60,7 +62,7 @@ def plain(s):
     if side is None: return s
     n = side.normalAt(0, 0); a = math.degrees(math.atan2(n.y, n.x)); o, z = V(0, 0, 0), V(0, 0, 1)
     t = s.copy(); t.rotate(o, z, -a); q = t.BoundBox
-    if s.Volume < .7 * q.XLength * q.YLength * q.ZLength: return s
+    if s.Volume < .4 * q.XLength * q.YLength * q.ZLength: return s
     t = box(q.XMin, q.XMax, q.YMin, q.YMax, q.ZMin, q.ZMax); t.rotate(o, z, a)
     return t
 
@@ -98,6 +100,7 @@ h = fuse(cyl(2 * R_OUT, Z_COV, Z_MOT).cut(cyl(2 * R_IN, Z_COV - 1, GAP_TOP)), *p
 M3 = [polar(10, a) for a in (0, 120, 240)]
 h = cut(h, cyl(11, 0, Z_MOT + 1), box(-15.1, -8.8, -5.2, 5.2, GAP_TOP - .01, Z_MOT + 1),
         box(-7, 7, 12, 18, -.15, 2.55),
+        box(14, 18, -1.3, .6, Z_COV - 1, -2.25),     # 100BASE-T1 pair, laid in from the back before the cover closes
         cyl(2 * R_IN + 2, Z_COV - 1, GAP_TOP).common(box(-18, -12, -6.3, 6.3, Z_COV - 1, GAP_TOP)),     # pocket: phase copper is bare at the board edge
         *[cyl(1.3, -1, 4.2, x, y) for x, y in HOLES],
         *[cyl(3.2, 2, 6, x, y) for x, y in M3], *[cone(6.2, 3.2, GAP_TOP - .01, GAP_TOP + 1.5, x, y) for x, y in M3])
@@ -144,14 +147,31 @@ add('core_coupler', cut(cyl(6.2, Z_TE + .3, Z_SR - 1.6), cyl(CORE_OD + .02, 0, Z
 
 # wires: 2 x RS-485, 2+2 GND, 2+2 48 V go to J2; the T1 pair joins them in the core
 bundle = [(r * math.cos(a), r * math.sin(a)) for r, n, p in ((.42, 3, .5), (1.27, 9, .2)) for a in [2 * math.pi * k / n + p for k in range(n)]]
-src = [(x + dx, col) for x, col, two in ((3.75, '#e6e6e6', 0), (2.25, '#7a4fb0', 0), (.75, '#4a4f57', 1), (-.75, '#4a4f57', 1), (-2.25, '#c62828', 1), (-3.75, '#c62828', 1)) for dx in ((-.36, .36) if two else (0,))]
-free = sorted(bundle, key=lambda p: -p[1])
+pair = sorted(bundle, key=lambda p: -p[0])[:2]          # two neighbours on the 3 o'clock side carry 100BASE-T1
 zc = zb + .98
-for i, (x, col) in enumerate(sorted(src, key=lambda q: abs(q[0]))):
-    tx, ty = min(free[:4], key=lambda p: abs(p[0] - x * .4)); free.remove((tx, ty))
-    add('wire_J2_%d' % i, fuse(wire(.68, [(x, 4.0, zc), (tx, ty, 1.5)], (0, -6, 0), (0, 0, 6)), cyl(.68, 1.5, Z_SR - 1, tx, ty)), col)
+# J2 leads, 30 AWG PTFE: x at the plug, place in the bundle, bend strength at the plug and in the tube. Found by search so that none touch.
+for i, (x, n, k0, k1) in enumerate(((-4.11, 8, 11, 11), (-3.39, 7, 10, 9), (-2.61, 9, 9, 10), (-1.89, 6, 9, 9), (-1.11, 1, 9, 9), (-.39, 5, 9, 9),
+                                    (.39, 2, 9, 9), (1.11, 10, 6, 11), (2.25, 0, 9, 9), (3.75, 4, 8, 10))):
+    tx, ty = bundle[n]; col = '#c62828' if x < -1.5 else '#4a4f57' if x < 1.5 else '#7a4fb0' if x < 3 else '#e6e6e6'
+    add('wire_J2_%d' % i, fuse(wire(.6, [(x, 4.0, zc), (tx, ty, 1.5)], (0, -k0, 0), (0, 0, k1), sides=8), cyl(.6, 1.5, Z_SR - 1, tx, ty)), col)
 for i, x in enumerate((-3.75, -2.25, -.75, .75, 2.25, 3.75)):
     add('wire_J1_%d' % i, Part.makeCylinder(.55, 11, V(x, 14.95, zt + .98), V(0, 1, 0)), ('#c62828', '#c62828', '#4a4f57', '#4a4f57', '#7a4fb0', '#e6e6e6')[i])     # pin 1 is at x = +3.75 on both sides
+# 100BASE-T1 pair: never touches the board. In at 3 o'clock under the board, away from the phases, up the core tube,
+# through its own two slip-ring circuits and out with the output. Inline connector P_T1 sits outside the housing.
+T1 = ('#f2c230', '#2fb5c7')
+YT, ZT, XC = -.35, -3.1, 19.0          # pair centre line under the board, start of the connector
+def twist(z0, z1, side, at): return [at(z0 + q, side * .32 * math.cos(q * .9), side * .32 * math.sin(q * .9)) for q in [(z1 - z0) * k / 12 for k in range(13)]]
+for side, n, (px, py) in zip((1, -1), '+-', sorted(pair, key=lambda p: -p[1])):
+    run = twist(6.6, XC, side, lambda q, u, v: (q, YT + u, ZT + v))
+    add('T1_in' + n, fuse(wire(.6, [(px, py, 0)] + run, (0, 0, -5), (1, 0, 0), 34, V(0, 1, 0), 8), cyl(.6, 0, Z_SR - 1, px, py)), T1[side < 0])
+    add('T1_out' + n, wire(.6, twist(Z_SR + SR_L, Z_SR + SR_L + 9, side, lambda q, u, v: (u, v, q)), (0, 0, 1), (0, 0, 1), 20, V(1, 0, 0), 8), T1[side < 0])
+def conn(x0, x1): return box(x0, x1, YT - 2.4, YT + 2.4, ZT - 1.8, ZT + 1.8)          # stand-in, 2-pin inline
+add('T1_socket_in', conn(XC, XC + 4), '#3b3f46'); add('T1_plug_prev', conn(XC + 4, XC + 8), '#d9c79a')
+add('T1_cable_prev', Part.makeCylinder(1.5, 5, V(XC + 8, YT, ZT), V(1, 0, 0)), '#6b5b95')
+add('T1_plug_next', box(-2.4, 2.4, -1.8, 1.8, Z_SR + SR_L + 9, Z_SR + SR_L + 13), '#d9c79a')
+# the other ten leads to the next joint, cut short here: 4 x 48 V, 4 x GND, RS-485 A and B
+for i, col in enumerate(['#c62828'] * 4 + ['#4a4f57'] * 4 + ['#7a4fb0', '#e6e6e6']):
+    x, y = polar(3.2, 36 * i); add('wire_out_%d' % i, cyl(.6, Z_SR + SR_L, Z_SR + SR_L + 6, x, y), col)
 # phase wires, 0.5 mm solid: motor pad, down, half-hole in the board edge, folded onto the back pad and soldered there
 def rod(d, pts):
     out = []
@@ -165,9 +185,10 @@ for n, y, hx, hy, ex, ey in (('C', -3.5, -14.21, -4.81, -13.4, -4.7), ('B', .4, 
     add('wire_phase_' + n, rod(.5, [(-13.9, y, Z_MOT + .4), (-13.9, y, 2.6), (hx, hy, .6), (hx, hy, -PCB_T - .3), (ex, ey, -PCB_T - .3)]), '#d98032')
 
 # --- assembly: names, groups, the turning joint -------------------------------
-asm = mcad.Assembly('Compact joint: GL30 motor, drive board, magnet tube, slip ring', tolerance_mm=.05)
+asm = mcad.Assembly('Compact joint: GL30 motor, drive board, magnet tube, slip ring, 100BASE-T1 pair', tolerance_mm=.05)
 STILL, TURNS = [asm.group(n) for n in ('Stands still', 'Turns with the output')]
-G = {n: asm.group(n, STILL) for n in ('Board', 'Housing and cover', 'Screws', 'Cables')}
+G = {n: asm.group(n, STILL) for n in ('Board', 'Housing and cover', 'Screws', 'Cables', '100BASE-T1 in')}
+G.update({n: asm.group(n, TURNS) for n in ('100BASE-T1 out', 'Leads to next joint')})
 # part: (shown name, group, bought or stand-in)
 INFO = {
     'housing': ('Housing', G['Housing and cover'], 0), 'back_cover': ('Back cover', G['Housing and cover'], 0),
@@ -177,19 +198,23 @@ INFO = {
     'motor_stator': ('GL30 stator', STILL, 1), 'motor_rotor': ('GL30 rotor', TURNS, 1),
     'core_tube': ('Core tube 4.5/4.0', STILL, 0), 'core_coupler': ('Core coupler', STILL, 0), 'slipring_stub': ('Slip ring, still end', STILL, 1),
     'output_tube': ('Output tube 5.5/5.0', TURNS, 0), 'magnet_N': ('Ring magnet, north half', TURNS, 1), 'magnet_S': ('Ring magnet, south half', TURNS, 1),
+    'T1_socket_in': ('P_T1 socket (stand-in)', G['100BASE-T1 in'], 1), 'T1_plug_prev': ('P_T1 plug from previous joint (stand-in)', G['100BASE-T1 in'], 1),
+    'T1_cable_prev': ('Shielded pair from previous joint', G['100BASE-T1 in'], 1), 'T1_plug_next': ('P_T1 plug to next joint (stand-in)', G['100BASE-T1 out'], 1),
     'output_hub': ('Output hub (stand-in for next link)', TURNS, 0), 'slipring_body': ('Slip ring M125-12, body', TURNS, 1)}
 NET = {'#e6e6e6': 'RS485 B', '#7a4fb0': 'RS485 A', '#4a4f57': 'GND', '#c62828': '48 V'}
-ID = {}
+ID, turning = {}, []
 for k, (shape, colour) in parts.items():
     if k in INFO: name, group, ref = INFO[k]
     elif k.startswith('screw_'): name, group, ref = k.replace('_', ' '), G['Screws'], 1
     elif k.startswith('wire_J1'): name, group, ref = 'J1 wire ' + NET[colour], G['Cables'], 1
+    elif k.startswith('T1_'): name, group, ref = 'T1 ' + k[-1], G['100BASE-T1 in' if k.startswith('T1_in') else '100BASE-T1 out'], 1
+    elif k.startswith('wire_out'): name, group, ref = 'Lead ' + NET[colour], G['Leads to next joint'], 1
     elif k.startswith('wire_J2'): name, group, ref = 'J2 lead ' + NET[colour], G['Cables'], 1
     else: name, group, ref = 'Phase wire ' + k[-1], G['Cables'], 1
     ID[k] = asm.part(name, shape, color=colour, group=group, reference=bool(ref))
+    if group in (TURNS, G['100BASE-T1 out'], G['Leads to next joint']): turning.append(k)
 
 asm.ground(ID['housing'])
-turning = [k for k in parts if k in INFO and INFO[k][1] == TURNS]
 asm.revolute('Output', ID['motor_stator'], ID['motor_rotor'])
 for k in parts:
     if k not in ('housing', 'motor_rotor'): asm.fixed(ID['motor_rotor' if k in turning else 'housing'], ID[k])
@@ -197,12 +222,13 @@ for k in parts:
 # --- checks -------------------------------------------------------------------
 for k in ('plug_J1_input', 'plug_J2_output'):
     asm.allow_overlap(ID['board_connectors'], ID[k], 'plugged in; the plug is drawn as a plain block')
-asm.allow_overlap(ID['wire_J2_6'], ID['wire_J2_7'], 'soft leads, drawn without squeezing')
 for a, b_, gap in (('magnet_N', 'board_pcb', .4), ('magnet_N', 'board_encoder', 1.4), ('output_tube', 'motor_stator', .2), ('output_tube', 'core_tube', .2),
                    ('back_cover', 'plug_J2_output', .4), ('housing', 'board_components', .4), ('housing', 'board_pcb', .05)):       # last one: locating pin in its hole, the wall is 0.25 away
     asm.clearance(ID[a], ID[b_], gap)
 for n in 'ABC':
     for b_, gap in (('housing', .5), ('board_components', .4), ('back_cover', .5)): asm.clearance(ID['wire_phase_' + n], ID[b_], gap)
+for n in '+-':
+    for b_, gap in (('board_components', .2), ('housing', .2), ('back_cover', .2)): asm.clearance(ID['T1_in' + n], ID[b_], gap)
 # J2 plug pulled 4.3 mm toward the centre, cover off
 sweep = fuse(box(-5.8, 5.8, 4.05 - 4.3, 6.1, zb, zb + 1.95), box(-6.475, 6.475, 4.05 - 4.3, 6.1, zb + .35, zb + 1.55))
 for k in ('board_components', 'board_pcb', 'output_tube', 'core_tube', 'magnet_N', 'magnet_S'):
