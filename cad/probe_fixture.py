@@ -1,7 +1,7 @@
 """Programming probe on the back of the compact joint: pogo-pin board, printed body and lid, two dowels, one O-ring. Shown by Crew's M-CAD viewer.
 
 The joint is shown as in step 13 of docs/assembly.html: board screwed in, cover off, phase wires not soldered, slip-ring leads hanging out.
-Housing, drive board, screws and J2 plug come from compact_joint.py, so a change there shows up here. After a change to the probe board,
+Housing, drive board, screws and J2 plug come from lib/joint_base.py, as in compact_joint.py, so a change there shows up here. After a change to the probe board,
 from the repo root:
   kicad-cli pcb export step --subst-models -f -o hardware/mech/probe_board.step hardware/probe_board/probe_board.kicad_pcb
 
@@ -10,16 +10,12 @@ The probe comes from -z. Its board uses the same x and y as the drive board, KiC
 
 Print both parts in PETG, 0.4 mm nozzle, 0.2 mm layers, 4 walls, no supports. Body: flat board face on the bed. Lid: flat outside on the bed.
 """
-import ast, math, os, re
+import math, os, re
 import FreeCAD as App, Part
 import mcad
+from lib import joint_base
 
-# the parts of compact_joint.py that are needed here, without motor and gears
-SRC = open(os.path.join(mcad.context['dir'], 'compact_joint.py')).read()
-def piece(a, b): i = SRC.index(a) if a else 0; return SRC[i:SRC.index(b, i)]
-J = {'__name__': 'joint'}
-for a, b in ((None, '# motor: file axis'), ('# Ethernet port P_T1', '# back cover'), ("for i, (x, y) in enumerate(HOLES):\n    add('screw_M1.6x5", 'for i, (x, y) in enumerate(COV)')):
-    exec(compile(piece(a, b), 'compact_joint.py', 'exec'), J)
+J = vars(joint_base)
 cyl, ring, box, cone, fuse, cut, moved, polar = (J[k] for k in ('cyl', 'ring', 'box', 'cone', 'fuse', 'cut', 'moved', 'polar'))
 Z_BACK, Z_RIM, R_CASE, COV = -J['PCB_T'], J['Z_COV'], J['R_CASE'], J['COV']
 
@@ -56,9 +52,7 @@ USB, SWD, BOOT, LED = (0, -19.0), (13.19, -13.19), (16.2, .5), (-8.5, 13.0)
 P = J['parts']
 case = cut(ring(2 * R_CASE, 2 * J['R_OUT'] + .1, J['Z_C0'], 14), box(-7.5, 7.5, 12, 20, -1, J['Z_MOT'] + .2))       # lower end of the gear case
 phase = [cyl(.5, -9.6, .6, *(q * 15.08 / math.hypot(*p) for q in p)) for p in ((-14.21, -4.81), (-14.99, .56), (-14.26, 4.65))]        # 14 mm long, not folded yet
-b_ = [(r * math.cos(a), r * math.sin(a)) for r, n, p in ((.42, 3, .5), (1.27, 9, .2)) for a in [2 * math.pi * k / n + p for k in range(n)]]
-pair = sorted(b_, key=lambda p: -p[0])[:2]
-table = ast.literal_eval(re.search(r'enumerate\((\(\(-4\.11.*?\)\))\):', SRC, re.S).group(1))         # J2 leads: x at the plug, place in the bundle, two bend strengths
+b_, pair, table = J['bundle'], J['pair'], J['J2_LEADS']
 LEADS = [b_[q[1]] for q in table]
 loose = [cyl(.6, -10.4, 1.5, x, y) for x, y in LEADS]
 ends = [LEADS[0:2], LEADS[2:4], LEADS[4:6], LEADS[6:8], LEADS[8:9], LEADS[9:]]
@@ -125,14 +119,17 @@ asm.allow_overlap(ID['board_connectors'], ID['plug_J1_input'], 'plugged in; the 
 
 # --- checks ------------------------------------------------------------------
 def kicad(path):                # pads of a board: reference -> (x, y, diameter, layer) of its first pad
-    t = open(os.path.join(mcad.context['dir'], path)).read(); res = {}
+    t = open(path).read(); res = {}
     for q in t.split('\n\t(footprint ')[1:]:
         ref = re.search(r'\(property "Reference" "([^"]+)"', q); at = re.search(r'\n\t\t\(at ([-\d.]+) ([-\d.]+)', q); pad = re.search(r'\n\t\t\(pad .*?\(size ([\d.]+)', q, re.S); lay = re.search(r'\n\t\t\(layer "([^"]+)"', q)
         if ref and at and pad: res[ref.group(1)] = (float(at.group(1)) - 150, 100 - float(at.group(2)), float(pad.group(1)), lay.group(1))
     return res
-drive, probe = kicad('../hardware/compact/compact.kicad_pcb'), kicad('../hardware/probe_board/probe_board.kicad_pcb')
-off = max(math.dist(drive[p][:2], c) for _, p, c, _, _ in PADS.values() if p); asm.check([ID['board_pcb']], 'Pad centres here and on the drive board differ by', round(off, 3), 'mm', off < .005 and all(drive[p][3] == 'B.Cu' for _, p, *_ in PADS.values() if p))
-off = max(math.dist(probe[v[0]][:2], PIN[k]) for k, v in PADS.items()); asm.check([ID['pcb']], 'Pin centres here and on the probe board differ by', round(off, 3), 'mm', off < .005)
+BOARDS = [os.path.join(mcad.context['dir'], '../hardware', q) for q in ('compact/compact.kicad_pcb', 'probe_board/probe_board.kicad_pcb')]
+if all(map(os.path.exists, BOARDS)):
+    drive, probe = map(kicad, BOARDS)
+    off = max(math.dist(drive[p][:2], c) for _, p, c, _, _ in PADS.values() if p); asm.check([ID['board_pcb']], 'Pad centres here and on the drive board differ by', round(off, 3), 'mm', off < .005 and all(drive[p][3] == 'B.Cu' for _, p, *_ in PADS.values() if p))
+    off = max(math.dist(probe[v[0]][:2], PIN[k]) for k, v in PADS.items()); asm.check([ID['pcb']], 'Pin centres here and on the probe board differ by', round(off, 3), 'mm', off < .005)
+else: asm.note('Not compared in this view: pad and pin positions against the KiCad files, which Crew does not show to this script. Run render_mcad.py of the M-CAD plugin on this file in the repository for that check.')
 # Where a tip can end up, each entry the largest sideways error in mm
 STACK = {'pin tail in its hole': (.55 - .406) / 2, 'drilled pin position': .05, 'pin tilt 1 degree, plunger play .03': math.sin(math.radians(1)) * (FREE - RATED) + .03, 'dowel glued in the probe board': .05,
          'dowel in the cover-screw thread, core 1.32 at most': (1.321 - 1.186) / 2, 'housing: cover holes to locating pin': .05, 'board in the housing: hole 1.55 on pin 1.4, screw holes 1.8 on 1.6': .10, 'board turned in its screw holes': .05, 'copper to holes on the drive board': .075}

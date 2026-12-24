@@ -1,6 +1,6 @@
 """Puts the animated 3D build steps into docs/assembly.html.
 
-Run from the repository root after a change to cad/compact_joint.py or cad/probe_fixture.py:
+Run from the repository root after a change to cad/compact_joint.py, cad/probe_fixture.py or cad/lib:
     freecadcmd util/assembly_player/make_film.py
 Shapes come from the model, the moves of each step are written below, player.js draws them.
 """
@@ -13,7 +13,7 @@ ROOT = os.getcwd() + '/'
 HERE = ROOT + 'util/assembly_player/'
 for q in ('/engine', ''): sys.path.insert(0, os.path.expanduser('~/projects/crew/plugins/mcad') + q)
 import mcad
-mcad.context.update(root=ROOT[:-1], dir=ROOT + 'cad')
+mcad.context.update(root=ROOT[:-1], dir=ROOT + 'cad'); sys.path.insert(0, ROOT + 'cad')        # for cad/lib
 g = {'__name__': 'x'}
 exec(compile(open(ROOT + 'cad/compact_joint.py').read(), 'compact_joint.py', 'exec'), g)
 PF = {'__name__': 'x'}; src = open(ROOT + 'cad/probe_fixture.py').read()

@@ -1587,6 +1587,27 @@ joint. The tool is `hardware/probe_board` with the printed fixture `cad/probe_fi
 | Unconnected / schematic parity | 0 / 0 | 0 / 0 |
 | ERC | 0 errors, 77 warnings | 0 errors, 77 warnings |
 
-pcb-studio was not available for this change, so these numbers come from `kicad-cli` directly. Still to run in pcb-studio:
-its DRC and the JLCPCB and PCBWay HDI profiles. `d82_report.png` was made with `changereport.py` on KiCad's own DRC results and
-has no 3D pictures.
+These numbers come from `kicad-cli` directly. pcb-studio, run afterwards, found one JLC error, see D83.
+
+## D83: Ground track 0.02 mm too close to a via, found by JLC's rules
+
+The new GNDD track of D82 on F.Cu passed the VDD microvia at (10.20, -1.40) with 0.18 mm from hole to copper. JLC's HDI rule
+is 0.20 mm. The USB_BOOT via on its other side leaves no room to only move it.
+
+- **Fix**: the 1.45 mm piece between the two holes is 0.15 mm wide instead of 0.20 mm and sits in the middle, 0.225 mm from both.
+  It connects capacitor C40 to ground. Zones refilled, the number of pour areas per layer is unchanged.
+- **Fab outputs**: `export/` and `export/jlc/` are new, with the commands of D82. Only the copper layers changed. BOM and
+  placement are the same as in D81. JLC stock and prices were not checked again.
+- **Fixture model**: the geometry it shares with the joint is now in `cad/lib/joint_base.py`, because Crew does not show one
+  CAD script to another. All shapes are the same as before.
+
+![](d83_report.png)
+
+| pcb-studio DRC, KiCad 10 | D81 board | D82 | D83 |
+|---|---|---|---|
+| Project rules | 1 warning (U3 library footprint) | the same one | the same one |
+| JLCPCB HDI (the order profile) | 0 | 1 | 0 |
+| JLCPCB standard | 138 | 139 | 138 |
+| PCBWay advanced / HDI | 1 | 2 | 1 |
+| PCBWay standard | 339 | 340 | 339 |
+| Unconnected / schematic parity | 0 / 0 | 0 / 0 | 0 / 0 |
