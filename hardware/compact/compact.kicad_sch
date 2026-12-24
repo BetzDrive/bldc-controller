@@ -9862,7 +9862,7 @@
 				)
 			)
 		)
-		(property "Footprint" "compact:TestPoint_Pad_D0.5mm"
+		(property "Footprint" "compact:TestPoint_Pad_D1.0mm"
 			(at 35.56 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -10807,7 +10807,7 @@
 				)
 			)
 		)
-		(property "Footprint" "compact:TestPoint_Pad_D0.5mm"
+		(property "Footprint" "compact:TestPoint_Pad_D1.0mm"
 			(at 35.56 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -11530,7 +11530,7 @@
 				)
 			)
 		)
-		(property "Footprint" "compact:TestPoint_Pad_D0.5mm"
+		(property "Footprint" "compact:TestPoint_Pad_D0.9mm"
 			(at 35.56 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -11821,7 +11821,7 @@
 				)
 			)
 		)
-		(property "Footprint" "compact:TestPoint_Pad_D0.5mm"
+		(property "Footprint" "compact:TestPoint_Pad_D1.0mm"
 			(at 35.56 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -12640,7 +12640,7 @@
 				)
 			)
 		)
-		(property "Footprint" "compact:TestPoint_Pad_D0.5mm"
+		(property "Footprint" "compact:TestPoint_Pad_D0.9mm"
 			(at 35.56 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -14421,7 +14421,7 @@
 		(uuid "ae60a03e-99ed-5850-b8be-55ded82ba5cc")
 		(property "Reference" "J14" (at 185.42 68.58 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right)))
 		(property "Value" "Conn_01x01_Pin" (at 182.88 71.12 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "compact:TestPoint_Pad_D0.5mm" (at 182.88 68.58 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "compact:TestPoint_Pad_D1.0mm" (at 182.88 68.58 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 182.88 68.58 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(property "Description" "Generic connector, single row, 01x01, script generated" (at 182.88 68.58 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "3fd9fac9-2094-5d0c-afbb-3f495b65827a"))
@@ -14441,7 +14441,7 @@
 		(uuid "bc04ff47-47a5-5b44-ac16-fd393978f55f")
 		(property "Reference" "J15" (at 185.42 71.12 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right)))
 		(property "Value" "Conn_01x01_Pin" (at 182.88 73.66 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "compact:TestPoint_Pad_D0.5mm" (at 182.88 71.12 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "compact:TestPoint_Pad_D1.0mm" (at 182.88 71.12 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 182.88 71.12 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(property "Description" "Generic connector, single row, 01x01, script generated" (at 182.88 71.12 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "7fd87920-e6de-5cfa-9eac-87153da3fe94"))

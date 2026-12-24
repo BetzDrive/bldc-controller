@@ -36,6 +36,14 @@ MODELS = {
         (-1.550, -1.510, 0.02, 1.550, 0.360, 0.30, (0.90, 0.88, 0.80)),       # floor
     ] + [(x - 0.10, 1.260, 0.00, x + 0.10, 1.560, 0.17, (0.80, 0.68, 0.30)) for x in (-0.40, 0.40)]
       + [(sx * 1.975 - 0.075, -1.510, 0.00, sx * 1.975 + 0.075, -0.110, 0.17, (0.80, 0.80, 0.78)) for sx in (-1, 1)],
+    # Korean Hroparts TYPE-C-31-M-12 (J1 on probe_board): shell 8.94 x 7.35 x 3.26 mm. -y (model) = opening.
+    'USB_C_HRO_TYPE-C-31-M-12.step': [(-4.47, -3.65, 0.00, 4.47, 3.70, 3.26, (0.75, 0.76, 0.78))],
+    # JST SM03B-SRSS-TB (J2 on probe_board): body 5.0 x 4.25 mm from the KiCad footprint fab layer, 2.95 mm high. -y (model) = opening.
+    'JST_SM03B-SRSS-TB.step': [(-2.50, -2.575, 0.00, 2.50, 1.675, 2.95, (0.90, 0.88, 0.80))],
+    # SOT-23-6 (U1, U2 on probe_board): body 1.6 x 2.9 mm, 1.45 mm high at most, leads to 2.8 mm.
+    'SOT-23-6.step': [(-0.80, -1.45, 0.05, 0.80, 1.45, 1.45, (0.16, 0.16, 0.18)), (-1.40, -1.20, 0.00, 1.40, 1.20, 0.15, (0.80, 0.80, 0.78))],
+    # C&K PTS645SM43SMTR92 (SW1 on probe_board): body 6 x 6 mm, 4.3 mm to the top of the 3.5 mm round button (drawn square).
+    'SW_PTS645SM43SMTR92.step': [(-3.00, -3.00, 0.00, 3.00, 3.00, 3.45, (0.16, 0.16, 0.18)), (-1.75, -1.75, 3.45, 1.75, 1.75, 4.30, (0.30, 0.30, 0.32))],
     # TI DRB0008B VSON-8 (U12/U13 on compact, THVD2450DRBR): datasheet drawing 4218876/A, 3.0 x 3.0 x 1.0 max.
     'VSON-8_3x3mm.step': [
         (-1.50, -1.50, 0.05, 1.50, 1.50, 0.95, (0.12, 0.12, 0.13)),

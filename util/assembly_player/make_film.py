@@ -1,6 +1,6 @@
 """Puts the animated 3D build steps into docs/assembly.html.
 
-Run from the repository root after a change to cad/compact_joint.py:
+Run from the repository root after a change to cad/compact_joint.py or cad/probe_fixture.py:
     freecadcmd util/assembly_player/make_film.py
 Shapes come from the model, the moves of each step are written below, player.js draws them.
 """
@@ -16,6 +16,8 @@ import mcad
 mcad.context.update(root=ROOT[:-1], dir=ROOT + 'cad')
 g = {'__name__': 'x'}
 exec(compile(open(ROOT + 'cad/compact_joint.py').read(), 'compact_joint.py', 'exec'), g)
+PF = {'__name__': 'x'}; src = open(ROOT + 'cad/probe_fixture.py').read()
+exec(compile(src[:src.index('# --- assembly')], 'probe_fixture.py', 'exec'), PF)       # the programming probe, shapes only
 
 # --- solid parts ------------------------------------------------------------
 LIVE = ('wire_J2', 'T1_in', 'wire_phase', 'wire_out')      # these bend, so the player draws them itself
@@ -32,6 +34,10 @@ for k, (s, c, pl) in g['parts'].items():
     if k.startswith(LIVE): continue
     if pl: s = s.copy(); s.Placement = mcad.placement(pl if len(pl) == 7 else tuple(pl) + (1, 0, 0, 0))
     add(k, s, c)
+many = Part.makeCompound; ZU = PF['Z_PR'] - 1.63         # height of the USB plug
+for k, s, c in (('board_pads', many([Part.makeCylinder(d / 2, .03, V(x, y, PF['Z_BACK'] - .03)) for _, _, (x, y), d, _ in PF['PADS'].values()]), '#f0c040'), ('probe_body', PF['body'], '#e8a33d'), ('probe_lid', PF['lid'], '#d98a2b'), ('probe_pcb', PF['big'], '#2f5fa8'),
+                ('probe_parts', many(PF['others']), '#3b3f46'), ('probe_pins', many(list(PF['pins'].values()) + PF['tails'] + PF['dowels']), '#d9b45a'), ('probe_oring', PF['oring'], '#2b2e33'), ('probe_screws', many(PF['screws']), '#5a5f66'),
+                ('probe_usb', many([Part.makeBox(11, 14, 5.6, V(-5.5, -36.8, ZU - 2.8)), Part.makeCylinder(1.8, 26, V(0, -36.7, ZU), V(0, -1, 0))]), '#8a94a0')): add(k, s, c)
 YR, ZT = g['YE'] - .7, g['ZS'] - .17        # where the Ethernet pair ends at P_T1
 for i in range(6): add('contact_%d' % i, Part.makeBox(1.05, 1.0, 4, V(-.525, -.5, -.4)), '#d9b45a')
 for k in parts:
@@ -153,17 +159,16 @@ def turning(t0, t1, turns, names=TURN_ALL):     # the joint turns: sun 4 times a
 def upright(at):            # whole turns are over: count from zero again
     pose(TURN_ALL + SPIN, at=at, r=0); pose(ids('gear_planet'), at=at, a=0)
 
-step(1); scene(BOARD); pose(ids('plug_J1', 'wire_J1'), o=(0, 14, 0)); show(ids('plug_J1', 'wire_J1')); pose(MAG, o=(0, 0, 16)); top_ = cam(-90, 58, UPS, 0, 19, 24)
-label('board_encoder', 'Encoder'); label(['board_pcb', (5.19, -2.43, 0)], 'J8, boot', 'to ground at power-on', 1, 2); label(['board_pcb', (4.6, -4.2, 0)], 'J14 and J15, USB', '', 1, 2); label(['board_pcb', (9.2, -10.6, 0)], 'J6 and J7, debug', '', 1, 2); label('plug_J1', 'J1', 'power and RS-485', 0, 1); label('magnet_N', 'Ring magnet', 'turn it by hand', 3, 3)
-move(ids('plug_J1', 'wire_J1'), .8, 2, o=(0, 0, 0)); beat(3, 0, top_); beat(2.6, 1); beat(2, 2)
-show(MAG); move(MAG, .1, 1.1, o=(0, 0, 1.4)); move(MAG, 1.1, 4.2, r=360); beat(4.4, 3); pose(MAG, at=now + .5, r=0)
+step(1); scene(BOARD); pose(ids('plug_J1', 'wire_J1'), o=(0, 14, 0)); show(ids('plug_J1', 'wire_J1')); top_ = cam(-90, 58, UPS, 0, 19, 24)
+label('plug_J1', 'J1', 'power and RS-485', 0, 1); label('board_encoder', 'Encoder', 'faces the motor', 0, 1); label('board_pads', 'Pads for the probe', 'on the back', 2, 2)
+move(ids('plug_J1', 'wire_J1'), .8, 2, o=(0, 0, 0)); beat(3, 0, top_); beat(2.4, 1); beat(3.2, 2, cam(-90, 62, DN, 0, 19, 24), hi=['board_pads'])
 
 step(2); w_ = cam(130, 38, DN, 0, 22, 26, jump=True); scene(MOTOR, True); pose(ids('phase_'), k='straight', o=dn(9)); show(ids('phase_'))
 label('phase_B', 'Phase wires', '0.5 mm, 14 mm long'); label('motor_stator', 'GL30 motor', 'back side up')
 beat(2.2, 0, w_); one_by_one(ids('phase_'), .1, 1, o=(0, 0, 0)); beat(3, 1)
 
 step(3); pose(['housing'], o=dn(20)); ready(ids('screw_M3'), dn(32)); show(['housing'])
-label('housing', 'Housing'); label('screw_M3x4_0', 'Screw A', 'brass or titanium', 2); label('phase_B', 'Phase wires', 'through the window')
+label('housing', 'Housing'); label('screw_M3x4_0', 'Screw A', 'with threadlocker', 2); label('phase_B', 'Phase wires', 'through the window')
 beat(2.4, 0, cam(130, 38, DN, -9, 30, 30), hi=['housing']); move(['housing'], .1, 2.2, o=(0, 0, 0)); beat(2.8, 1); show(ids('screw_M3')); screws(ids('screw_M3'), 0, .3, 1.3); beat(2.8, 2)
 
 step(4); pose(['gear_sun'], o=up(14)); ready(ids('screw_sun'), up(24)); show(SUN)
@@ -213,8 +218,13 @@ step(12, 2); HOLD, RM = ['magnet_holder'], ids('magnet_N', 'magnet_S'); pose(HOL
 label('magnet_N', 'Ring magnet', '9 × 6 × 2 mm'); label('magnet_holder', 'Magnet holder', '', 0, 1); label('T1_receptacle', 'P_T1', 'goes through first', 0, 1); label('contact_', 'Contacts', 'follow one after another', 0, 1); label('output_tube', 'Output tube', '', 1)
 move(RM, 1.4, 2.6, o=dn(43)); beat(3, 0, c12); move(MAG, .1, 3.2, o=(0, 0, 0)); beat(3.6, 1); beat(2, 2, cam(130, 40, DN, -11, 29, 28), hi=['magnet_'])
 
-step(13, 2); pose(BOARD, o=dn(50)); ready(F_SCREWS, dn(26)); label('phase_B', 'Phase wires'); label('board_pcb', 'Drive board', 'top side down', 1); label('T1_receptacle', 'P_T1', 'goes through first', 0, 2); label('contact_', 'Contacts', 'follow', 1, 2); label(['housing', (12.61, -2.22, -1)], 'Locating pin', 'goes into hole H4', 0, 2); label('screw_M1.6', 'Screw F', 'three times', 3, 3)
-beat(2, 0, cam(130, 40, DN, -12, 30, 28), hi=['phase_']); show(BOARD); move(BOARD, .3, 2.8, o=dn(16)); beat(3, 1, cam(130, 38, DN, -16, 38, 32)); move(BOARD, .1, 1.7, o=(0, 0, 0)); beat(2.2, 2); show(F_SCREWS); screws(F_SCREWS, 0, .3, 1.1); beat(2.9, 3, cam(130, 42, DN, -8, 25, 26)); move(ids('phase_'), .4, 1.8, k='fold'); beat(2.6, 4, cam(175, 50, DN, -3, 18, 22), hi=['phase_'])
+step(13, 2); pose(BOARD, o=dn(50)); ready(F_SCREWS, dn(26)); label('phase_B', 'Phase wires', '', 0, 3); label('phase_B', 'Phase wires', 'solder them now', 10, 10); label('board_pcb', 'Drive board', 'top side down', 1, 3); label('T1_receptacle', 'P_T1', 'goes through first', 0, 2); label('contact_', 'Contacts', 'follow', 1, 2); label(['housing', (12.61, -2.22, -1)], 'Locating pin', 'goes into hole H4', 0, 2); label('screw_M1.6', 'Screw F', 'three times', 3, 3)
+beat(2, 0, cam(130, 40, DN, -12, 30, 28), hi=['phase_']); show(BOARD); move(BOARD, .3, 2.8, o=dn(16)); beat(3, 1, cam(130, 38, DN, -16, 38, 32)); move(BOARD, .1, 1.7, o=(0, 0, 0)); beat(2.2, 2); show(F_SCREWS); screws(F_SCREWS, 0, .3, 1.1); beat(2.9, 3, cam(130, 42, DN, -8, 25, 26)); 
+PROBE = [k for k in ids('probe_') if k != 'probe_usb']; USB = ['probe_usb']; pose(PROBE, o=dn(50)); pose(USB, o=(0, -18, 0))
+label('probe_body', 'Probe', 'pins toward the joint', 4, 9); label('T1_receptacle', 'P_T1', 'through the tube in the lid', 4, 4); label('probe_usb', 'USB-C', 'power and data', 6, 7); label(['probe_parts', (16.2, .5, PF['Z_PR'] - 4.3)], 'BOOT', 'hold while plugging in', 6, 6); label('output_flange', 'Output flange', 'turn it by hand', 7, 7)
+show(PROBE); move(PROBE, .3, 2.8, o=dn(18)); beat(3.2, 4, cam(130, 34, DN, -18, 44, 34)); move(PROBE, .2, 1.8, o=(0, 0, 0)); beat(2.6, 5, cam(130, 36, DN, -10, 34, 32))
+show(USB); move(USB, 1.2, 2.4, o=(0, 0, 0)); beat(3.4, 6, cam(-60, 42, DN, -8, 34, 38)); turning(.6, 5.6, 1, TURN); beat(6, 7, cam(-60, 14, UPS, 14, 40, 44), 2); upright(now - .1)
+move(USB, .1, 1, o=(0, -18, 0)); beat(1.1, 8); hide(USB); move(PROBE, .1, 2, o=dn(50)); beat(2.2, 8, cam(130, 34, DN, -18, 44, 34)); pose(PROBE + USB, at=now + .5, o=(0, 0, 0)); hide(PROBE); move(ids('phase_'), .8, 2.2, k='fold'); beat(3, 9, cam(175, 50, DN, -3, 18, 22), hi=['phase_'])
 
 step(14, 2); PL = ids('plug_J2'); pose(PL, o=(0, -4.05, -20), a=-90); c14 = cam(128, 44, DN, -6, 19, 24)
 label('T1_receptacle', 'P_T1', 'hangs out of the way', 0, 4); label('T1_receptacle', 'P_T1', '', 5); label('plug_J2', 'J2 plug', 'upright, opening up', 1, 2); label('plug_J2', 'J2 plug', '', 3); label('board_connectors', 'J2 on the board', '', 0, 2); label('contact_5', 'Last contact', 'purple lead, pin 1', 2, 2); label('lead_0', 'Black lead', '48 V, pin 6', 1, 7); label('pair_1', 'Ethernet pair', 'at 3 o\'clock, past J2', 5, 7)
@@ -240,7 +250,7 @@ for i, s in enumerate(steps):
     card = doc[doc.index('data-crew-id="step-%d"' % s['n']):]; card = card[:card.index('</article>')]
     want = sum(q.count('<li>') for q in re.findall(r'<ol>.*?</ol>', card, re.S)); have = sorted({b['li'] for b in beats if b['s'] == i and b['li'] >= 0}); assert have == list(range(want)), ('step', s['n'], 'text lines', want, 'film', have)
 for k in parts_all:
-    assert k in seen or k in (), ('never shown at the end', k); d = cur.get(k, {}); assert tuple(d.get('o', (0, 0, 0))) == (0, 0, 0) and d.get('a', 0) == 0 and d.get('r', 0) == 0, (k, d)
+    assert k in seen or k.startswith('probe_'), ('never shown at the end', k); d = cur.get(k, {}); assert tuple(d.get('o', (0, 0, 0))) == (0, 0, 0) and d.get('a', 0) == 0 and d.get('r', 0) == 0, (k, d)
 
 # --- write ------------------------------------------------------------------
 cs = lambda o: json.dumps(o, separators=(',', ':'), ensure_ascii=False).replace('</', '<\\/')

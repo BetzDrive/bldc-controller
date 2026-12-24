@@ -1,0 +1,16 @@
+Value,Reference,Qty,Footprint,MPN,LCSC,Description,Price each USD,Price per board USD
+USB-C 16P,J1,1,USB_C_Receptacle_HRO_TYPE-C-31-M-12,TYPE-C-31-M-12,C165948,"USB-C socket, USB 2.0",0.189,0.189
+5.1k,"R1,R2",2,R_0402_1005Metric,0402WGF5101TCE,C25905,USB-C sink resistor,0.001,0.002
+USBLC6-2SC6,U1,1,SOT-23-6,USBLC6-2SC6,C7519,ESD protection of the USB lines,0.163,0.163
+27,"R3,R4",2,R_0402_1005Metric,0402WGF270JTCE,C25100,"USB series resistor, RP2350 data sheet",0.001,0.002
+1uF 25V,C1,1,C_0402_1005Metric,CL05A105KA5NQNC,C52923,Input capacitor,0.004,0.004
+TPS2553DBV,U2,1,SOT-23-6,TPS2553DBVR,C55266,Current-limited power switch,0.542,0.542
+100k,R5,1,R_0402_1005Metric,0402WGF1003TCE,C25741,"Sets the current limit, about 0.26 A",0.001,0.001
+1uF 25V,C2,1,C_0402_1005Metric,CL05A105KA5NQNC,C52923,Output capacitor,0.004,0.004
+1k,R6,1,R_0402_1005Metric,0402WGF1001TCE,C11702,Power light resistor,0.001,0.001
+red,D2,1,LED_0603_1608Metric,KT-0603R,C2286,Power light,0.008,0.008
+SS210,D1,1,D_SMA,SS210,C14996,Schottky diode 100 V 2 A: the joint cannot feed back into the USB port,0.032,0.032
+BOOT,SW1,1,SW_SPST_PTS645Sx43SMTR92,PTS645SM43SMTR92LFS,C221880,Hold while plugging in USB,0.285,0.285
+Debug Probe,J2,1,JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,SM03B-SRSS-TB(LF)(SN),C160403,"SWD, cable of the Raspberry Pi Debug Probe",0.188,0.188
+Spring pin,"P1,P2,P3,P4,P5,P6,P7,P8",8,MillMax_0985_SpringPin,0985-0-15-20-71-14-11-0,,"Spring pin, soldered by hand on the front",1.040,8.320
+Total,,23,,,,"Prices of 2026-12-24 at small quantity, board not included",,9.74

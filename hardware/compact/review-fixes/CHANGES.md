@@ -1549,3 +1549,44 @@ schematic change.
 - **Not confirmed**: part rotations in JLC's placement preview, and U6's exposed pad, which is not connected on this board.
   MPS's search listings confirm U6 pins 10 and 11 for the MAQ600A itself, pins 4, 5, 7 and 12 for the MA600A, and pins 13
   and 14 for the MA600. Compare the full pin table in the MAQ600A datasheet before ordering.
+
+## D82: Programming pads on the back, for the pogo-pin probe
+
+The seven programming pads moved from the top to the bottom, so the board can be programmed after it is screwed into the
+joint. The tool is `hardware/probe_board` with the printed fixture `cad/probe_fixture.py`. No other part moved.
+
+| Pad | Net | x, y from the board centre (mm) | Size (mm) |
+|---|---|---|---|
+| J14 | /USB_DP | 5.35, 3.10 | 1.0 |
+| J15 | /USB_DM | 6.10, -0.30 | 1.0 |
+| J8 | /USB_BOOT | 10.35, -1.72 | 1.0 |
+| J6 | /SWCLK | 10.34, -9.79 | 0.9 |
+| J7 | /SWDIO | 9.20, -10.88 | 0.9 |
+| J10 | GNDD | 13.00, -5.65 | 1.0 |
+| J9 | VDD | 13.25, -4.40 | 1.0 |
+
+- **Power** comes through bare GND and VBUS copper that was already there, at (-5.75, 3.10) and (7.32, 9.10). The J2 plug
+  does not cover either spot, so programming also works with J2 plugged in.
+- **VDD has no pin on the probe.** The pad is only a measuring point.
+- **Three pads lie inside U3's courtyard**: J6, J7 and J10. The gap from pad to U3 copper is 0.13 to 0.4 mm. No rule or
+  exclusion was changed for this. With all position errors added up, a tip moves 0.64 mm. The nearest foreign copper is
+  0.65 mm (SWDIO), 0.68 mm (SWCLK) and 0.69 mm (GNDD) from the edge of the tip. The SWCLK and SWDIO pins aim 0.2 mm outward,
+  away from U3, to get there. The margin on SWDIO is only 0.01 mm.
+- **Contact on the two small pads**: the likely error is 0.23 mm and the room is 0.25 mm. In the worst case of 0.64 mm a
+  tip can miss the pad. It then touches solder mask, not a pin of U3.
+- **Tracks**: 45 and 90 degrees only, none on In2 or In3. The number of pour areas is the same on every layer. The new USB_DP
+  via removes a strip of the In2 plane, about 0.5 mm wide, at the edge of the centre hole.
+- **Fab outputs**: `export/` and `export/jlc/` are new. The same commands on the D80 board gave the D81 files again, apart
+  from dates. BOM and placement are unchanged. JLC stock and prices were not checked again.
+
+![](d82_report.png)
+
+| Check | Before (`bc58518`) | After |
+|---|---|---|
+| DRC, KiCad 10, zones refilled | 1 warning (U3 library footprint) | the same one |
+| Unconnected / schematic parity | 0 / 0 | 0 / 0 |
+| ERC | 0 errors, 77 warnings | 0 errors, 77 warnings |
+
+pcb-studio was not available for this change, so these numbers come from `kicad-cli` directly. Still to run in pcb-studio:
+its DRC and the JLCPCB and PCBWay HDI profiles. `d82_report.png` was made with `changereport.py` on KiCad's own DRC results and
+has no 3D pictures.

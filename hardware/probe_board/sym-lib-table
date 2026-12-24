@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "probe_board")(type "KiCad")(uri "${KIPRJMOD}/probe_board.kicad_sym")(options "")(descr "TPS2553"))
+)
