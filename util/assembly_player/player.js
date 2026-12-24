@@ -178,7 +178,11 @@ const css = document.createElement("style"); css.textContent = `
 .asm-btn:hover{border-color:var(--accent)}.asm-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.asm-btn:disabled{opacity:.4;cursor:default}.asm-btn[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .asm-btn.is-main{background:var(--accent);color:var(--bg);border-color:var(--accent);min-width:84px}.asm-btn.is-small{min-height:28px;padding:0 11px;border-radius:999px;font-size:12px;color:var(--accent)}
 .asm-pick{max-width:min(320px,100%);min-width:0;-webkit-appearance:none;appearance:none;color-scheme:dark}.asm-pick option{background:var(--surface2);color:var(--text)}
-@media(max-width:760px){.asm-stage{grid-template-columns:minmax(0,1fr)}.asm-view{height:min(92vw,52vh);min-height:260px}.asm-side{height:auto;max-height:27vh;border-left:0;border-top:1px solid var(--border);padding:12px 0 0 14px}.asm-gap{display:none}.asm-pick{flex:1 1 100%;order:9}.asm-a{font-size:11.5px}.asm-row{padding:4px 12px 12px}.asm-btn{padding:0 12px}}
+.asm-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;font:700 17px var(--font-sans);color:var(--bg);background:var(--accent);border:0;border-radius:999px;padding:0 26px 0 22px;height:58px;white-space:nowrap;cursor:pointer;box-shadow:0 6px 28px rgba(0,0,0,.55)}
+.asm-big::before{content:"";border-left:16px solid var(--bg);border-top:10px solid transparent;border-bottom:10px solid transparent}.asm-big[hidden]{display:none}.asm-big:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+@media(max-width:760px){#asm3d.is-live{display:flex;flex-direction:column}.asm-stage{display:contents}.asm-view{height:min(88vw,50vh);min-height:250px}.asm-scrub{order:1;padding:10px 12px 0}
+.asm-row{order:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:2px 12px 12px}.asm-gap{display:none}.asm-btn{padding:0 6px;min-height:44px}.asm-btn.is-small{padding:0 12px;min-height:36px}.asm-pick{grid-column:1/-1;order:9;max-width:none;padding:0 12px}
+.asm-side{order:3;height:auto;border-left:0;border-top:1px solid var(--border);padding:14px 0 0 14px}.asm-text{overflow:visible}.asm-a{font-size:11.5px}}
 `; document.head.append(css);
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids); return e; };
 const btn = (text, label, fn, cls = "") => { const b = el("button", "asm-btn " + cls, text); b.type = "button"; b.setAttribute("aria-label", label); b.title = label; b.addEventListener("click", fn); return b; };
@@ -187,6 +191,7 @@ cv.setAttribute("role", "img"); cv.tabIndex = 0;
 const cards = D.steps.map((s) => document.querySelector(`[data-crew-id="step-${s.n}"]`)), titles = cards.map((c) => c.querySelector("h3").textContent);
 const head = el("h3", "asm-title"), text = el("div", "asm-text"), view = el("div", "asm-view", cv, svg), side = el("div", "asm-side", head, text);
 const bPlay = btn("Play", "Play", () => playing ? stop() : play(last), "is-main"), bPrev = btn("Back", "Previous step", () => go(-1)), bNext = btn("Next step", "Play the next step", () => go(1), "is-main2");
+const bBig = btn("Play the build", "Play the whole build", () => play(last)); bBig.className = "asm-big"; view.append(bBig);
 const bCut = btn("See inside", "Cut the case open", () => { userCut = !inside; draw(); }), bHome = btn("Reset view", "Reset the view", () => { yaw = pitch = 0; zoom = 1; draw(); }), bSpeed = btn("1×", "Change the speed", () => { speed = speed === 1 ? 2 : speed === 2 ? .5 : 1; bSpeed.textContent = speed + "×"; });
 const pick = el("select", "asm-btn asm-pick"); pick.setAttribute("aria-label", "Go to a step"); titles.forEach((t, i) => { const o = el("option", "", t); o.value = i; pick.append(o); });
 const bar = el("input", "asm-bar"); bar.type = "range"; bar.min = 0; bar.max = last; bar.step = .05; bar.setAttribute("aria-label", "Position in the film");
@@ -274,7 +279,7 @@ function frame(ms) {
   gl.uniform1f(U.L, 0); gl.uniform1f(U.Z, 0); gl.bindVertexArray(vw); gl.bindBuffer(gl.ARRAY_BUFFER, bw);
   for (const k in D.wires) { const a = val(k, "v", T, 0); if (a < .01) continue; const w = D.wires[k], m = place(k, T), P = line(k, T).P, d = tube(P, w.n, w.r); m.a = a; m.P = P; poses[k] = m; paint(k, m, w.rgb); gl.bufferData(gl.ARRAY_BUFFER, d, gl.DYNAMIC_DRAW); gl.drawArrays(gl.TRIANGLES, 0, d.length / 6); }
   labels(st, bi, Vw, S, c, W, H, poses, (k, p) => cut.has(k) && p[0] * kd[0] + p[1] * kd[1] > 0);
-  bar.value = T; [...marks.children].forEach((m, i) => m.classList.toggle("is-past", i < st || (i === st && T >= last - .05) || (i === st && T > D.steps[i].t)));  bPlay.textContent = playing ? "Pause" : T >= last - .05 ? "Play all" : "Play"; bPlay.setAttribute("aria-label", bPlay.textContent); bCut.setAttribute("aria-pressed", inside); bHome.disabled = !(yaw || pitch || zoom !== 1); cv.setAttribute("aria-label", "3D view. " + titles[st]);
+  bar.value = T; [...marks.children].forEach((m, i) => m.classList.toggle("is-past", i < st || (i === st && T >= last - .05) || (i === st && T > D.steps[i].t)));  bPlay.textContent = playing ? "Pause" : T >= last - .05 ? "Play all" : "Play"; bPlay.setAttribute("aria-label", bPlay.textContent); bBig.hidden = !done; bCut.setAttribute("aria-pressed", inside); bHome.disabled = !(yaw || pitch || zoom !== 1); cv.setAttribute("aria-label", "3D view. " + titles[st]);
   if ((playing || home) && live) draw(); else tPrev = 0;
 }
 let live = true; const draw = () => { if (!queued) { queued = true; requestAnimationFrame(frame); } };
