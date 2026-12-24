@@ -2,6 +2,8 @@
 
 The board comes from KiCad. After a board change, from the repo root:
   kicad-cli pcb export step --subst-models -f -o hardware/mech/compact_board.step hardware/compact/compact.kicad_pcb
+The output board (J3, J4, slip-ring leads) works the same way:
+  kicad-cli pcb export step --subst-models -f -o hardware/mech/output_board.step hardware/output_board/output_board.kicad_pcb
 hardware/mech/compact_stack.step is this assembly for other CAD programs (M-CAD tool export_step_bom makes a new one).
 
 Frame: board centre is the origin, board top face is z = 0, +z points at the motor
@@ -35,6 +37,8 @@ BRG_GAP = 1.0                       # between the two output bearings; more make
 R_CASE = 19.0                       # outside of gear case, housing foot and cover: flush from end to end
 M2_LOW, M2_TOP = (28, 145, 215, 325), (45, 135, 225, 315)       # radial screws, case to housing and case to bearing cap
 YE = 14.75                          # inner end of the Ethernet receptacle P_T1, behind J2; its plug ends flush with the case
+OB_T, OB_FLOOR = .8, .6             # output board, and the flange floor under it
+GAP_LINK = .2                       # headers J3 and J4 (2.0 tall) to the next link
 # ----------------------------------------------------------------------------
 Z_MOT = GAP_TOP + FLOOR             # motor back face
 Z_ROT = Z_MOT + 15.7                # rotor front face
@@ -207,20 +211,32 @@ add('bearing_cap', cap, '#8fb3d1')
 brg = fuse(ring(32, 29.6, 0, 4), ring(27.4, 25, 0, 4), ring(29.7, 27.3, .8, 3.2))      # stand-in, 25 x 32 x 4
 add('bearing_6705_in', brg, '#dfe3e8', (0, 0, Z_B0)); add('bearing_6705_out', brg, '#dfe3e8', (0, 0, Z_B1 - 4))
 add('bearing_spacer', ring(27.6, 25, Z_B0 + 4, Z_B1 - 4), '#77808c')
-M25 = [polar(10, a) for a in (45, 135, 225, 315)]
+M25 = [polar(10, a) for a in (-28, -70, 250, 208)]          # clear of the output board
+M2B = [(-7.2, 4.6), (7.2, 4.6)]      # screws of the output board, H1 and H2 in its KiCad file
 car = cut(fuse(cyl(30, Z_CAR, Z_CAR1), cyl(27, Z_CAR1 - .1, Z_B0), cyl(25, Z_B0 - .1, Z_B1 - .1)), cyl(SR_OD + .02, 0, 80),
-          *[cyl(3, Z_CAR - 1, Z_CAR1, *polar(ORBIT, a)) for a in gears.angles], *[cyl(2.1, Z_B1 - 6, 60, x, y) for x, y in M25])
+          *[cyl(3, Z_CAR - 1, Z_CAR1, *polar(ORBIT, a)) for a in gears.angles], *[cyl(2.1, Z_B1 - 6, 60, x, y) for x, y in M25], *[cyl(1.6, Z_B1 - 5, 60, x, y) for x, y in M2B])
 add('carrier', car, '#b9c4a7')
-Z_F0 = Z_B1 + .4; Z_F1 = Z_F0 + 2.6
-# The slip ring ends 4 mm below the output face. Its leads turn sideways there and leave through a slot in the face, so the next link can be
-# a flat sheet-metal plate without a hole for them.
-SLOT_W, Z_SLOT = 7.2, Z_F1 - 2.1
-LINK = [(x, y) for x in (-7.5, 7.5) for y in (-12.5, 12.5)]         # M3 threads for the next link, a 15 x 25 mm rectangle
-out = cut(fuse(cyl(27, Z_B1, Z_F0 + .1), cyl(34, Z_F0, Z_F1)), cyl(8.6, 0, 80), *[cyl(2.7, 0, 80, x, y) for x, y in M25], *[cone(2.7, 5.2, Z_F1 - 1.3, Z_F1 + .01, x, y) for x, y in M25],
-          *[cyl(2.5, 0, 80, *q) for q in LINK], box(-SLOT_W / 2, SLOT_W / 2, 0, 20, Z_SLOT, 60),
-          cone(8.6, 10.8, Z_SLOT - .8, Z_SLOT + .01, 0, 0).common(box(-SLOT_W / 2, SLOT_W / 2, 0, 9, 0, 60)))       # bevel where the leads turn into the slot
+# output board: the slip ring's front leads come straight up through its twelve holes and are soldered on top; J3 and J4 feed the next joint.
+# It lies in a pocket of the output flange, on a thin floor that also clamps the bearings' inner rings all round.
+Z_PB = Z_B1 + OB_FLOOR; Z_PT = Z_PB + OB_T      # board, back and front
+Z_F0 = Z_B1 + .4; Z_F1 = Z_PT + 2.0 + GAP_LINK
+o = mcad.step('../hardware/mech/output_board.step'); o.translate(V(-150, 100, Z_PT - .795))
+big = max(o.Solids, key=lambda q: q.Volume)
+back = min((f for f in big.Faces if abs(f.normalAt(0, 0).z) > .99), key=lambda f: f.CenterOfMass.z); back.translate(V(0, 0, Z_PB - back.CenterOfMass.z))
+add('outboard_pcb', back.extrude(V(0, 0, OB_T)), '#1f6b45')
+add('outboard_connectors', Part.makeCompound([q for q in o.Solids if not q.isSame(big)]), '#f1ead8')
+def pocket(z0, z1):                 # board outline plus 0.2 mm, open toward 12 o'clock
+    f = Part.Face(back.OuterWire.makeOffset2D(.2)); f.translate(V(0, 0, z0 - Z_PB)); w = f.BoundBox.XMax
+    return f.extrude(V(0, 0, z1 - z0)).fuse(box(-w, w, 12, 20, z0, z1))
+LINK = [(x, y) for x in (-13.5, 13.5) for y in (-8, 8)]             # M3 threads for the next link, a 27 x 16 mm rectangle
+out = cut(fuse(cyl(27, Z_B1, Z_F0 + .1), cyl(2 * R_CASE, Z_F0, Z_F1)), cyl(9.4, 0, 80), pocket(Z_PB, 60), pocket(Z_F0 - .1, Z_PB + .1).cut(cyl(27, 0, 60)),
+          *[cyl(2.7, 0, 80, x, y) for x, y in M25], *[cone(2.7, 5.2, Z_F1 - 1.3, Z_F1 + .01, x, y) for x, y in M25], *[cyl(2.4, 0, 60, *q) for q in M2B], *[cyl(2.5, 0, 80, *q) for q in LINK])
+assert len(out.Solids) == 1, 'output flange falls apart'
 add('output_flange', out, '#b9c4a7')
-add('next_link', cut(fuse(cyl(2 * R_CASE, Z_F1, Z_F1 + 2), box(-R_CASE, R_CASE, 0, 34, Z_F1, Z_F1 + 2)), *[cyl(3.4, 0, 80, *q) for q in LINK]), '#c3c9d0')     # example, 2 mm sheet
+for i, (x, y) in enumerate(M2B): add('screw_outboard_M2x5_%d' % i, fuse(cyl(4, Z_PT, Z_PT + 1.6, x, y), cyl(1.55, Z_PT - 5, Z_PT + .1, x, y)), '#5a5f66')
+J3, J4 = (-2.5, 11.15), (7.35, 13.6)        # connector centres in the KiCad file
+add('next_link', cut(fuse(cyl(2 * R_CASE, Z_F1, Z_F1 + 2), box(-R_CASE, R_CASE, 0, 34, Z_F1, Z_F1 + 2)), *[cyl(3.4, 0, 80, *q) for q in LINK],
+    box(J3[0] - 2.4, J3[0] + 2.4, 11.9, 17.6, 0, 80)), '#c3c9d0')     # example, 2 mm sheet; the window is for pressing J3's latch
 screw25, screw2 = fuse(cone(2.5, 4.9, -1.25, -.05, 0, 0), cyl(2.05, -8, -1.2)), fuse(cone(2, 3.8, -1.2, -.05, 0, 0), cyl(1.55, -3, -1.1))
 for i, (x, y) in enumerate(M25): add('screw_flange_M2.5x8_%d' % i, screw25, '#5a5f66', (x, y, Z_F1))
 def outward(a, z):                  # turns +z of a screw to the outward radius
@@ -252,13 +268,6 @@ for i, x in enumerate((-3.75, -2.25, -.75, .75, 2.25, 3.75)):
 T1_WAY = [(2.32, -0.68, -2.2, 72), (3.62, -1.17, -3.14, 151), (7.16, -1.34, -3.23, 164), (8.32, 0.71, -3.3, 181), (7.33, 3.45, -3.33, 181), (7.21, 4.45, -3.18, 212), (7.11, 7.21, -3.19, 389), (7.13, 9.69, -3.02, 572), (6.95, 12.51, -2.83, 773), (6.15, 13.26, -2.6, 844), (2.73, 13, -2.77, 957), (-0.14, 13.66, -2.16, 1079)]
 T1 = ('#f2c230', '#2fb5c7')
 Z_OUT = Z_SR + SR_L                     # where the leads leave the slip ring
-Y_OUT = 24.0                            # leads drawn up to the next plugs, which lie under the next link
-def out_pair(side, y0=-1.6, z1=Z_F1 - .82, n=48):        # twisted pair: up from the slip ring, a quarter circle, then out through the slot above the other leads
-    r, pts = z1 - Z_OUT, []; arc = r * math.pi / 2; length = arc + Y_OUT + .95 - y0 - r
-    for k in range(n + 1):
-        q = length * k / n; a, w = min(q / r, math.pi / 2), 8 * math.pi * k / n; u, v = side * .32 * math.cos(w), side * .32 * math.sin(w)
-        pts.append((u, y0 + r - r * math.cos(a) + max(0, q - arc) + v * math.cos(a), Z_OUT + r * math.sin(a) - v * math.sin(a)))
-    return pts
 def twisted(way, n=24):             # both leads along a path
     c = Part.BSplineCurve(); c.interpolate(Points=[V(*q[:3]) for q in way]); at_, out = [c.parameter(V(*q[:3])) for q in way], {1: [], -1: []}
     for k in range(n):
@@ -270,18 +279,20 @@ lane = twisted(T1_WAY)
 for side, n, (px, py) in zip((1, -1), '+-', sorted(pair, key=lambda p: -p[1])):
     x = -.4 * side
     add('T1_in' + n, fuse(wire(.6, [(px, py, .6), (px + .35, py, -.5)] + lane[side] + [(x, YE - .7, ZS - .17)], (0, 0, -1), (0, 1, 0), 72, sides=8, scale=False), cyl(.6, .6, Z_WT, px, py), Part.makeCylinder(.15, .75, V(x, YE - .75, ZS - .17), V(0, 1, 0))), T1[side < 0])
-    add('T1_out' + n, wire(.6, out_pair(side), (0, 0, 1), (0, 1, 0), 45, V(1, 0, 0), 6), T1[side < 0])
+    add('T1_next' + n, Part.makeCylinder(.28, 4, V(J4[0] + .4 * side, J4[1] + 2.84, Z_PT + .9), V(0, 1, 0)), T1[side < 0])         # pin 1 is + on both connectors
     add('T1_cable' + n, Part.makeCylinder(.28, 4, V(-.4 * side, YE + 4.1, Z_COV + .9), V(0, 1, 0)), T1[side < 0])
 add('T1_cable_prev', Part.makeCylinder(1.25, 6, V(0, YE + 8.1, Z_COV + .9), V(0, 1, 0)), '#6b5b95')
-q = df52_plug(); q.rotate(V(0, 0, 0), V(0, 0, 1), 180)                 # wires now at y = -4.1, mouth at the far end
-add('T1_plug_next', moved(q, 0, Y_OUT + .95 + 4.1, Z_F1 - .82 - .9), '#d9c79a')
-# J1 plug of the next joint, Pico-Lock 504051-0601, pin 1 at x = +3.75, with the other ten slip-ring leads: 4 x 48 V, 4 x GND, RS-485.
-# They lie side by side in the slot, 0.68 mm apart.
-ZP, ZR = Z_F1 - 2.8, Z_SLOT + .32
-add('plug_J1_next', fuse(box(-5.8, 5.8, Y_OUT, Y_OUT + 6.4, ZP - .98, ZP + .97), box(-6.475, 6.475, Y_OUT, Y_OUT + 2.05, ZP - .63, ZP + .57)), '#d9c79a')
-for i, x in enumerate((-4.11, -3.39, -2.61, -1.89, -1.11, -.39, .39, 1.11, 2.25, 3.75)):
-    x0 = -3.06 + .68 * i
-    add('wire_out_%d' % i, fuse(wire(.6, [(x0, .4, Z_OUT), (x0, 4.5, ZR)], (0, 0, 5), (0, 7, 0), 8, sides=6), wire(.6, [(x0, 4.5, ZR), (x0, 18, ZR)], (0, 9, 0), (0, 9, 0), 2, sides=6), wire(.6, [(x0, 18, ZR), (x, Y_OUT, ZP)], (0, 6, 0), (0, 6, 0), 5, sides=6)), '#c62828' if x < -1.5 else '#4a4f57' if x < 1.5 else '#7a4fb0' if x < 3 else '#e6e6e6')
+add('T1_cable_next', Part.makeCylinder(1.25, 10, V(J4[0], J4[1] + 6.84, Z_PT + .6), V(0, 1, 0)), '#6b5b95')
+# plugs and cables to the next joint, pin 1 to pin 1; J3 is the same header as J1, turned the same way
+add('plug_J3_next', moved(plug_in, J3[0], J3[1] - 9.5, Z_PT), '#d9c79a')
+add('plug_J4_next', moved(df52_plug(), J4[0], J4[1] - 1.26, Z_PT), '#d9c79a')
+for i, x in enumerate((-3.75, -2.25, -.75, .75, 2.25, 3.75)):
+    add('wire_J3_%d' % i, Part.makeCylinder(.55, 13, V(J3[0] + x, J3[1] + 5.45, Z_PT + zt + .98), V(0, 1, 0)), ('#c62828', '#c62828', '#4a4f57', '#4a4f57', '#7a4fb0', '#e6e6e6')[i])
+# the slip ring's front leads, circuit 1 at 7 o'clock, then clockwise: 1 to 4 48 V, 5 to 7 and 10 GND, 8 and 9 RS-485 B and A, 11 and 12 100BASE-T1
+for i, col in enumerate(['#c62828'] * 4 + ['#4a4f57'] * 3 + ['#e6e6e6', '#7a4fb0', '#4a4f57', *T1]):
+    a = 90 - 30 * (i + 7); (x0, y0), (x1, y1) = polar(2.9, a), polar(3.5, a)
+    add('wire_out_%d' % (i + 1), fuse(wire(.6, [(x0, y0, Z_OUT), (x1, y1, Z_PB - .05)], (0, 0, 1), (0, 0, 1), 4, sides=6), cyl(.3, Z_PB - .1, Z_PT + .5, x1, y1)), col)
+add('solder', Part.makeCompound([cone(1.1, .5, Z_PT, Z_PT + .5, *polar(3.5, 30 * i)).cut(cyl(.3, 0, 60, *polar(3.5, 30 * i))) for i in range(12)]), '#c9ccd1')
 # phase wires, 0.5 mm solid: motor pad, down, half-hole in the board edge, folded onto the back pad and soldered there
 def rod(d, pts):
     out = []
@@ -298,7 +309,7 @@ for n, y, hx, hy, ex, ey in (('C', -3.5, -14.21, -4.81, -13.4, -4.7), ('B', .4, 
 asm = mcad.Assembly('Compact joint: GL30 motor, 4:1 gearbox, drive board, slip ring, 100BASE-T1 pair', tolerance_mm=.05)
 STILL, SPIN, PLAN, TURNS = [asm.group(n) for n in ('Stands still', 'Turns with the motor', 'Planets', 'Turns with the output')]
 GR = {n: asm.group(n, STILL) for n in ('Board', 'Housing and cover', 'Gear case', 'Screws', 'Cables', '100BASE-T1 in')}
-GR.update({n: asm.group(n, TURNS) for n in ('100BASE-T1 out', 'Leads to next joint')})
+GR.update({n: asm.group(n, TURNS) for n in ('Output board', 'Cables to next joint')})
 # part: (shown name, group, bought or stand-in)
 INFO = {
     'housing': ('Housing', GR['Housing and cover'], 0), 'back_cover': ('Back cover, aluminium', GR['Housing and cover'], 0), 'heat_pad': ('Heat pad', GR['Housing and cover'], 1),
@@ -313,26 +324,29 @@ INFO = {
     'output_tube': ('Output tube 5.5/5.0', TURNS, 0), 'magnet_holder': ('Magnet holder', TURNS, 0), 'magnet_N': ('Ring magnet, north half', TURNS, 1), 'magnet_S': ('Ring magnet, south half', TURNS, 1),
     'T1_receptacle': ('P_T1 receptacle, Hirose DF52-2S-0.8H(21)', GR['100BASE-T1 in'], 1),
     'plug_T1_input': ('P_T1 plug, Hirose DF52-2P-0.8C', GR['Cables'], 1), 'T1_cable_prev': ('Shielded pair from previous joint', GR['Cables'], 1),
-    'T1_plug_next': ('P_T1 plug for next joint, Hirose DF52-2P-0.8C', GR['100BASE-T1 out'], 1),
-    'plug_J1_next': ('J1 plug for next joint, 504051-0601', GR['Leads to next joint'], 1), 'next_link': ('Next link, example, 2 mm sheet metal', TURNS, 1),
+    'outboard_pcb': ('Output board', GR['Output board'], 1), 'outboard_connectors': ('J3 and J4', GR['Output board'], 1), 'solder': ('Solder joints of the slip-ring leads', GR['Output board'], 1),
+    'plug_J3_next': ('J3 plug, 504051-0601', GR['Cables to next joint'], 1), 'plug_J4_next': ('J4 plug, Hirose DF52-2P-0.8C', GR['Cables to next joint'], 1), 'T1_cable_next': ('Shielded pair to next joint', GR['Cables to next joint'], 1),
+    'next_link': ('Next link, example, 2 mm sheet metal', TURNS, 1),
     'output_flange': ('Output flange', TURNS, 0), 'slipring_body': ('Slip ring M079-12, body', TURNS, 1)}
-NET = {'#e6e6e6': 'RS485 B', '#7a4fb0': 'RS485 A', '#4a4f57': 'GND', '#c62828': '48 V'}
+NET = {T1[0]: '100BASE-T1 +', T1[1]: '100BASE-T1 -', '#e6e6e6': 'RS485 B', '#7a4fb0': 'RS485 A', '#4a4f57': 'GND', '#c62828': '48 V'}
 ID, moves = {}, {}
 for k, (shape, colour, place) in parts.items():
     if k in INFO: name, group, ref = INFO[k]
     elif k.startswith('screw_'):
-        with_ = SPIN if '_sun_' in k else TURNS if '_flange_' in k else GR['Screws']
+        with_ = SPIN if '_sun_' in k else TURNS if '_flange_' in k or '_outboard_' in k else GR['Screws']
         name, group, ref = k.replace('_', ' '), with_, 1
     elif k.startswith('gear_planet'): name, group, ref = 'Planet gear, 28 teeth', PLAN, 0
     elif k.startswith('planet_'): name, group, ref = ('Planet bearings, 2 x MR63' if 'bearing' in k else 'Planet pin'), TURNS, 'bearing' in k
     elif k.startswith('wire_J1'): name, group, ref = 'J1 wire ' + NET[colour], GR['Cables'], 1
     elif k.startswith('T1_cable'): name, group, ref = 'Cable pair ' + k[-1], GR['Cables'], 1
-    elif k.startswith('T1_'): name, group, ref = 'T1 ' + k[-1], GR['100BASE-T1 in' if k.startswith('T1_in') else '100BASE-T1 out'], 1
-    elif k.startswith('wire_out'): name, group, ref = 'Lead ' + NET[colour], GR['Leads to next joint'], 1
+    elif k.startswith('T1_next'): name, group, ref = 'J4 wire ' + k[-1], GR['Cables to next joint'], 1
+    elif k.startswith('T1_'): name, group, ref = 'T1 ' + k[-1], GR['100BASE-T1 in'], 1
+    elif k.startswith('wire_out'): name, group, ref = 'Slip-ring lead %s, %s' % (k[9:], NET[colour]), GR['Output board'], 1
+    elif k.startswith('wire_J3'): name, group, ref = 'J3 wire ' + NET[colour], GR['Cables to next joint'], 1
     elif k.startswith('wire_J2'): name, group, ref = 'J2 lead ' + NET[colour], GR['Cables'], 1
     else: name, group, ref = 'Phase wire ' + k[-1], GR['Cables'], 1
     ID[k] = asm.part(name, shape, color=colour, group=group, reference=bool(ref), place=place)
-    moves[k] = 'motor_rotor' if group == SPIN else 'planet' if group == PLAN else 'carrier' if group in (TURNS, GR['100BASE-T1 out'], GR['Leads to next joint']) else 'housing'
+    moves[k] = 'motor_rotor' if group == SPIN else 'planet' if group == PLAN else 'carrier' if group in (TURNS, GR['Output board'], GR['Cables to next joint']) else 'housing'
 
 asm.ground(ID['housing'])
 asm.revolute('Motor', ID['motor_stator'], ID['motor_rotor'])
@@ -347,6 +361,7 @@ for i, a in enumerate(gears.angles):
 # --- checks -------------------------------------------------------------------
 for k in ('plug_J1_input', 'plug_J2_output'):
     asm.allow_overlap(ID['board_connectors'], ID[k], 'plugged in; the plug is drawn as a plain block')
+for k in ('plug_J3_next', 'plug_J4_next'): asm.allow_overlap(ID['outboard_connectors'], ID[k], 'plugged in; the plug is drawn as a plain block')
 for a, b_, gap in (('magnet_N', 'board_pcb', .4), ('magnet_N', 'board_encoder', 1.4), ('output_tube', 'motor_rotor', .2), ('magnet_holder', 'motor_rotor', .4), ('output_tube', 'core_tube', .2),
                    ('back_cover', 'plug_J2_output', .15), ('housing', 'board_components', .25), ('housing', 'plug_J1_input', .15), ('screw_M3x4_1', 'board_connectors', .3), ('motor_stator', 'board_components', .5)):
     asm.clearance(ID[a], ID[b_], gap)
@@ -361,8 +376,15 @@ sweep = fuse(box(-5.8, 5.8, 4.05 - 4.3, 6.1, zb, zb + 1.95), box(-6.475, 6.475, 
 for k in ('board_components', 'board_pcb', 'output_tube', 'magnet_holder', 'core_tube', 'magnet_N', 'magnet_S'):
     v = parts[k][0].common(sweep).Volume
     if v > .003: asm.check([ID['plug_J2_output'], ID[k]], 'J2 plug brushes %s while sliding out' % ('R4' if k == 'board_components' else k), round(v, 3), 'mm3', v < .05)
-for k in ('T1_out+', 'T1_out-', 'wire_out_0', 'wire_out_9'):       # leads on the way out: under the next link, over the case, which stands still
-    for b_, gap in (('next_link', .1), ('gear_case', .5), ('output_flange', .01)): asm.clearance(ID[k], ID[b_], gap)
+# output board
+for a, b_, gap in (('outboard_pcb', 'gear_case', .5), ('outboard_pcb', 'bearing_cap', .5), ('outboard_connectors', 'next_link', .15), ('outboard_connectors', 'output_flange', .3), ('plug_J3_next', 'next_link', .1), ('plug_J3_next', 'output_flange', .3),
+                   ('plug_J4_next', 'output_flange', .3), ('plug_J3_next', 'plug_J4_next', 1), ('screw_outboard_M2x5_0', 'outboard_connectors', .5), ('screw_outboard_M2x5_1', 'outboard_connectors', .5), ('screw_outboard_M2x5_0', 'next_link', .4),
+                   ('solder', 'next_link', 1), ('T1_cable_next', 'next_link', .1), ('output_flange', 'gear_case', .3)): asm.clearance(ID[a], ID[b_], gap)
+for i in range(1, 13):
+    for b_, gap in (('output_flange', .5), ('outboard_pcb', .04)): asm.clearance(ID['wire_out_%d' % i], ID[b_], gap)
+for k in ('plug_J3_next', 'plug_J4_next'):      # both plugs pulled out straight, next link in place
+    v = sum(moved(parts[k][0], 0, d, 0).common(parts[q][0]).Volume for d in (2, 4, 7) for q in ('output_flange', 'next_link'))
+    asm.check([ID[k], ID['output_flange']], '%s slides out with the next link in place' % k[:7].replace('_', ' '), round(v, 3), 'mm3', v < .001)
 # gears, all steel. Limits are usual handbook values for plain C45: 140 MPa at the tooth root (load reverses), 530 MPa on the flank.
 PEAK, STEEL = .28, (206e3, .3)      # motor peak torque, N m
 force = PEAK * 1e3 / NPL * 1.3 / sun_g.rb           # 1.3: planets never share evenly
