@@ -142,11 +142,12 @@ h = cut(h, cyl(11, 0, Z_MOT + 1), box(-15.1, -4.6, -6.25, 5.2, GAP_TOP - .01, Z_
         cyl(2 * R_IN + 2, Z_COV - 1, GAP_TOP).common(box(-18, -12, -6.3, 6.3, Z_COV - 1, GAP_TOP)),     # pocket: phase copper is bare at the board edge
         *[cyl(1.3, -1, 3.5, x, y) for x, y in HOLES],
         *[Part.makeCylinder(.8, 6, V(*polar(14, a), Z_LOW), V(*polar(1, a), 0)) for a in M2_LOW],
-        *[cyl(3.2, 2, 6, x, y) for x, y in M3], *[cone(5.8, 3.2, Z_MOT - 1.35, Z_MOT - .05, x, y) for x, y in M3], *[cyl(5.8, GAP_TOP - .1, Z_MOT - 1.34, x, y) for x, y in M3])
+        *[cyl(3.2, 2, 6, x, y) for x, y in M3], *[cone(5.8, 3.2, Z_MOT - 1.35, Z_MOT - .05, x, y) for x, y in M3], *[cyl(5.8, GAP_TOP - .1, Z_MOT - 1.34, x, y) for x, y in M3],
+        *[cyl(5.6, Z_COV - 1, GAP_TOP, x, y) for x, y in M3])      # way in for the M3 heads, 5.5 wide: takes a slice off two posts and a 0.07 mm flat off the locating pin
 assert len(h.Solids) == 1, 'housing falls apart'
 add('housing', h, '#c9d3dc')
 for i, (x, y) in enumerate(M3):
-    add('screw_M3x4_%d' % i, fuse(cyl(5.6, Z_MOT - 1.65, Z_MOT - 1.3, x, y), cone(5.6, 3, Z_MOT - 1.31, Z_MOT - .01, x, y), cyl(2.45, Z_MOT - .1, Z_MOT + 2.3, x, y)), '#c79a3a')
+    add('screw_M3x4_%d' % i, fuse(cyl(5.5, Z_MOT - 1.65, Z_MOT - 1.3, x, y), cone(5.5, 3, Z_MOT - 1.31, Z_MOT - .01, x, y), cyl(2.45, Z_MOT - .1, Z_MOT + 2.3, x, y)), '#c79a3a')
 
 # back cover: a flat aluminium disc. The slot takes the tongue of the core tube, so that the tube cannot turn.
 c = cut(cyl(2 * R_CASE, Z_END, Z_COV), *[cyl(1.8, -20, 0, x, y) for x, y in COV], *[cone(3.4, 1.8, Z_END - .01, Z_END + .8, x, y) for x, y in COV],
@@ -371,6 +372,8 @@ for n in '+-':           # insulated leads
     for b_, gap in (('board_components', .08), ('board_pcb', .2), ('board_connectors', .08), ('plug_J2_output', .08), ('magnet_holder', .1), ('back_cover', .08)): asm.clearance(ID['T1_in' + n], ID[b_], gap)
 for a, b_, gap in (('T1_receptacle', 'board_connectors', .3), ('T1_receptacle', 'board_pcb', .3), ('T1_receptacle', 'housing', .05), ('plug_T1_input', 'housing', .1), ('housing', 'board_pcb', .05), ('heat_pad', 'wire_phase_B', .1), ('plug_T1_input', 'plug_J1_input', 1)):
     asm.clearance(ID[a], ID[b_], gap)
+for i, (x, y) in enumerate(M3):         # these two screws go in from the back, past the board posts
+    v = cyl(5.5, Z_COV - 1, Z_MOT - 1.65, x, y).common(h).Volume; asm.check([ID['screw_M3x4_%d' % i], ID['housing']], 'M3 screw %d can be put in from the back' % (i + 1), round(v, 3), 'mm3', v < .001)
 # J2 plug pulled 4.3 mm toward the centre, cover off
 sweep = fuse(box(-5.8, 5.8, 4.05 - 4.3, 6.1, zb, zb + 1.95), box(-6.475, 6.475, 4.05 - 4.3, 6.1, zb + .35, zb + 1.55))
 for k in ('board_components', 'board_pcb', 'output_tube', 'magnet_holder', 'core_tube', 'magnet_N', 'magnet_S'):
