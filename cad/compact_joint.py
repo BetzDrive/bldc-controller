@@ -401,7 +401,12 @@ asm.check([ID['gear_sun'], ID['gear_planet_0']], 'Tooth flank at motor peak 0.28
 poles, lost = 7, math.degrees((gears.sun_mesh.backlash + gears.ring_mesh.backlash) / sun_g.r)
 asm.check([ID['carrier'], ID['board_encoder']], 'Ratio x 7 pole pairs, whole number so the output encoder can run the motor', RATIO * poles, '', RATIO * poles == int(RATIO * poles))
 asm.check([ID['carrier'], ID['board_encoder']], 'Motor angle error from gear play, electrical (limit 15)', round(lost * poles, 1), 'deg', lost * poles < 15)
-for a, b_, gap in (('motor_rotor', 'gear_case', .25), ('gear_sun', 'output_tube', .3), ('gear_sun', 'slipring_body', .3), ('carrier', 'gear_case', .3), ('gear_sun', 'carrier', .25), ('output_flange', 'bearing_cap', .3), ('carrier', 'bearing_cap', .3), ('gear_case', 'plug_J1_input', .2)):
+for a, b_, gap in (('motor_rotor', 'gear_case', .25), ('gear_sun', 'output_tube', .3), ('gear_sun', 'slipring_body', .3), ('output_flange', 'bearing_cap', .3), ('carrier', 'bearing_cap', .3), ('gear_case', 'plug_J1_input', .2)):
     asm.clearance(ID[a], ID[b_], gap)
+# Plain rings at the tooth tips stand in for the teeth here: never farther away than the real teeth, and FreeCAD needs under 1 s instead of 80.
+for a, b_, gap, near in (('carrier', 'gear_case', .3, (low, high, ring(2 * R_CASE, 2 * ring_g.tip, Z_R0, Z_R0 + ring_g.width))),
+                         ('gear_sun', 'carrier', .25, (parts['gear_sun'][0].Solids[0], cyl(2 * sun_g.tip, Z_G0, Z_G1)))):
+    d = min(parts['carrier'][0].distToShape(q)[0] for q in near)
+    asm.check([ID[a], ID[b_]], '%s to %s (at least %s mm)' % (INFO[a][0], INFO[b_][0], gap), round(d, 2), 'mm', d >= gap)
 asm.note('Slider Motor turns rotor and sun; planets and output follow at 4:1. Speed limit is the slip ring: 150 rpm out, 600 rpm at the motor.')
 asm.note('Small board parts are drawn as plain blocks. Gears, case, housing, cover and tubes are own shapes, no supplier chosen.')
