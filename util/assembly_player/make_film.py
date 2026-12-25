@@ -104,11 +104,12 @@ MOTOR = ids('motor_'); HOUSING = ids('housing', 'screw_M3'); SUN = ids('gear_sun
 BASE = MOTOR + ids('phase_') + HOUSING + SUN + CASE
 GEARS = ids('planet_', 'gear_planet', 'carrier'); UNIT = GEARS + ids('bearing_', 'output_flange', 'screw_flange'); JOINT = BASE + UNIT + ids('screw_cap')
 FRONT, REAR, PAIR, CONT = ids('front_'), ids('lead_'), ids('pair_'), ids('contact_')
-RING = ids('slipring_', 'core_', 'output_tube') + FRONT + REAR + PAIR; RINGF = RING + CONT + ['T1_receptacle']
+OB, OS = ids('outboard_', 'solder'), ids('screw_outboard')
+RING = ids('slipring_', 'core_', 'output_tube') + FRONT + REAR + PAIR + OB; RINGF = RING + CONT + ['T1_receptacle']          # the slip-ring unit, with the output board on it. Contacts and P_T1 follow their leads, so move RING only
 MAG = ids('magnet_'); BOARD = ids('board_'); F_SCREWS = ids('screw_M1.6')
 SPIN = ids('motor_rotor', 'gear_sun', 'screw_sun')
-TURN = GEARS + ids('bearing_6705_in', 'bearing_6705_out', 'bearing_spacer', 'output_flange', 'screw_flange', 'slipring_body', 'output_tube', 'magnet_') + FRONT
-OUTPUT = ids('outboard_', 'solder', 'screw_outboard'); NEXT = ids('plug_J3', 'wire_J3', 'plug_J4', 'T1_next', 'T1_cable_next')
+TURN = GEARS + ids('bearing_6705_in', 'bearing_6705_out', 'bearing_spacer', 'output_flange', 'screw_flange', 'slipring_body', 'slipring_collar', 'output_tube', 'magnet_') + FRONT
+OUTPUT = OB + OS; NEXT = ids('plug_J3', 'wire_J3', 'plug_J4', 'T1_next', 'T1_cable_next')
 TURN_ALL = TURN + OUTPUT + NEXT
 SHELL = ids('housing', 'gear_case', 'bearing_cap', 'bearing_6705', 'output_flange', 'back_cover', 'screw_low', 'screw_cap', 'screw_flange', 'screw_cover'); TUBE = SHELL + ids('carrier', 'bearing_spacer', 'motor_', 'gear_sun', 'heat_pad', 'screw_sun', 'screw_M3')
 
@@ -199,47 +200,50 @@ beat(2.6, 0, c8, 1, hi=['gear_sun', 'gear_planet']); move(CAP, .1, .8, r=-24); m
 move(BASE, .1, 2.6, o=(0, 0, 0)); [move(ids('motor_', 'phase_', 'housing', 'screw_M3', 'gear_case', 'screw_low'), t, t + .3, r=a) for t, a in ((1.2, 3), (1.5, -3), (1.8, 2), (2.1, 0))]; beat(3, 2, None, 1)
 show(ids('screw_cap')); screws(ids('screw_cap'), 0, .3, 1); beat(3, 3, cam(-75, 20, DN, 18, 32, 32)); turning(.2, 6.2, 1, TURN); beat(6.5, -1, None, 1); upright(now - .1)
 
-step(9); STUB, TUBE1, COUP, TUBE2 = ids('slipring_'), ['core_tube'], ['core_coupler'], ['output_tube']; scene(STUB + FRONT + REAR + PAIR, True); pose(REAR, k='long'); pose(PAIR, k='flat'); pose(FRONT, k='long'); pose(TUBE1, o=dn(82)); pose(COUP, o=dn(80)); pose(TUBE2, o=dn(80)); c9 = cam(50, 14, UPS, 6, 14, 64, True, True)
-label('slipring_body', 'Slip ring', 'this part turns'); label('pair_0', 'Ethernet pair', 'pink and light blue', 0, 0); label('core_tube', 'Core tube', '4.5 / 4.0 mm', 1, 2); label('core_coupler', 'Coupler', '', 1, 2); label('output_tube', 'Output tube', '5.5 / 5.0 mm', 3); label('front_', 'Front leads', 'leave them long'); label('lead_', 'Rear leads', 'all twelve', 0, 0)
+step(9); STUB, TUBE1, COUP, TUBE2, COLL = ['slipring_body', 'slipring_stub'], ['core_tube'], ['core_coupler'], ['output_tube'], ['slipring_collar']; scene(STUB + FRONT + REAR + PAIR, True); pose(REAR, k='long'); pose(PAIR, k='flat'); pose(FRONT, k='long'); pose(TUBE1, o=dn(82)); pose(COUP, o=dn(80)); pose(TUBE2, o=dn(80)); pose(COLL, o=up(34)); c9 = cam(50, 14, UPS, 6, 14, 64, True, True)
+label('slipring_body', 'Slip ring', 'this part turns'); label('pair_0', 'Ethernet pair', 'pink and light blue', 0, 0); label('core_tube', 'Core tube', '4.5 / 4.0 mm', 1, 2); label('core_coupler', 'Coupler', '', 1, 2); label('output_tube', 'Output tube', '5.5 / 5.0 mm', 3); label('slipring_collar', 'Collar', 'ear at the orange lead', 4); label('front_', 'Front leads', 'leave them long'); label('lead_', 'Rear leads', 'all twelve', 0, 0)
 move(PAIR, .8, 2.6, k='long'); beat(3, 0, c9, hi=['pair_']); show(TUBE1 + COUP); move(TUBE1, .3, 3, o=dn(16)); move(COUP, .1, 2.8, o=dn(7)); beat(3.4, 1); move(COUP, .1, 1.2, o=(0, 0, 0)); move(TUBE1, .9, 2.2, o=(0, 0, 0)); beat(2.6, 2); show(TUBE2); move(TUBE2, .3, 3, o=(0, 0, 0)); beat(3.4, 3)
+show(COLL); move(COLL, .3, 2, o=(0, 0, 0)); beat(3, 4, cam(140, 24, UPS, 30, 22, 28))
 
-step(10, 2); scene(JOINT, True); pose(RING, o=up(80)); pose(BOARD + ids('plug_J2'), o=dn(36)); c10 = cam(130, 40, DN, -8, 27, 30, jump=True)
+step(10); PCB = ids('outboard_'); CL = ['screw_outboard_M2x5_0']; pose(PCB, o=up(34)); ready(CL, up(22)); c10 = cam(140, 32, UPS, 42, 22, 24)
+label('front_', 'Front leads', 'one per hole', 0, 2); label('outboard_pcb', 'Output board', '', 1); label('slipring_collar', 'Collar', 'its ear carries the board', 1); label('screw_outboard', 'Screw E', 'only as a clamp', 2, 2); label('outboard_connectors', 'J3 and J4', '', 1); label('solder', 'Solder joints', 'trimmed to 0.5 mm', 3)
+beat(2.4, 0, c10, hi=['front_']); show(PCB); move(FRONT, .1, 1, k='through'); move(PCB, 1, 3.4, o=up(12)); beat(3.7, 1); move(PCB, .1, 1.3, o=(0, 0, 0)); beat(1.4, 2); show(CL); screws(CL, 0, .2, 1.1); beat(2, 2)
+show(['solder']); move(FRONT, .8, 1.8, k='trim'); beat(2.8, 3, cam(140, 50, UPS, 41, 16, 20), hi=['solder']); move(CL, .1, 1, o=up(22), a=-1080); beat(1.1, 3); hide(CL); beat(.5, 3)
+
+step(11, 2); scene(JOINT, True); pose(RING, o=up(80)); ready(OS, up(100)); pose(BOARD + ids('plug_J2'), o=dn(36)); c11 = cam(130, 40, DN, -8, 27, 30, jump=True)
 label('phase_B', 'Phase wires', 'bend outward a little', 0, 0); label('board_pcb', 'Drive board', '', 1, 4); label('plug_J2', 'Empty J2 plug', '', 1, 3); label('lead_5', 'J2 leads', 'mark at the plug edge', 2, 2); label('pair_1', 'Ethernet pair', 'mark at the pocket', 3, 3)
-move(ids('phase_'), 1, 2, k='bent'); beat(2.6, 0, c10, hi=['phase_']); show(RING); move(RING, .3, 2.2, o=(0, 0, 0)); show(BOARD + ids('plug_J2')); move(BOARD + ids('plug_J2'), 2.2, 4, o=(0, 0, 0)); beat(4.4, 1, cam(130, 40, DN, -14, 34, 30))
-move(REAR, .2, 1.8, k='dry'); beat(2.6, 2, cam(118, 48, DN, -8, 23, 26)); move(PAIR, .2, 2, k='dry'); beat(2.8, 3); move(REAR, 0, .9, k='long'); move(PAIR, 0, .9, k='long'); move(BOARD + ids('plug_J2'), .9, 1.9, o=dn(44)); move(RING, 1.3, 2.5, o=up(80)); beat(2.7, 4, cam(130, 40, DN, -14, 34, 30))
+move(ids('phase_'), 1, 2, k='bent'); beat(2.6, 0, c11, hi=['phase_']); show(RING + OS); move(RING, .3, 2.2, o=(0, 0, 0)); move(OS, .5, 2.6, o=(0, 0, 0), a=0); show(BOARD + ids('plug_J2')); move(BOARD + ids('plug_J2'), 2.2, 4, o=(0, 0, 0)); beat(4.4, 1, cam(130, 40, DN, -14, 34, 30))
+move(REAR, .2, 1.8, k='dry'); beat(2.6, 2, cam(118, 48, DN, -8, 23, 26)); move(PAIR, .2, 2, k='dry'); beat(2.8, 3); move(REAR, 0, .9, k='long'); move(PAIR, 0, .9, k='long'); move(BOARD + ids('plug_J2'), .9, 1.9, o=dn(44)); move(OS, 1, 2, o=up(100), a=-1080); move(RING, 1.3, 2.5, o=up(80)); beat(2.7, 4, cam(130, 40, DN, -14, 34, 30))
 pose(RING, o=(0, 0, 0)); scene(RING, True); pose(CONT, o=dn(9)); pose(['T1_receptacle'], o=dn(9)); cl = cam(-25, 14, UPS, -13, 9, 27, True, True)
 label('contact_', 'Six contacts', 'drawn as plain blocks', 6); label('T1_receptacle', 'P_T1', 'soldered to the pair', 7); label('core_tube', 'Core tube', '', 5); label('output_tube', 'Output tube', '', 5); label('pair_0', 'Ethernet pair', '', 5, 6)
 move(REAR, 1.2, 2.6, k='cut'); beat(3, 5, cl); show(CONT); one_by_one(CONT, .3, .8, o=(0, 0, 0)); beat(3.4, 6); move(PAIR, .1, 1.1, k='cut'); show(CONT + ['T1_receptacle']); move(['T1_receptacle'], 1.2, 2.4, o=(0, 0, 0)); beat(3.2, 7)
 
-step(11, 2); scene(JOINT + RINGF, True); pose(RINGF, o=up(66)); c11 = cam(50, 24, UPS, 56, 72, 44, jump=True)
-label('slipring_body', 'Slip ring'); label('T1_receptacle', 'P_T1', 'goes first', 0, 2); label('contact_', 'Contacts', 'follow', 1, 2); label('output_flange', 'Output flange'); label('output_tube', 'Output tube', '', 0, 2); label('front_', 'Front leads', 'stay long')
-beat(2.4, 0, c11, 2); beat(1.8, 1, None, 2, hi=['slipring_body']); move(RINGF, .1, 4, o=up(10)); beat(4.2, 2, None, 2); move(RINGF, .1, 2, o=(0, 0, 0)); beat(3, 3, cam(50, 24, UPS, 32, 46, 40), 2)
+step(12, 2); scene(JOINT + RINGF, True); pose(RING, o=up(66)); ready(OS, up(26)); c12 = cam(50, 24, UPS, 56, 72, 44, jump=True)
+label('slipring_body', 'Slip ring'); label('T1_receptacle', 'P_T1', 'goes first', 0, 2); label('contact_', 'Contacts', 'follow', 1, 2); label('output_flange', 'Output flange', '', 0, 1); label('output_tube', 'Output tube', '', 0, 1); label('outboard_pcb', 'Output board', 'comes with it', 0, 1); label('slipring_collar', 'Collar', 'sets the depth', 1, 3); label('screw_outboard', 'Screw E', 'twice', 3)
+beat(2.4, 0, c12, 2); move(RING, .1, 4, o=up(10)); beat(4.2, 1, None, 2); move(RING, .1, 2, o=(0, 0, 0)); beat(2.6, 2, cam(50, 30, UPS, 36, 30, 30), 2); show(OS); screws(OS, 0, .3, 1.1); beat(2.4, 3, cam(140, 48, UPS, 41, 22, 26))
 
-step(12, 2); HOLD, RM = ['magnet_holder'], ids('magnet_N', 'magnet_S'); pose(HOLD, o=dn(43)); pose(RM, o=dn(54)); show(MAG); c12 = cam(130, 34, DN, -17, 40, 32)
+step(13, 2); HOLD, RM = ['magnet_holder'], ids('magnet_N', 'magnet_S'); pose(HOLD, o=dn(43)); pose(RM, o=dn(54)); show(MAG); c13 = cam(130, 34, DN, -17, 40, 32)
 label('magnet_N', 'Ring magnet', '9 × 6 × 2 mm'); label('magnet_holder', 'Magnet holder', '', 0, 1); label('T1_receptacle', 'P_T1', 'goes through first', 0, 1); label('contact_', 'Contacts', 'follow one after another', 0, 1); label('output_tube', 'Output tube', '', 1)
-move(RM, 1.4, 2.6, o=dn(43)); beat(3, 0, c12); move(MAG, .1, 3.2, o=(0, 0, 0)); beat(3.6, 1); beat(2, 2, cam(130, 40, DN, -11, 29, 28), hi=['magnet_'])
+move(RM, 1.4, 2.6, o=dn(43)); beat(3, 0, c13); move(MAG, .1, 3.2, o=(0, 0, 0)); beat(3.6, 1); beat(2, 2, cam(130, 40, DN, -11, 29, 28), hi=['magnet_'])
 
-step(13, 2); pose(BOARD, o=dn(50)); ready(F_SCREWS, dn(26)); label('phase_B', 'Phase wires', '', 0, 3); label('phase_B', 'Phase wires', 'solder them now', 10, 10); label('board_pcb', 'Drive board', 'top side down', 1, 3); label('T1_receptacle', 'P_T1', 'goes through first', 0, 2); label('contact_', 'Contacts', 'follow', 1, 2); label(['housing', (12.61, -2.22, -1)], 'Locating pin', 'goes into hole H4', 0, 2); label('screw_M1.6', 'Screw F', 'three times', 3, 3)
+step(14, 2); pose(BOARD, o=dn(50)); ready(F_SCREWS, dn(26)); label('phase_B', 'Phase wires', '', 0, 3); label('phase_B', 'Phase wires', 'solder them now', 10, 10); label('board_pcb', 'Drive board', 'top side down', 1, 3); label('T1_receptacle', 'P_T1', 'goes through first', 0, 2); label('contact_', 'Contacts', 'follow', 1, 2); label(['housing', (12.61, -2.22, -1)], 'Locating pin', 'goes into hole H4', 0, 2); label('screw_M1.6', 'Screw F', 'three times', 3, 3)
 beat(2, 0, cam(130, 40, DN, -12, 30, 28), hi=['phase_']); show(BOARD); move(BOARD, .3, 2.8, o=dn(16)); beat(3, 1, cam(130, 38, DN, -16, 38, 32)); move(BOARD, .1, 1.7, o=(0, 0, 0)); beat(2.2, 2); show(F_SCREWS); screws(F_SCREWS, 0, .3, 1.1); beat(2.9, 3, cam(130, 42, DN, -8, 25, 26)); 
 PROBE = [k for k in ids('probe_') if k != 'probe_usb']; USB = ['probe_usb']; pose(PROBE, o=dn(50)); pose(USB, o=(0, -18, 0))
 label('probe_body', 'Probe', 'pins toward the joint', 4, 9); label('T1_receptacle', 'P_T1', 'through the tube in the lid', 4, 4); label('probe_usb', 'USB-C', 'power and data', 6, 7); label(['probe_parts', (16.2, .5, PF['Z_PR'] - 4.3)], 'BOOT', 'hold while plugging in', 6, 6); label('output_flange', 'Output flange', 'turn it by hand', 7, 7)
 show(PROBE); move(PROBE, .3, 2.8, o=dn(18)); beat(3.2, 4, cam(130, 34, DN, -18, 44, 34)); move(PROBE, .2, 1.8, o=(0, 0, 0)); beat(2.6, 5, cam(130, 36, DN, -10, 34, 32))
-show(USB); move(USB, 1.2, 2.4, o=(0, 0, 0)); beat(3.4, 6, cam(-60, 42, DN, -8, 34, 38)); turning(.6, 5.6, 1, TURN); beat(6, 7, cam(-60, 14, UPS, 14, 40, 44), 2); upright(now - .1)
+show(USB); move(USB, 1.2, 2.4, o=(0, 0, 0)); beat(3.4, 6, cam(-60, 42, DN, -8, 34, 38)); turning(.6, 5.6, 1, TURN + OUTPUT); beat(6, 7, cam(-60, 14, UPS, 14, 40, 44), 2); upright(now - .1)
 move(USB, .1, 1, o=(0, -18, 0)); beat(1.1, 8); hide(USB); move(PROBE, .1, 2, o=dn(50)); beat(2.2, 8, cam(130, 34, DN, -18, 44, 34)); pose(PROBE + USB, at=now + .5, o=(0, 0, 0)); hide(PROBE); move(ids('phase_'), .8, 2.2, k='fold'); beat(3, 9, cam(175, 50, DN, -3, 18, 22), hi=['phase_'])
 
-step(14, 2); PL = ids('plug_J2'); pose(PL, o=(0, -4.05, -20), a=-90); c14 = cam(128, 44, DN, -6, 19, 24)
+step(15, 2); PL = ids('plug_J2'); pose(PL, o=(0, -4.05, -20), a=-90); c15 = cam(128, 44, DN, -6, 19, 24)
 label('T1_receptacle', 'P_T1', 'hangs out of the way', 0, 4); label('T1_receptacle', 'P_T1', '', 5); label('plug_J2', 'J2 plug', 'upright, opening up', 1, 2); label('plug_J2', 'J2 plug', '', 3); label('board_connectors', 'J2 on the board', '', 0, 2); label('contact_5', 'Last contact', 'purple lead, pin 1', 2, 2); label('lead_0', 'Black lead', '48 V, pin 6', 1, 7); label('pair_1', 'Ethernet pair', 'at 3 o\'clock, past J2', 5, 7)
-move(PAIR, .8, 2.4, k='hang'); move(REAR, .8, 2.4, k='wait'); beat(2.8, 0, c14); show(PL); move(PL, .3, 1.7, o=(0, -4.05, round(-9 + 2.68, 2))); beat(2.1, 1)
+move(PAIR, .8, 2.4, k='hang'); move(REAR, .8, 2.4, k='wait'); beat(2.8, 0, c15); show(PL); move(PL, .3, 1.7, o=(0, -4.05, round(-9 + 2.68, 2))); beat(2.1, 1)
 for i, grp in enumerate(GROUP):
     w = ['lead_%d' % CIRC[j] for j in grp]; move(w, .1 + i * 1.0, .6 + i * 1.0, k='pre'); move(w, .6 + i * 1.0, 1.05 + i * 1.0, k='P')
 beat(6.4, 2); move(PL, .2, 1.8, o=(0, -4.3, 0), a=0); move(PL, 2, 3, o=(0, 0, 0)); beat(3.4, 3); beat(1.6, 4, None, 0, hi=['lead_'])
-c14b = cam(100, 62, DN, -3, 19, 22); move(PAIR, .6, 2.6, k='over'); beat(3, 5, c14b); move(PAIR, .1, 1.6, k='final'); beat(2.2, 6); beat(1.8, 7, None, 0, hi=['T1_receptacle'])
+c15b = cam(100, 62, DN, -3, 19, 22); move(PAIR, .6, 2.6, k='over'); beat(3, 5, c15b); move(PAIR, .1, 1.6, k='final'); beat(2.2, 6); beat(1.8, 7, None, 0, hi=['T1_receptacle'])
 
-step(15, 2); PAD, COV, CS = ['heat_pad'], ['back_cover'], ids('screw_cover'); pose(PAD, o=dn(16)); pose(COV, o=dn(20)); ready(CS, dn(30)); label('heat_pad', 'Heat pad', 'over the transistors', 0, 1); label('back_cover', 'Back cover', 'aluminium, 1 mm', 1); label('core_tube', 'Tongue', 'at 6 o\'clock', 2, 2); label('screw_cover', 'Screw G', 'three times', 3)
+step(16, 2); PAD, COV, CS = ['heat_pad'], ['back_cover'], ids('screw_cover'); pose(PAD, o=dn(16)); pose(COV, o=dn(20)); ready(CS, dn(30)); label('heat_pad', 'Heat pad', 'over the transistors', 0, 1); label('back_cover', 'Back cover', 'aluminium, 1 mm', 1); label('core_tube', 'Tongue', 'at 6 o\'clock', 2, 2); label('screw_cover', 'Screw G', 'three times', 3)
 show(PAD); move(PAD, .5, 1.9, o=(0, 0, 0)); beat(2.4, 0, cam(130, 38, DN, -6, 25, 26)); show(COV); beat(2, 1, cam(130, 36, DN, -10, 30, 28), hi=['back_cover']); move(TUBE1, .2, 1, r=14); move(TUBE1, 1, 1.8, r=0); beat(2.1, 2, None, 0, hi=['core_tube']); move(COV, .1, 1.4, o=(0, 0, 0)); beat(1.5, 3); show(CS); screws(CS, 0, .3, 1.1); beat(3, 3)
-
-step(16, 1); OB = ids('outboard_'); OS = ids('screw_outboard'); pose(OB, o=up(34)); ready(OS, up(22)); c16 = cam(62, 36, UPS, 48, 28, 28); label('front_', 'Front leads', 'one per hole', 0, 2); label('outboard_pcb', 'Output board', '', 1); label('screw_outboard', 'Screw E', 'twice', 2); label('outboard_connectors', 'J3 and J4', 'at 12 o\'clock', 1); label('output_flange', 'Output flange', 'pocket for the board'); label('solder', 'Solder joints', 'trimmed to 0.5 mm', 3)
-beat(2.4, 0, c16, hi=['front_']); show(OB); move(FRONT, .1, 1, k='through'); move(OB, 1, 3.4, o=up(12)); beat(3.7, 1); move(OB, .1, 1.3, o=(0, 0, 0)); beat(1.4, 2); show(OS); screws(OS, 0, .3, 1.1); beat(2.2, 2); show(['solder']); move(FRONT, .8, 1.8, k='trim'); beat(3, 3, cam(66, 52, UPS, 41, 19, 24), hi=['solder'])
 
 step(17, 1); IN1, INT = ids('plug_J1', 'wire_J1'), ids('plug_T1', 'T1_cable+', 'T1_cable-', 'T1_cable_prev'); pose(IN1 + INT + NEXT, o=(0, 16, 0)); c17 = cam(50, 24, UPS, 20, 32, 32); label('plug_J1', 'J1', 'from the last joint', 0, 0); label('plug_J1', 'J1', 'from the last joint', 4); label('output_flange', 'Output flange', 'your enclosure bolts here', 1, 3); label('gear_planet', 'Planet gears', '', 1, 2); label('gear_sun', 'Sun gear', 'four times as fast', 1, 2); label('plug_T1', 'P_T1', 'Ethernet, from the last joint', 4, 4); label('plug_J3', 'J3', 'to the next joint', 4, 4); label('plug_J4', 'J4', 'Ethernet, to the next joint', 4, 4)
 show(IN1); move(IN1, .8, 2, o=(0, 0, 0)); beat(2.6, 0, c17); turning(.1, 6.9, 1); beat(4, 1, None, 1); beat(3, 2, None, 1); upright(now - .05); beat(2.2, 3, None, 0, hi=['output_flange'])

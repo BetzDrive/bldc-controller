@@ -91,7 +91,13 @@ add('bearing_6705_in', brg, '#dfe3e8', (0, 0, Z_B0)); add('bearing_6705_out', br
 add('bearing_spacer', ring(27.6, 25, Z_B0 + 4, Z_B1 - 4), '#77808c')
 M25 = [polar(10, a) for a in (-28, -70, 250, 208)]          # clear of the output board
 M2B = [(-7.2, 4.6), (7.2, 4.6)]      # screws of the output board, H1 and H2 in its KiCad file
-car = cut(fuse(cyl(30, Z_CAR, Z_CAR1), cyl(27, Z_CAR1 - .1, Z_B0), cyl(25, Z_B0 - .1, Z_B1 - .1)), cyl(SR_OD + .02, 0, 80),
+# collar, glued on the front end of the slip ring on the bench. Its ear lies between the output board and the carrier and shares one
+# screw of that board. So the ear sets the depth of the slip ring and turns it, and nothing is glued inside the joint.
+COLLAR, Z_K0, Z_K1 = 11.3, Z_SR + SR_L - 2.5, Z_B1 - .1          # outside diameter, lower end, seat of the ear on the carrier
+def ear(w, z0, z1):                 # from the middle to screw H1, w wide
+    (x, y), a = M2B[0], math.degrees(math.atan2(M2B[0][1], M2B[0][0])); q = box(0, math.hypot(x, y), -w / 2, w / 2, z0, z1)
+    q.rotate(V(0, 0, 0), V(0, 0, 1), a); return q.fuse(cyl(w, z0, z1, x, y))
+car = cut(fuse(cyl(30, Z_CAR, Z_CAR1), cyl(27, Z_CAR1 - .1, Z_B0), cyl(25, Z_B0 - .1, Z_B1 - .1)), cyl(SR_OD + .02, 0, 80), cyl(COLLAR + .2, Z_K0 - .2, 80),
           *[cyl(3, Z_CAR - 1, Z_CAR1, *polar(ORBIT, a)) for a in gears.angles], *[cyl(2.1, Z_B1 - 6, 60, x, y) for x, y in M25], *[cyl(1.6, Z_B1 - 5, 60, x, y) for x, y in M2B])
 add('carrier', car, '#b9c4a7')
 # output board: the slip ring's front leads come straight up through its twelve holes and are soldered on top; J3 and J4 feed the next joint.
@@ -108,7 +114,7 @@ def pocket(z0, z1):                 # board outline plus 0.2 mm, open toward 12 
     f = Part.Face(back.OuterWire.makeOffset2D(.2)); f.translate(V(0, 0, z0 - Z_PB)); w = f.BoundBox.XMax
     return f.extrude(V(0, 0, z1 - z0)).fuse(box(-w, w, 12, 20, z0, z1))
 LINK = [(x, y) for x in (-13.5, 13.5) for y in (-8, 8)]             # M3 threads for the arm's enclosure, a 27 x 16 mm rectangle. The enclosure is not part of this model.
-out = cut(fuse(cyl(27, Z_B1, Z_F0 + .1), cyl(2 * R_CASE, Z_F0, Z_F1)), cyl(9.4, 0, 80), pocket(Z_PB, 60), pocket(Z_F0 - .1, Z_PB + .1).cut(cyl(27, 0, 60)),
+out = cut(fuse(cyl(27, Z_B1, Z_F0 + .1), cyl(2 * R_CASE, Z_F0, Z_F1)), cyl(COLLAR + .2, 0, 80), ear(5.0, 0, 60), pocket(Z_PB, 60), pocket(Z_F0 - .1, Z_PB + .1).cut(cyl(27, 0, 60)),
           *[cyl(2.7, 0, 80, x, y) for x, y in M25], *[cone(2.7, 5.2, Z_F1 - 1.3, Z_F1 + .01, x, y) for x, y in M25], *[cyl(2.4, 0, 60, *q) for q in M2B], *[cyl(2.5, 0, 80, *q) for q in LINK])
 assert len(out.Solids) == 1, 'output flange falls apart'
 add('output_flange', out, '#b9c4a7')
@@ -123,6 +129,7 @@ for n, q, z in (('low', M2_LOW, Z_LOW), ('cap', M2_TOP, Z_TOP)):
 
 # slip ring: body turns with the carrier, its short stub stands still in the end of the core tube
 add('slipring_body', cut(cyl(SR_OD, Z_SR, Z_SR + SR_L), cyl(SR_BOSS + .3, Z_SR - 1, Z_SR + 15)), '#5b6675')
+add('slipring_collar', cut(fuse(cyl(COLLAR, Z_K0, Z_PB - .1), ear(4.6, Z_K1, Z_PB)), cyl(SR_OD + .05, 0, 80), cyl(9.4, Z_SR + SR_L + .1, 80), cyl(2.2, 0, 80, *M2B[0])), '#d9704a')
 add('slipring_stub', ring(SR_BOSS, 2.6, Z_SR - SR_BOSS_L, Z_SR + 14.8), '#77808c')
 Z_CE, Z_WT = Z_SR - .2, Z_SR - SR_BOSS_L - .1           # front end of the core tube; where the leads enter the stub
 add('core_tube', cut(cyl(CORE_OD, Z_COV - TONGUE, Z_CE), cyl(CORE_ID, -20, 60), box(-3, 3, -1.3, 3, -9, Z_CB)), '#7fc8a9')     # open behind the board: J2's plug needs 4.3 mm of travel there
@@ -199,7 +206,7 @@ INFO = {
     'plug_T1_input': ('P_T1 plug, Hirose DF52-2P-0.8C', GR['Cables'], 1), 'T1_cable_prev': ('Shielded pair from previous joint', GR['Cables'], 1),
     'outboard_pcb': ('Output board', GR['Output board'], 1), 'outboard_connectors': ('J3 and J4', GR['Output board'], 1), 'solder': ('Solder joints of the slip-ring leads', GR['Output board'], 1),
     'plug_J3_next': ('J3 plug, 504051-0601', GR['Cables to next joint'], 1), 'plug_J4_next': ('J4 plug, Hirose DF52-2P-0.8C', GR['Cables to next joint'], 1), 'T1_cable_next': ('Shielded pair to next joint', GR['Cables to next joint'], 1),
-    'output_flange': ('Output flange', TURNS, 0), 'slipring_body': ('Slip ring M079-12, body', TURNS, 1)}
+    'output_flange': ('Output flange', TURNS, 0), 'slipring_body': ('Slip ring M079-12, body', TURNS, 1), 'slipring_collar': ('Slip-ring collar', TURNS, 0)}
 NET = {T1[0]: '100BASE-T1 +', T1[1]: '100BASE-T1 -', '#e6e6e6': 'RS485 B', '#7a4fb0': 'RS485 A', '#4a4f57': 'GND', '#c62828': '48 V'}
 ID, moves = {}, {}
 for k, (shape, colour, place) in parts.items():
@@ -267,6 +274,12 @@ for k in ('outboard_connectors', 'plug_J3_next', 'plug_J4_next', 'T1_cable_next'
 for k in ('plug_J3_next', 'plug_J4_next'):      # both plugs pulled out straight
     v = sum(moved(parts[k][0], 0, d, 0).common(parts['output_flange'][0]).Volume for d in (2, 4, 7))
     asm.check([ID[k], ID['output_flange']], '%s slides out' % k[:7].replace('_', ' '), round(v, 3), 'mm3', v < .001)
+# slip-ring collar: held by one screw of the output board, comes out to the front with the slip ring
+for b_, gap in (('output_flange', .08), ('wire_out_1', .5), ('screw_outboard_M2x5_0', .2)): asm.clearance(ID['slipring_collar'], ID[b_], gap)
+e = max(parts['slipring_collar'][0].distToShape(parts[k][0])[0] for k in ('carrier', 'outboard_pcb'))
+asm.check([ID['slipring_collar'], ID['carrier'], ID['outboard_pcb']], 'Collar is clamped between output board and carrier, play', round(e, 3), 'mm', e < .02)
+unit = fuse(parts['slipring_collar'][0], parts['slipring_body'][0], parts['output_tube'][0]); v = sum(moved(unit, 0, 0, d).common(parts[k][0]).Volume for d in (1, 2.5, 10) for k in ('carrier', 'output_flange', 'gear_sun'))
+asm.check([ID['slipring_collar'], ID['output_flange']], 'Slip ring with collar goes in and out from the output side', round(v, 3), 'mm3', v < .001)
 # gears, all steel. Limits are usual handbook values for plain C45: 140 MPa at the tooth root (load reverses), 530 MPa on the flank.
 PEAK, STEEL = .28, (206e3, .3)      # motor peak torque, N m
 force = PEAK * 1e3 / NPL * 1.3 / sun_g.rb           # 1.3: planets never share evenly

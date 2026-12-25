@@ -1,6 +1,6 @@
 """Programming probe on the back of the compact joint: pogo-pin board, printed body and lid, two dowels, one O-ring. Shown by Crew's M-CAD viewer.
 
-The joint is shown as in step 13 of docs/assembly.html: board screwed in, cover off, phase wires not soldered, slip-ring leads hanging out.
+The joint is shown as in step 14 of docs/assembly.html: board screwed in, cover off, phase wires not soldered, slip-ring leads hanging out.
 Housing, drive board, screws and J2 plug come from lib/joint_base.py, as in compact_joint.py, so a change there shows up here. After a change to the probe board,
 from the repo root:
   kicad-cli pcb export step --subst-models -f -o hardware/mech/probe_board.step hardware/probe_board/probe_board.kicad_pcb
