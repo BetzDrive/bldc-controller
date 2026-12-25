@@ -61,7 +61,7 @@ for i, g in enumerate(ends):                # six crimped contacts, spread a lit
     x, y = (1.35 * sum(p[k] for p in g) / len(g) for k in (0, 1)); z = -10.4 - .4 * (i % 2)
     crimps.append(box(x - .525, x + .525, y - .5, y + .5, z - 4, z))
 t1 = [cyl(.54, -20, 1.5, x + .9, y) for x, y in pair]; t1_plug = box(.2, 4.0, -.85, .85, -22.8, -20)
-tongue = cut(cyl(4.5, J['Z_END'] + .05, J['Z_CB']), cyl(4.0, -9, 9), box(-3, 3, -1.3, 3, -9, J['Z_CB']))
+tongue = cut(cyl(4.5, Z_RIM - J['TONGUE'], J['Z_CB']), cyl(4.0, -9, 9), box(-3, 3, -1.3, 3, -9, J['Z_CB']))
 
 # --- the probe ---------------------------------------------------------------
 pcb = mcad.step('../hardware/mech/probe_board.step')

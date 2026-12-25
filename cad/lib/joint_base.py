@@ -12,7 +12,8 @@ import mcad
 GAP_TOP = 2.4        # board top to housing floor (J1 is 2.0; the three 2.5 mm capacitors stand in the floor window)
 FLOOR = 1.6          # housing floor, takes the M3 countersunk heads (1.65)
 GAP_BACK = 2.3       # board back to cover (J2 is 2.1 tall, the Ethernet connector 1.75)
-COVER = 1.0          # aluminium sheet, takes the heat from the transistors
+COVER = 1.0          # aluminium, takes the heat from the transistors
+POCKET, TONGUE = .6, .45            # cover: closed pocket on the inside, and how far the core tube's tongue reaches into it
 PCB_T = 1.6
 R_OUT, R_IN = 17.25, 15.25          # housing = motor diameter, 0.25 mm around the board
 TUBE_OD, TUBE_ID = 5.5, 5.0         # turns with the output

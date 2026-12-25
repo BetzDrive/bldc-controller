@@ -2,6 +2,7 @@
 
 Run from the repository root after a change to cad/compact_joint.py, cad/probe_fixture.py or cad/lib:
     freecadcmd util/assembly_player/make_film.py
+The document is new only if the output ends with a PLAYER line: freecadcmd hides errors and still returns 0.
 Shapes come from the model, the moves of each step are written below, player.js draws them.
 """
 import base64, json, math, os, re, sys, zlib
@@ -248,7 +249,7 @@ show(INT + NEXT); move(INT, .4, 1.5, o=(0, 0, 0)); move(ids('plug_J3', 'wire_J3'
 doc = open(ROOT + 'docs/assembly.html').read()
 for i, s in enumerate(steps):
     card = doc[doc.index('data-crew-id="step-%d"' % s['n']):]; card = card[:card.index('</article>')]
-    want = sum(q.count('<li>') for q in re.findall(r'<ol>.*?</ol>', card, re.S)); have = sorted({b['li'] for b in beats if b['s'] == i and b['li'] >= 0}); assert have == list(range(want)), ('step', s['n'], 'text lines', want, 'film', have)
+    want = sum(q.count('<li>') for q in re.findall(r'<ol[ >].*?</ol>', card, re.S)); have = sorted({b['li'] for b in beats if b['s'] == i and b['li'] >= 0}); assert have == list(range(want)), ('step', s['n'], 'text lines', want, 'film', have)
 for k in parts_all:
     assert k in seen or k.startswith('probe_'), ('never shown at the end', k); d = cur.get(k, {}); assert tuple(d.get('o', (0, 0, 0))) == (0, 0, 0) and d.get('a', 0) == 0 and d.get('r', 0) == 0, (k, d)
 

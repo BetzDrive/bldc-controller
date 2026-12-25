@@ -25,9 +25,10 @@ bell = s[0].defeaturing([f for f in s[0].Faces if isinstance(f.Surface, Part.Tor
 bell = cut(bell, cone(9.14, 12.16, Z_ROT - 3.81, Z_ROT - 2.29, 0, 0))     # rounded edge of the centre hole, as a chamfer
 add('motor_rotor', bell, '#9aa3ad'); add('motor_stator', Part.makeCompound(s[1:]), '#6d7681')
 
-# back cover: a flat aluminium disc. The slot takes the tongue of the core tube, so that the tube cannot turn.
+# back cover: a flat aluminium disc. A pocket on its inside takes the tongue of the core tube, so that the tube cannot turn.
+# The pocket is closed toward the outside, so that nothing gets in there.
 c = cut(cyl(2 * R_CASE, Z_END, Z_COV), *[cyl(1.8, -20, 0, x, y) for x, y in COV], *[cone(3.4, 1.8, Z_END - .01, Z_END + .8, x, y) for x, y in COV],
-        box(-1.7, 1.7, -2.35, -1.25, -20, 0), *[cyl(1.1, -20, 0, x, -1.8) for x in (-1.7, 1.7)])
+        box(-1.7, 1.7, -2.35, -1.25, Z_COV - POCKET, 0), *[cyl(1.1, Z_COV - POCKET, 0, x, -1.8) for x in (-1.7, 1.7)])
 add('back_cover', c, '#b7bec6')
 # soft heat pad between the transistors Q2, Q4, Q6 and the cover
 add('heat_pad', cyl(29, Z_COV, -2.43).common(box(-15, -6.8, -6.9, 7.3, -9, 0)), '#8d7fb8')
@@ -124,7 +125,7 @@ for n, q, z in (('low', M2_LOW, Z_LOW), ('cap', M2_TOP, Z_TOP)):
 add('slipring_body', cut(cyl(SR_OD, Z_SR, Z_SR + SR_L), cyl(SR_BOSS + .3, Z_SR - 1, Z_SR + 15)), '#5b6675')
 add('slipring_stub', ring(SR_BOSS, 2.6, Z_SR - SR_BOSS_L, Z_SR + 14.8), '#77808c')
 Z_CE, Z_WT = Z_SR - .2, Z_SR - SR_BOSS_L - .1           # front end of the core tube; where the leads enter the stub
-add('core_tube', cut(cyl(CORE_OD, Z_END + .05, Z_CE), cyl(CORE_ID, -20, 60), box(-3, 3, -1.3, 3, -9, Z_CB)), '#7fc8a9')     # open behind the board: J2's plug needs 4.3 mm of travel there
+add('core_tube', cut(cyl(CORE_OD, Z_COV - TONGUE, Z_CE), cyl(CORE_ID, -20, 60), box(-3, 3, -1.3, 3, -9, Z_CB)), '#7fc8a9')     # open behind the board: J2's plug needs 4.3 mm of travel there
 add('core_coupler', ring(CORE_ID - .02, SR_BOSS + .02, Z_SR - SR_BOSS_L, Z_CE), '#4f9c7c')
 
 # wires: 2 x RS-485, 2+2 GND, 2+2 48 V go to J2; the T1 pair turns off to P_T1
@@ -249,6 +250,12 @@ sweep = fuse(box(-5.8, 5.8, 4.05 - 4.3, 6.1, zb, zb + 1.95), box(-6.475, 6.475, 
 for k in ('board_components', 'board_pcb', 'output_tube', 'magnet_holder', 'core_tube', 'magnet_N', 'magnet_S'):
     v = parts[k][0].common(sweep).Volume
     if v > .003: asm.check([ID['plug_J2_output'], ID[k]], 'J2 plug brushes %s while sliding out' % ('R4' if k == 'board_components' else k), round(v, 3), 'mm3', v < .05)
+# core tube: its tongue must hold against the slip ring's friction, 0.07 N·m in the catalogue, on two contacts 3.4 mm apart
+t = parts['core_tube'][0].common(box(-9, 9, -9, 9, -9, Z_COV)); lid = parts['back_cover'][0].common(box(-3, 3, -3, 0, -9, Z_COV))
+asm.check([ID['back_cover']], 'Metal left under the pocket for the tongue, the cover is closed there', round(COVER - POCKET, 2), 'mm', COVER - POCKET > .35 and lid.common(box(-3, 3, -3, 0, Z_END, Z_COV - POCKET - .01)).Volume > .999 * 18 * (COVER - POCKET - .01))
+asm.check([ID['core_tube'], ID['back_cover']], 'Tongue reaches into the pocket', round(-t.BoundBox.ZMin + Z_COV, 2), 'mm', TONGUE >= .4)
+asm.check([ID['core_tube'], ID['back_cover']], 'Air under the tongue', round(POCKET - TONGUE, 2), 'mm', POCKET - TONGUE >= .1)
+s = .07 / .0034 / ((CORE_OD - CORE_ID) / 2 * TONGUE); asm.check([ID['core_tube'], ID['back_cover']], 'Pressure on the pocket walls (6061-T6 yields at about 275)', round(s), 'MPa', s < 200)
 # output board
 for a, b_, gap in (('outboard_pcb', 'gear_case', .5), ('outboard_pcb', 'bearing_cap', .5), ('outboard_connectors', 'output_flange', .3), ('plug_J3_next', 'output_flange', .3),
                    ('plug_J4_next', 'output_flange', .3), ('plug_J3_next', 'plug_J4_next', 1), ('screw_outboard_M2x5_0', 'outboard_connectors', .5), ('screw_outboard_M2x5_1', 'outboard_connectors', .5),
