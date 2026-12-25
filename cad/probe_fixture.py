@@ -162,6 +162,7 @@ v = sum(hits(d, solid + [JOINT[k] for k in ('loose', 'crimps', 't1')]) for d in 
 bent = [J['wire'](.6, [(x, 4.0, J['zb'] + .98), (*b_[n], 1.5)], (0, -k0, 0), (0, 0, k1), sides=8) for x, n, k0, k1 in table]
 plugged = [P['plug_J2_output'][0], Part.makeCompound(bent)]
 v = sum(hits(d, plugged) for d in steps); asm.check([ID['body'], ID['board_connectors']], 'The same with the J2 plug and its leads in place: overlap', round(v, 3), 'mm3', v < .005)
+j1 = P['plug_J1_input'][0]; v = sum(moved(j1, 0, d, 0).common(TOOL[k]).Volume for d in (0, 1, 2, 4, 6, 9, 12, 16) for k in ('body', 'lid')); asm.check([ID['body'], ID['plug_J1_input']], 'J1 plugs in with the probe on, for the powered spin: overlap', round(v, 3), 'mm3', v < .005)
 near = min(s.distToShape(plugged[0])[0] for k, s in pins.items()); asm.check([ID['pin_USB_DP']], 'Smallest gap between a pin and the J2 plug', round(near, 2), 'mm', near > .3)
 for a, c, gap in (('lid', 'crimps', .3), ('lid', 't1', .5), ('pcb', 'phase0', .4), ('pcb', 'phase1', .4), ('pcb', 'phase2', .4), ('body', 'phase1', .5), ('pin_VBUS', 'board_components', .25), ('body', 'case', .15), ('body', 'plug_J1_input', .5), ('lid', 'pin_USB_DM', .5)): asm.clearance(ID[a], ID[c], gap)
 asm.note('Hard stop: the body stands on the housing rim, the pins are then at their rated travel. The O-ring holds the probe, nothing has to be pressed or screwed.')
