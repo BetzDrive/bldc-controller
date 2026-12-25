@@ -174,16 +174,7 @@ for i, col in enumerate(['#c62828'] * 4 + ['#4a4f57'] * 3 + ['#e6e6e6', '#7a4fb0
     add('wire_out_%d' % (i + 1), fuse(wire(.6, [(x0, y0, Z_OUT), (x1, y1, Z_PB - .05)], (0, 0, 1), (0, 0, 1), 4, sides=6), cone(.3, .3, Z_PB - .1, Z_PT, x1, y1, 6)), col)
 add('solder', Part.makeCompound([cone(1.1, .5, Z_PT, Z_PT + .5, *polar(3.5, 30 * i), 12) for i in range(12)]), '#c9ccd1')
 # phase wires, 0.5 mm solid: motor pad, down, half-hole in the board edge, folded onto the back pad and soldered there
-def rod(d, pts):
-    out = []
-    for a_, b_ in zip([V(*p) for p in pts], [V(*p) for p in pts[1:]]):
-        t = (b_ - a_).normalize(); e = V(0, 1, 0).cross(t).normalize(); f = t.cross(e); a_, n = a_ - t * (d / 4), (b_ - a_).Length + d / 2
-        out.append(Part.Face(Part.makePolygon([a_ + (e * math.cos(q) + f * math.sin(q)) * (d / 2) for q in [math.pi * k / 4 for k in range(8)] + [0]])).extrude(t * n))
-    return out[0].fuse(out[1:])
-# A and C use the outer half-hole of their pair, away from R71 and R73
-for n, y, hx, hy, ex, ey in (('C', -3.5, -14.21, -4.81, -13.4, -4.7), ('B', .4, -14.99, .56, -14.0, .56), ('A', 3.5, -14.26, 4.65, -13.4, 4.55)):
-    k = 15.08 / math.hypot(hx, hy); hx, hy = hx * k, hy * k
-    add('wire_phase_' + n, rod(.5, [(-13.9, y, Z_MOT + .4), (-13.9, y, 2.2), (hx, hy, .6), (hx, hy, -PCB_T - .3), (ex, ey, -PCB_T - .3)]), '#d98032')
+for n, s in phase_wires().items(): add('wire_phase_' + n, s, '#d98032')
 
 # --- assembly: names, groups, the turning joint -------------------------------
 asm = mcad.Assembly('Compact joint: GL30 motor, 4:1 gearbox, drive board, slip ring, 100BASE-T1 pair', tolerance_mm=.05)

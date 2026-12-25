@@ -1,6 +1,6 @@
 """Programming probe on the back of the compact joint: pogo-pin board, printed body and lid, two dowels, one O-ring. Shown by Crew's M-CAD viewer.
 
-The joint is shown as in step 14 of docs/assembly.html: board screwed in, cover off, phase wires not soldered, slip-ring leads hanging out.
+The joint is shown as in step 14 of docs/assembly.html: board screwed in, phase wires soldered, cover off, slip-ring leads hanging out.
 Housing, drive board, screws and J2 plug come from lib/joint_base.py, as in compact_joint.py, so a change there shows up here. After a change to the probe board,
 from the repo root:
   kicad-cli pcb export step --subst-models -f -o hardware/mech/probe_board.step hardware/probe_board/probe_board.kicad_pcb
@@ -30,7 +30,7 @@ PADS = {'USB_DP': ('P1', 'J14', (5.35, 3.1), 1.0, (0, 0)), 'USB_DM': ('P2', 'J15
         'SWCLK': ('P4', 'J6', (10.34, -9.79), .9, outward(10.34, -9.79, AIM)), 'SWDIO': ('P5', 'J7', (9.2, -10.88), .9, outward(9.2, -10.88, AIM)),
         'GNDD': ('P6', 'J10', (13.0, -5.65), 1.0, (0, -.15)), 'GND': ('P7', None, (-5.75, 3.1), 1.2, (0, 0)), 'VBUS': ('P8', None, (7.32, 9.1), 1.2, (0, 0))}
 PCB_R, PCB_T, PCB_HOLE = 22.0, 1.6, 4.8     # probe board
-WIN = (-17.5, -13.0, -6.5, 6.5)             # window in it for the phase wires, which still stand up
+WIN = (-17.5, -13.0, -6.5, 6.5)             # window in it for the phase wires, so the probe also fits while they still stand up
 DOWEL, DOWEL_L, DOWEL_IN = 1.2, 8.0, 2.4    # ISO 2338, h8; how deep it stands in the cover-screw holes
 R_BODY, R_LID, GAP = 23.2, 23.5, .2         # GAP: skirt to gear case, all round
 SKIRT = 4.0                                 # top of the skirt
@@ -51,7 +51,7 @@ USB, SWD, BOOT, LED = (0, -19.0), (13.19, -13.19), (16.2, .5), (-8.5, 13.0)
 # --- the joint ---------------------------------------------------------------
 P = J['parts']
 case = cut(ring(2 * R_CASE, 2 * J['R_OUT'] + .1, J['Z_C0'], 14), box(-7.5, 7.5, 12, 20, -1, J['Z_MOT'] + .2))       # lower end of the gear case
-phase = [cyl(.5, -9.6, .6, *(q * 15.08 / math.hypot(*p) for q in p)) for p in ((-14.21, -4.81), (-14.99, .56), (-14.26, 4.65))]        # 14 mm long, not folded yet
+phase = list(J['phase_wires']().values())        # folded onto the back pads and soldered
 b_, pair, table = J['bundle'], J['pair'], J['J2_LEADS']
 LEADS = [b_[q[1]] for q in table]
 loose = [cyl(.6, -10.4, 1.5, x, y) for x, y in LEADS]
@@ -98,7 +98,7 @@ def show(k, name, shape, colour, group, ref, which=None):
 show('housing', 'Housing', P['housing'][0], '#c9d3dc', STILL, True, JOINT); show('case', 'Gear case, lower end', case, '#aeb9c4', STILL, True, JOINT)
 for k, n in (('board_pcb', 'Drive board'), ('board_components', 'Board components'), ('board_connectors', 'J1 and J2 headers'), ('plug_J1_input', 'J1 plug')): show(k, n, P[k][0], P[k][1], STILL, True, JOINT)
 for i in (1, 2, 3): show('F%d' % i, 'Screw F %d' % i, P['screw_M1.6x5_%d' % i][0], '#5a5f66', STILL, True, JOINT)
-for i, s in enumerate(phase): show('phase%d' % i, 'Phase wire, not soldered yet', s, '#d98032', WIRES, True, JOINT)
+for i, s in enumerate(phase): show('phase%d' % i, 'Phase wire, soldered', s, '#d98032', WIRES, True, JOINT)
 show('tongue', 'Core tube, end', tongue, '#7fc8a9', STILL, True, JOINT)
 show('loose', 'Ten slip-ring leads', Part.makeCompound(loose), '#8f959c', WIRES, True, JOINT); show('crimps', 'Crimped contacts', Part.makeCompound(crimps), '#d9b45a', WIRES, True, JOINT)
 show('t1', 'Ethernet pair', Part.makeCompound(t1), '#f29ac0', WIRES, True, JOINT); show('t1_plug', 'P_T1', t1_plug, '#f1ead8', WIRES, True)
